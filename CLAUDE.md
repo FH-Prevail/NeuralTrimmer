@@ -154,7 +154,7 @@ Authors: Mirshahi, Falatouri, Brandtner, Nasseri, Kominkova Oplatkova (affiliati
 confirmed). Every number comes from `paper/generated/` (scripts in `paper/scripts/`). Costs: the agents run on the
 Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
 
-Repository: private GitHub `FH-Prevail/foundation_models_tunning` (this folder is its own git repo; commits as
+Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_models_tunning; Sina will make it public; this folder is its own git repo; commits as
 Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,
 submitted edits and results; drops `.venv`, downloaded data, agents' intermediate files and fine-tuned tensors.
 

@@ -46,8 +46,7 @@ Agent transcripts are in `../runs/<run>/turns/t###/` (prompt and answer of every
 
 - [ ] Check the IDA 2027 page limit and template when the regular-track page is online (the draft is 12 pages,
       the 2026 limit; trim if 2027 is stricter).
-- [ ] Resolve every red `[TODO]` / `[TBD]` in the PDF and the `TODO` notes in `refs.bib`.
+- [ ] Resolve the `TODO` notes in `refs.bib` (Sparks blog authors, Moirai 2 and Toto author lists).
 - [ ] Co-authors confirm names, order and affiliations (taken from the MetaFiLM paper); add ORCIDs.
-- [ ] The AI-use statement required by the venue.
-- [ ] Public repository for harness, transcripts and data (the transcripts contain no personal data; check the
-      account e-mail does not appear in any `run_*.json`).
+- [ ] Make https://github.com/FH-Prevail/NeuralTrimmer public (cited in the paper; transcripts were checked for
+      personal data on 2026-11-04: none found).

@@ -33,7 +33,7 @@ Full numbers, figures and the paper draft: [`paper/`](paper/) (`paper/main.pdf`)
 | `model_view/` | what the agents see in `/model` (architecture notes, model source) |
 | `runs/<run>/` | `s55_max_p50` (Sonnet 5.5), `astra_max_p50` (GPT-6 Astra), `ft_*` (fine-tuning); each run: `turns/t###/` (every prompt and answer), `tool_calls.jsonl` (every Python run and forward pass with output), `work/notes.md` (the agent's notebook), `work/edited/` (the submitted edit), `eval/` (sealed and side-effect scores) |
 | `paper/` | paper draft, figures, data tables and the scripts that produce them |
-| `animation/` | 2-minute explainer video (Remotion): idea, experiment, results, conclusion; `animation/out/neuraltrimmer.mp4` |
+| `animation/` | narrated explainer video, 3.7 min (Remotion + local Kokoro TTS): idea, experiment, results, conclusion; `animation/out/neuraltrimmer.mp4` |
 | `CLAUDE.md` | working notes: decisions, verified numbers, status |
 
 ## Commands

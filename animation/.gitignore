@@ -1,2 +1,4 @@
 node_modules/
 out/still*.png
+tts/.venv/
+tts/models/

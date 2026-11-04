@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, random, useCurrentFrame} from 'remotion';
-import {Bullet, Card, ease, FadeUp, Headline, Kicker, LineChart, ReductionBar, Scene} from './components';
+import {AbsoluteFill, random} from 'remotion';
+import {Bullet, Card, ease, FadeUp, Headline, Kicker, LineChart, ReductionBar, Scene, useSceneFrame} from './components';
 import data from './data.json';
 import {C, FONT, METHOD, MethodKey} from './theme';
 
@@ -15,7 +15,7 @@ const pct = (v: number) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toF
 
 // 1. Title ------------------------------------------------------------------------------------------
 export const TitleScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const cols = 32;
   const rows = 18;
   return (
@@ -54,7 +54,7 @@ export const TitleScene: React.FC = () => {
 
 // 2. Where the idea came from -----------------------------------------------------------------------
 export const IdeaScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const s = data.sparks;
   const grow = ease(f, 120, 50);
   const val = s.before + (s.after - s.before) * grow;
@@ -135,7 +135,7 @@ export const ChoiceScene: React.FC = () => (
 
 // 4. The split ----------------------------------------------------------------------------------------
 export const SplitScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const n = 15;
   const cells = 26;
   const unseenRows = [2, 6, 11];
@@ -226,7 +226,7 @@ export const FailureScene: React.FC = () => {
 const Box: React.FC<{x: number; y: number; w: number; h: number; title: string; sub: string; color: string; start: number}> = ({
   x, y, w, h, title, sub, color, start,
 }) => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const t = ease(f, start, 15);
   return (
     <div style={{position: 'absolute', left: x, top: y, width: w, height: h, opacity: t, transform: `scale(${0.95 + 0.05 * t})`,
@@ -238,7 +238,7 @@ const Box: React.FC<{x: number; y: number; w: number; h: number; title: string; 
 };
 
 export const TestScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const arrow = (start: number) => ease(f, start, 15);
   return (
     <Scene>
@@ -287,7 +287,7 @@ export const TestScene: React.FC = () => {
 
 // 7. What the agents found -----------------------------------------------------------------------------
 export const FoundScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   return (
     <Scene>
       <Kicker n="6" text="What the agents found" />
@@ -382,7 +382,7 @@ const DATASETS = ['m4_monthly', 'm4_quarterly', 'hospital', 'hierarchical_sales/
   'covid_deaths', 'saugeenday/W', 'us_births/W', 'saugeenday/M', 'us_births/M'];
 
 export const SideScene: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const keys: EditKey[] = ['sonnet', 'astra', 'lora', 'full'];
   return (
     <Scene>

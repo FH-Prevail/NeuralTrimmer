@@ -2,6 +2,11 @@ import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {C, FONT} from './theme';
 
+// Each scene's animation is designed for a base length; when the narration is longer, the scene is stretched and
+// every element's timing scales with it (scale = base length / actual length).
+export const SceneScale = React.createContext(1);
+export const useSceneFrame = () => useCurrentFrame() * React.useContext(SceneScale);
+
 export const ease = (frame: number, start: number, dur = 18) =>
   interpolate(frame, [start, start + dur], [0, 1], {
     extrapolateLeft: 'clamp',
@@ -22,13 +27,13 @@ export const FadeUp: React.FC<{start: number; children: React.ReactNode; dur?: n
   dur = 18,
   style,
 }) => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const t = ease(f, start, dur);
   return <div style={{opacity: t, transform: `translateY(${(1 - t) * 24}px)`, ...style}}>{children}</div>;
 };
 
 export const Kicker: React.FC<{n: string; text: string; color?: string}> = ({n, text, color = C.sonnet}) => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const t = ease(f, 0, 14);
   return (
     <div style={{display: 'flex', alignItems: 'center', gap: 16, opacity: t, marginBottom: 18}}>
@@ -128,7 +133,7 @@ export const LineChart: React.FC<{
   dividerStart?: number;
   dividerLabel?: boolean;
 }> = ({w, h, nx, yMin, yMax, lines, divider, dividerStart = 0, dividerLabel = true}) => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const pad = {l: 20, r: 230, t: 20, b: 20};
   const X = (i: number) => pad.l + (i / (nx - 1)) * (w - pad.l - pad.r);
   const Y = (v: number) => pad.t + (1 - (v - yMin) / (yMax - yMin)) * (h - pad.t - pad.b);
@@ -182,7 +187,7 @@ export const ReductionBar: React.FC<{label: string; value: number; color: string
   start,
   scale,
 }) => {
-  const f = useCurrentFrame();
+  const f = useSceneFrame();
   const t = ease(f, start, 30);
   const len = Math.abs(value) * scale * t;
   return (

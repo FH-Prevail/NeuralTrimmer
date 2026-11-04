@@ -6,8 +6,8 @@ weights of **TimesFM 2.5** (`google/timesfm-2.5-200m-pytorch`), a sandboxed Pyth
 passes, and asks it to improve forecasts of **GIFT-Eval M4 Yearly** through targeted, explained edits. The result is
 compared with LoRA and full fine-tuning on the same data, on the sealed test and on eleven other GIFT-Eval datasets.
 
-The time series counterpart of Experiment 8 of "Sparks of Weight Space Programming"
-(logs: github.com/RikiyaT/lm_understand-logs).
+The time series counterpart of Experiment 8 of "Sparks of Weight-Space Programming" (Takehi, Teoh, Zhang and
+Khattab, 2026; rikiyat.github.io/blog/weight-space-programming, logs: github.com/RikiyaT/lm_understand-logs).
 
 ## Results (sealed M4 Yearly test, 22,974 series)
 

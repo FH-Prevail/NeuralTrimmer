@@ -6,8 +6,8 @@ Written for a future Claude Code session. Read it end to end before touching any
 
 An LLM agent (default **Sonnet 5.5**, `claude-sonnet-5-5`, through Claude Code headless) edits the weights of a time
 series foundation model, **TimesFM 2.5** (`google/timesfm-2.5-200m-pytorch`, 200M, Apache-2.0), to make it better on
-one target domain, **with no gradient descent**. It is the time series version of Experiment 8 of "Sparks of Weight
-Space Programming" (logs: github.com/RikiyaT/lm_understand-logs), where gpt-6-astra edited Qwen3.5-0.8B and took
+one target domain, **with no gradient descent**. It is the time series version of Experiment 8 of "Sparks of
+Weight-Space Programming" (Takehi, Teoh, Zhang, Khattab; MIT CSAIL blog post, 2 Nov 2026) (logs: github.com/RikiyaT/lm_understand-logs), where gpt-6-astra edited Qwen3.5-0.8B and took
 MATH-500 from 7.9 to 48.1 by removing a "repetition loop" direction from 131,072 weights. A local copy of those logs
 is NOT kept in the repo; re-clone if needed (`exp8_math/runs/p50c/turns/t001/prompt.txt` is the prompt we adapted).
 

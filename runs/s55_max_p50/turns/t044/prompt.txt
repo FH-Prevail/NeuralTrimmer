@@ -1,0 +1,271 @@
+OUTPUT of Python run 40 of at most 300:
+```
+# TimesFM 2.5 (200M, PyTorch): how a forecast is computed
+
+Public checkpoint `google/timesfm-2.5-200m-pytorch` (Apache-2.0). The source files in `/model/src/` are the
+package's own code, for reading only (the model cannot be run in the kernel; see the rules).
+
+## Shapes
+
+- Input patch length 32, output patch length 128, quantile-head length 1,024, model width 1,280.
+- 20 transformer layers, 16 attention heads of size 80, MLP width 1,280, no biases inside the layers.
+- Outputs per step: 10 numbers, `[mean, q0.1, q0.2, ..., q0.9]`; index 5 (q0.5) is the point forecast.
+
+## Pipeline for one series (all series in a batch are processed together)
+
+1. **Padding.** The context is left-padded with zeros to the batch's `max_context` (the longest series in the
+   batch rounded up to a multiple of 32) and a mask marks the padded positions. It is cut into patches of 32.
+2. **Global standardisation** (`normalize_inputs`): the padded context is shifted and scaled by its mean and
+   standard deviation (computed over the padded vector).
+3. **Patch RevIN.** Running mean `mu_k` and standard deviation `sigma_k` of all real (unmasked) values in patches
+   `1..k` are computed; patch `k` is normalised with `(x - mu_k) / sigma_k` (sigma below 1e-6 counts as 1); masked
+   values are set to 0.
+4. **Tokenizer** (`tokenizer.*`, a residual block): input = the 32 normalised values concatenated with the 32 mask
+   bits (64 numbers); `output_layer(silu(hidden_layer(z))) + residual_layer(z)` maps it to 1,280.
+5. **20 transformer layers** (`stacked_xf.<l>.*`, l = 0..19), each:
+   - `a = post_attn_ln(attn(pre_attn_ln(h))) + h`
+   - `h' = post_ff_ln(ff1(silu(ff0(pre_ff_ln(a))))) + a`
+   - RMSNorm: `x / sqrt(mean(x^2) + 1e-6) * scale` (the `scale` vector multiplies directly).
+   - Attention: fused `qkv_proj` (3,840 x 1,280: rows 0-1279 query, 1280-2559 key, 2560-3839 value, each 16 heads
+     of 80), rotary position embeddings on the patch index (counted from the first real patch), RMSNorm on each
+     query and key head (`query_ln`, `key_ln`), a learned per-dimension query scale
+     (`per_dim_scale`: query * 1.442695 / sqrt(80) * softplus(per_dim_scale)), causal, padded patches masked,
+     no further 1/sqrt(d) scaling, output projection `out` (1,280 x 1,280; input columns grouped by head,
+     80 per head).
+6. **Two output heads**, applied to every patch's output embedding; only the LAST patch's output is used for the
+   forecast:
+   - point head `output_projection_point.*`: residual block 1,280 -> 1,280 -> 1,280, read as 128 steps x 10;
+   - quantile head `output_projection_quantiles.*`: residual block 1,280 -> 1,280 -> 10,240, read as
+     1,024 steps x 10.
+   Both are de-normalised with the last patch's running `mu`, `sigma`: `y = out * sigma + mu`.
+7. **Flip invariance** (`force_flip_invariance`): steps 3-6 also run on `-x`; the forecast is
+   `(f(x) - flip(f(-x))) / 2`, where `flip` reverses the order of the 9 quantiles. Every forecast is therefore the
+   average of two forward passes.
+8. **Quantiles** (`use_continuous_quantile_head`): for q != 0.5,
+   `forecast_q = quantile_head_q - quantile_head_median + point_head_median`. The median and mean come from the
+   point head.
+9. **Quantile crossing fix**: quantiles below the median are capped at the next higher one, quantiles above it
+   are raised to the next lower one.
+10. Undo the global standardisation of step 2.
+11. **Non-negativity** (`infer_is_positive`): if every context value is >= 0, the forecast is clipped at 0.
+
+## What this means for yearly series
+
+A horizon of 6 uses the first 6 of the 128 steps of the first output patch: there is no autoregressive decoding.
+The M4 Yearly practice histories are 13 to 278 values long (median 29). A series of up to 32 values is ONE real
+patch; up to 64 values is two. For most series the attention layers therefore see one or two real tokens.
+
+## Tensor names (in `NAMES`)
+
+```
+tokenizer.{hidden_layer,output_layer,residual_layer}.{weight,bias}          not editable (input embedding)
+stacked_xf.<l>.pre_attn_ln.scale, post_attn_ln.scale, pre_ff_ln.scale, post_ff_ln.scale      (1280)
+stacked_xf.<l>.attn.qkv_proj.weight (3840, 1280), attn.out.weight (1280, 1280)
+stacked_xf.<l>.attn.query_ln.scale, attn.key_ln.scale (80), attn.per_dim_scale.per_dim_scale (80)
+stacked_xf.<l>.ff0.weight (1280, 1280), ff1.weight (1280, 1280)
+output_projection_point.*, output_projection_quantiles.*                     not editable (output layer)
+```
+PyTorch `nn.Linear` weights are (out_features, in_features): `y = x @ W.T`.
+
+-----
+/model:
+total 903508
+drwxr-xr-x.  3 1000 1000       100 Nov  4 13:59 .
+drwxr-xr-x. 12 1000 1000       320 Nov  4 13:59 ..
+-rw-r--r--.  1 1000 1000      4545 Nov  4 13:21 ARCHITECTURE.md
+-r--r--r--.  1 1000 1000 925181104 Nov  4 13:22 model.safetensors
+drwxr-xr-x.  1 1000 1000       188 Nov  4 13:24 src
+
+/model/src:
+total 64
+drwxr-xr-x. 1 1000 1000   188 Nov  4 13:24 .
+drwxr-xr-x. 3 1000 1000   100 Nov  4 13:59 ..
+-rw-r--r--. 1 1000 1000  3617 Nov  4 13:24 configs.py
+-rw-r--r--. 1 1000 1000  3109 Nov  4 13:24 dense.py
+-rw-r--r--. 1 1000 1000  1204 Nov  4 13:24 normalization.py
+-rw-r--r--. 1 1000 1000 15237 Nov  4 13:24 timesfm_2p5_base.py
+-rw-r--r--. 1 1000 1000 18239 Nov  4 13:24 timesfm_2p5_torch.py
+-rw-r--r--. 1 1000 1000 11720 Nov  4 13:24 transformer.py
+-rw-r--r--. 1 1000 1000  2654 Nov  4 13:24 util.py
+
+/work/fwd_3:
+total 8024
+drwxr-xr-x. 1 1000 1000     104 Nov  4 13:53 .
+drwxr-xr-x. 1 1000 1000      58 Nov  4 13:52 ..
+-rw-r--r--. 1 1000 1000 4101531 Nov  4 13:53 forecast_edited.npz
+-rw-r--r--. 1 1000 1000 4102432 Nov  4 13:52 forecast_original.npz
+-rw-r--r--. 1 1000 1000    4552 Nov  4 13:53 summary.json
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [],
+ "models": {
+  "original": {
+   "crps": 0.13892,
+   "mase": 3.8899,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -2.79221,
+   "median_bias_in_scale_units_median": -2.02776,
+   "coverage_10_90": 0.53122,
+   "mean_width_10_90_in_scale_units": 5.80145,
+   "forecast_slope_over_recent_slope_median": 0.26239,
+   "actual_slope_over_recent_slope_median": 0.98266,
+   "share_median_below_actual": 0.71095,
+   "windows_with_zero_scale": 2
+  }
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "crps": 0.07677515109750431,
+    "mase": 2.370115097643161,
+    "n": 808
+   },
+   "Finance": {
+    "crps": 0.15288433275071878,
+    "mase": 4.471155068435902,
+    "n": 5186
+   },
+   "Industry": {
+    "crps": 0.15532136239466132,
+    "mase": 3.6842976840513284,
+    "n": 2866
+   },
+   "Macro": {
+    "crps": 0.14560667693961798,
+    "mase": 3.946890774236092,
+    "n": 3100
+   },
+   "Micro": {
+    "crps": 0.11547459073690806,
+    "mase": 3.6859283905798543,
+    "n": 5100
+   },
+   "Other": {
+    "crps": 0.14996257496150153,
+    "mase": 3.5345514252076566,
+    "n": 940
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "crps": 0.12888964001707345,
+    "mase": 3.88305571708145,
+    "n": 7863
+   },
+   "41-80": {
+    "crps": 0.10595498066660915,
+    "mase": 3.2111540781580494,
+    "n": 2083
+   },
+   "<=20": {
+    "crps": 0.16277997858173168,
+    "mase": 4.066315407319416,
+    "n": 7958
+   },
+   ">80": {
+    "crps": 0.05781826460403463,
+    "mase": 4.556873477746589,
+    "n": 96
+   }
+  },
+  "origin": {
+   "6": {
+    "crps": 0.1396896645919839,
+    "mase": 3.9542533009559317,
+    "n": 9000
+   },
+   "7": {
+    "crps": 0.13812076613888452,
+    "mase": 3.825540707568527,
+    "n": 9000
+   }
+  }
+ },
+ "seconds": 25.6,
+ "files": "/work/fwd_1/"
+}
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.13892,
+   "mase": 3.8899,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -2.79221,
+   "median_bias_in_scale_units_median": -2.02776,
+   "coverage_10_90": 0.53122,
+   "mean_width_10_90_in_scale_units": 5.80145,
+   "forecast_slope_over_recent_slope_median": 0.26239,
+   "actual_slope_over_recent_slope_median": 0.98266,
+   "share_median_below_actual": 0.71095,
+   "windows_with_zero_scale": 2
+  },
+  "edited": {
+   "crps": 0.13835,
+   "mase": 3.86567,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -2.74265,
+   "median_bias_in_scale_units_median": -1.99215,
+   "coverage_10_90": 0.52949,
+   "mean_width_10_90_in_scale_units": 5.81834,
+   "forecast_slope_over_recent_slope_median": 0.25539,
+   "actual_slope_over_recent_slope_median": 0.98266,
+   "share_median_below_actual": 0.71196,
+   "windows_with_zero_scale": 2
+  }
+ },
+ "paired_edited_minus_original": {
+  "n": 18000,
+  "crps_ref": 0.138919,
+  "crps_new": 0.138352,
+  "crps_diff": -0.000567,
+  "crps_diff_se": 3.8e-05,
+  "crps_rel_change_pct": -0.40851,
+  "mase_ref": 3.889897,
+  "mase_new": 3.865666,
+  "mase_diff": -0.024231,
+  "mase_diff_se": 0.001141,
+  "mase_rel_change_pct": -0.622928,
+  "series_better_crps": 9387,
+  "series_worse_crps": 8611
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "n": 808,
+    "crps_ref": 0.07678,
+    "crps_new": 0.07675,
+    "crps_rel_change_pct": -0.02979,
+    "crps_diff_se": 0.00012,
+    "mase_ref": 2.37012,
+    "mase_new": 2.3651,
+    "mase_diff": -0.00502,
+    "mase_diff_se": 0.00443
+   },
+   "Finance": {
+    "n": 5186,
+    "crps_ref": 0.15288,
+    "crps_new": 0.15207,
+    "crps_rel_change_pct": -0.53173,
+    "crps_diff_se": 7e-05,
+    "mase_ref": 4.47116,
+    "mase_new": 4.43463,
+    "mase_diff": -0.03652,
+    "mase_diff_se": 0.00227
+   },
+   "Industry": {
+    "n": 2866,
+    "crps_ref": 0.15532,
+    "crps_new": 0.15513,
+    "crps_rel_change_pct": -0.12183,
+    "crps_diff_se": 0.00011,
+
+
+```

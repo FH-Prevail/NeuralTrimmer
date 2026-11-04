@@ -1,0 +1,10 @@
+OUTPUT of Python run 97 of at most 300:
+```
+pass8 windows 4096 EXPL share 1.0 L median 22.0 origins [1024 1024 1024 1024]
+rms_o: mean 0.744 cv 0.33
+max|resid20 - (a + post_ff_ln(o))| = 1.22e-04 (resid scale 0.67)
+dall6 train pass8 (n=4096) -> R2 on old CONF windows: 0.834
+O6 train pass8 (n=4096) -> R2 on old CONF windows: 0.816
+needed(1.4) train pass8 (n=4096) -> R2 on old CONF windows: 0.825
+
+```

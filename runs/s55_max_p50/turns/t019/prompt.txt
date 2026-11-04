@@ -1,0 +1,25 @@
+OUTPUT of Python run 16 of at most 300:
+```
+0 in_slope: R2=1.000(a=30) in_zl: R2=1.000(a=30) fc_slope: R2=0.116(a=30)
+1 in_slope: R2=1.000(a=30) in_zl: R2=1.000(a=30) fc_slope: R2=0.708(a=300)
+2 in_slope: R2=0.999(a=30) in_zl: R2=1.000(a=30) fc_slope: R2=0.750(a=300)
+3 in_slope: R2=0.999(a=30) in_zl: R2=0.999(a=30) fc_slope: R2=0.751(a=300)
+4 in_slope: R2=0.997(a=30) in_zl: R2=0.999(a=30) fc_slope: R2=0.750(a=300)
+5 in_slope: R2=0.994(a=30) in_zl: R2=0.998(a=30) fc_slope: R2=0.750(a=300)
+6 in_slope: R2=0.992(a=30) in_zl: R2=0.998(a=30) fc_slope: R2=0.747(a=300)
+7 in_slope: R2=0.989(a=30) in_zl: R2=0.998(a=30) fc_slope: R2=0.743(a=300)
+8 in_slope: R2=0.986(a=30) in_zl: R2=0.997(a=30) fc_slope: R2=0.743(a=3000)
+9 in_slope: R2=0.981(a=300) in_zl: R2=0.997(a=30) fc_slope: R2=0.744(a=3000)
+10 in_slope: R2=0.978(a=300) in_zl: R2=0.997(a=30) fc_slope: R2=0.743(a=3000)
+11 in_slope: R2=0.975(a=300) in_zl: R2=0.996(a=30) fc_slope: R2=0.745(a=3000)
+12 in_slope: R2=0.971(a=300) in_zl: R2=0.996(a=30) fc_slope: R2=0.746(a=3000)
+13 in_slope: R2=0.970(a=300) in_zl: R2=0.996(a=30) fc_slope: R2=0.744(a=3000)
+14 in_slope: R2=0.966(a=300) in_zl: R2=0.995(a=30) fc_slope: R2=0.743(a=3000)
+15 in_slope: R2=0.964(a=300) in_zl: R2=0.995(a=30) fc_slope: R2=0.743(a=3000)
+16 in_slope: R2=0.959(a=300) in_zl: R2=0.994(a=30) fc_slope: R2=0.743(a=3000)
+17 in_slope: R2=0.952(a=300) in_zl: R2=0.992(a=30) fc_slope: R2=0.738(a=3000)
+18 in_slope: R2=0.941(a=300) in_zl: R2=0.991(a=30) fc_slope: R2=0.742(a=3000)
+19 in_slope: R2=0.927(a=300) in_zl: R2=0.989(a=30) fc_slope: R2=0.785(a=3000)
+20 in_slope: R2=0.913(a=300) in_zl: R2=0.985(a=30) fc_slope: R2=0.842(a=3000)
+
+```

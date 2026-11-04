@@ -1,0 +1,20 @@
+OUTPUT of Python run 42 of at most 300:
+```
+<class 'pandas.DataFrame'> (18379, 4) ['item_id', 'category', 'history', 'length']
+targets match history slices: 1.0  conf share: 0.49177777777777776  n unique items: 9000
+zero-scale windows: 2
+conf
+False    9148
+True     8852
+dtype: int64
+count    18000.000000
+mean        24.190667
+std         16.372928
+min          6.000000
+25%         13.000000
+50%         22.000000
+75%         33.000000
+max        269.000000
+Name: L, dtype: float64
+
+```

@@ -1,0 +1,9 @@
+OUTPUT of Python run 61 of at most 300:
+```
+Z_6 readout held-out R2: 0.9647
+regression-predicted response of delta1 via Z-readouts (per unit zr): [-0.74  0.41  1.44  2.51  3.64  4.86]
+predicted via C-readouts (what I designed): [0.75 1.5  2.25 3.   3.75 4.5 ]
+realized response per unit OLS-slope (sigma units) by horizon: [-0.99 -0.3   0.04  0.49  0.85  1.5 ]
+decoded last_norm change under delta1 (per unit zr): -1.766  (readout of last value feature)
+
+```

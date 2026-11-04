@@ -1,0 +1,5 @@
+On the original base, the mixed feature z = osl + 0.4·d3 is best at c ≈ 0.5–0.6. Post-stratified to evaluation lengths, half B improves CRPS from 0.1221 to 0.1069 (−12.5%) and MASE from 3.75 to 3.24 (−13.5%), so the design dose is about 0.65–0.7 after the ~0.83 realization factor. Because the decode and the natural pattern are least reliable for contexts above 32 values, which are 38% of evaluation contexts, I'm spending one internals pass on a sample of long items. I'll capture only the layers I need (resid 19 and 20, attn_out 19), which gives me about 2,000 extra EXPL windows with multi-patch contexts for fitting.
+
+```forward
+{"type":"internals","model":"original","items":{"sample":2048,"seed":3,"min_length":40},"origins":[6,7],"capture":{"resid":[19,20],"attn_out":[19],"heads":false},"positions":"last"}
+```

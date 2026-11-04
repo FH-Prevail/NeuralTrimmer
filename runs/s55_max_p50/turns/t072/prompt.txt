@@ -1,0 +1,16 @@
+OUTPUT of Python run 65 of at most 300:
+```
+ALL EXPL: extra c on top of edited -> [(0, np.float64(0.1223), np.float64(3.4625)), (0.1, np.float64(0.1208), np.float64(3.412)), (0.2, np.float64(0.1197), np.float64(3.3777)), (0.3, np.float64(0.1191), np.float64(3.3602)), (0.4, np.float64(0.1191), np.float64(3.3598)), (0.5, np.float64(0.1195), np.float64(3.3748)), (0.6, np.float64(0.1205), np.float64(3.4045))]
+L (0, 13) best extra c (by CRPS): 0.4  CRPS 0.1389  (c=0: 0.144 )   best by MASE: 0.4
+L (14, 20) best extra c (by CRPS): 0.3  CRPS 0.1384  (c=0: 0.1405 )   best by MASE: 0.3
+L (21, 32) best extra c (by CRPS): 0.4  CRPS 0.1225  (c=0: 0.1268 )   best by MASE: 0.4
+L (33, 64) best extra c (by CRPS): 0.3  CRPS 0.0946  (c=0: 0.0966 )   best by MASE: 0.3
+dn (0.98, 1.01) 2145 best extra c (CRPS): 0.2 0.0761 (c=0: 0.0782 )  best by MASE: 0.2
+dn (0.7, 0.98) 2318 best extra c (CRPS): 0.5 0.1003 (c=0: 0.1072 )  best by MASE: 0.5
+dn (0.35, 0.7) 1721 best extra c (CRPS): 0.6 0.1376 (c=0: 0.1492 )  best by MASE: 0.6
+dn (-0.35, 0.35) 2307 best extra c (CRPS): 0.4 0.1671 (c=0: 0.1687 )  best by MASE: 0.5
+dn (-1.01, -0.35) 475 best extra c (CRPS): 0 0.115 (c=0: 0.115 )  best by MASE: 0
+orig coverage10-90 by h [0.71  0.591 0.516 0.486 0.432 0.424]  P(y<=median) by h [0.384 0.319 0.276 0.258 0.243 0.246]
+edit coverage10-90 by h [0.724 0.64  0.574 0.556 0.513 0.507]  P(y<=median) by h [0.452 0.395 0.357 0.341 0.327 0.336]
+
+```

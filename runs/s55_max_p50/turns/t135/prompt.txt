@@ -1,0 +1,17 @@
+OUTPUT of Python run 123 of at most 300:
+```
+ked_xf.<l>.ff0.weight (1280, 1280), ff1.weight (1280, 1280)
+output_projection_point.*, output_projection_quantiles.*                     not editable (output layer)
+```
+PyTorch `nn.Linear` weights are (out_features, in_features): `y = x @ W.T`.
+
+ff0 rows: edited vs original diff norms 4.566642761230469 4.68250036239624  orig row norms 3.8677849769592285 3.971890449523926
+ff0[a]+ff0[b] norm 0.0  ff0[a]-ff0[b] norm 4.686587333679199
+ff1 cols: ff1[:,a]+ff1[:,b] norm 0.0  ff1[:,a]-ff1[:,b] norm 20.311803817749023  orig col norms 3.2396373748779297 3.165231704711914
+rms_ref 0.7151606172920969 gam [0.82 0.85 0.88 0.9  0.91 0.92]
+Traceback (most recent call last):
+  File "<cell>", line 14, in <module>
+  File "<cell>", line 13, in <lambda>
+RuntimeError: dot : expected both vectors to have same dtype, but found Float and Double
+
+```

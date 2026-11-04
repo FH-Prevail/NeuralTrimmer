@@ -1,0 +1,9 @@
+OUTPUT of Python run 28 of at most 300:
+```
+rel. change in weight (Frobenius): 0.041299834847450256
+component of output along p: original 4.4990 -> edited 8.9979 (row-space norm of p^T W)
+post_ff scale stats: min 0.121 max 3.033 mean 0.493
+saved edit stacked_xf.19.ff1.weight: 1638398 of 1638400 entries changed, relative change 0.0413
+['stacked_xf.19.ff1.weight']
+
+```

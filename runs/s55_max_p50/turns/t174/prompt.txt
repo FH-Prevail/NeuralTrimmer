@@ -1,0 +1,15 @@
+OUTPUT of Python run 158 of at most 300:
+```
+ingredients_v2.npz {'rho_c': (1280,), 'delta_nat': (1280,), 'rms_ref': (), 'xbar': (1280,)}
+ingredients_v3.npz {'rho_d': (1280,), 'rho_O': (1280,), 'omega_unit': (1280,), 'dnat': (1280,), 'rms_ref': (), 'gam': (6,)}
+ingredients_v3b1.npz {'rho_x': (1280,), 'beta_full': (1280,), 'coef': (24,), 'tnames': (24,), 'convert': ()}
+fwd_8 {'item_id': ('list', 4096), 'origin': ('list', 4096), 'category': ('list', 4096), 'context_length': ('list', 4096)}
+fwd_9 {'item_id': ('list', 4096), 'origin': ('list', 4096), 'category': ('list', 4096), 'context_length': ('list', 4096)}
+fwd_12 {'item_id': ('list', 3585), 'origin': ('list', 3585), 'category': ('list', 3585), 'context_length': ('list', 3585)}
+fwd_7 {'item_id': ('list', 4096), 'origin': ('list', 4096), 'category': ('list', 4096), 'context_length': ('list', 4096)}
+[["51", "58", "59", "74", "133", "135", "192", "213", "214", "292", "347", "360", "362", "373", "390", "391", "444", "499", "522", "524", "527", "554", "566", "570", "581", "586", "598", "600", "613", "622", "633", "641", "732", "741", "751", "760", "775", "777", "793", "815", "839", "866", "869", "
+SVD of ff1 edit (top 6 singular values): [17.242  3.972  1.179  0.     0.     0.   ]  rel to ||W0||: [0.158 0.036 0.011 0.    0.    0.   ]
+ff0 rows changed: [316 984]  ff1 cols changed (count): 1280  pair cols present: [True, True]
+NAMES with ff: ['stacked_xf.19.attn.key_ln.scale', 'stacked_xf.19.attn.out.weight', 'stacked_xf.19.attn.per_dim_scale.per_dim_scale', 'stacked_xf.19.attn.qkv_proj.weight', 'stacked_xf.19.attn.query_ln.scale', 'stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight', 'stacked_xf.19.post_attn_ln.scale', 'stacked_xf.19.post_ff_ln.scale', 'stacked_xf.19.pre_attn_ln.scale', 'stacked_xf.19.pre_ff_ln.scale']
+
+```

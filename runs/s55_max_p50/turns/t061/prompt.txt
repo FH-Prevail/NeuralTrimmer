@@ -1,0 +1,25 @@
+OUTPUT of Python run 56 of at most 300:
+```
+check MLP19 output reconstruction: max abs diff 0.00011878230981920979  mean abs of mo 0.3697181287476476
+rms(y19) mean/min/max 0.74087393421325 0.26250615143310796 4.664313966973801  |s19| mean/max 0.493365595897194 3.0327463150024414
+sum over neurons: clean 1.783 noisy 0.288  (should match M19 row 1.78 / 0.29)
+top-15 neurons by gap (noisy-clean):
+696 clean 0.379 noisy 0.182 gap -0.197
+706 clean 0.249 noisy 0.072 gap -0.177
+1236 clean 0.22 noisy 0.072 gap -0.148
+343 clean 0.232 noisy 0.088 gap -0.144
+192 clean -0.148 noisy -0.29 gap -0.142
+1194 clean 0.236 noisy 0.118 gap -0.118
+861 clean 0.142 noisy 0.061 gap -0.081
+1080 clean 0.228 noisy 0.16 gap -0.068
+1104 clean 0.086 noisy 0.018 gap -0.068
+560 clean 0.071 noisy 0.005 gap -0.066
+340 clean 0.082 noisy 0.019 gap -0.063
+128 clean -0.024 noisy -0.082 gap -0.058
+521 clean 0.078 noisy 0.022 gap -0.057
+226 clean 0.214 noisy 0.163 gap -0.051
+614 clean 0.07 noisy 0.02 gap -0.05
+cumulative gap by the k most negative neurons: {5: np.float64(-0.81), 10: np.float64(-1.21), 20: np.float64(-1.63), 50: np.float64(-2.03), 100: np.float64(-2.28), 200: np.float64(-2.52), 400: np.float64(-2.68)}  total gap -1.5
+positive-gap side (neurons contributing more in noisy): sum 1.2  n 662
+
+```

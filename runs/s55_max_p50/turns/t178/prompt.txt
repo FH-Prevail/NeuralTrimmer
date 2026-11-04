@@ -1,0 +1,29 @@
+OUTPUT of Python run 162 of at most 300:
+```
+length 13-20: 5633 items (30.6%)
+length 21-32: 5830 items (31.7%)
+length 33-48: 4893 items (26.6%)
+length 49-60: 1768 items (9.6%)
+length 61-80: 91 items (0.5%)
+length 81-100: 71 items (0.4%)
+length 101-150: 35 items (0.2%)
+length 151-300: 58 items (0.3%)
+median 29.0  90% 49.0  99% 65.0
+{
+ "type": "internals",
+ "model": "original",
+ "windows": 3585,
+ "saved": {
+  "resid_19": "resid_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_19": "attn_out_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_19": "mlp_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_20": "resid_20.npy (n, 2 [x, -x], 1280) at the last patch"
+ },
+ "also": "meta.json (ids, origins, lengths), forecast_q.npy (n, 6, 9), y.npy (targets)",
+ "seconds": 7.2,
+ "files": "/work/fwd_12/"
+}
+{"type": "internals", "model": "original", "items": ["40", "47", "48", "49", "50", "58", "60", "67", "78", "79", "80", "81", "84", "85", "90", "1070", "1274", "1411", "1412", "1413", "2542", "2547", "2732", "3392", "3801", "3803", "3813", "3844", "3846", "3850", "3851", "3854", "3903", "3920", "3921", "3931", "3949", "3956", "3969", "3992", "3993", "3994", "3998", "4002", "4006", "4007", "4009", "
+{"type": "forecast", "model": "edited", "items": ["10000", "1001", "10011", "10017", "10029", "10036", "10038", "10047", "10057", "10062", "10076", "10088", "10097", "10098", "10105", "10117", "1012", "10125", "1013", "10133", "10138", "10143", "10147", "10149", "10159", "10164", "10172", "10177", "
+
+```

@@ -1,0 +1,99 @@
+{
+ "cmd": [
+  "claude",
+  "-p",
+  "--model",
+  "claude-sonnet-5-5",
+  "--effort",
+  "max",
+  "--tools",
+  "",
+  "--strict-mcp-config",
+  "--disable-slash-commands",
+  "--setting-sources",
+  "local",
+  "--settings",
+  "{\"autoMemoryEnabled\": false}",
+  "--system-prompt",
+  "Answer the user's request.",
+  "--output-format",
+  "json",
+  "--resume",
+  "752dac32-c0fb-4a86-a9f8-4226d01168b7"
+ ],
+ "returncode": 0,
+ "seconds": 19.8,
+ "response": {
+  "session_id": "752dac32-c0fb-4a86-a9f8-4226d01168b7",
+  "total_cost_usd": 1.7833735,
+  "usage": {
+   "input_tokens": 4,
+   "cache_creation_input_tokens": 9304,
+   "cache_read_input_tokens": 132705,
+   "output_tokens": 1914,
+   "output_tokens_details": {
+    "thinking_tokens": 1138
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 9304,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 4,
+     "output_tokens": 1914,
+     "cache_read_input_tokens": 132705,
+     "cache_creation_input_tokens": 9304,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 9304
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "num_turns": 1,
+  "is_error": false,
+  "duration_ms": 19072,
+  "modelUsage": {
+   "claude-haiku-5-5": {
+    "inputTokens": 4666,
+    "outputTokens": 27,
+    "thinkingTokens": 0,
+    "cacheReadInputTokens": 0,
+    "cacheCreationInputTokens": 0,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 0,
+    "webSearchRequests": 0,
+    "costUSD": 0.0004801,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000
+   },
+   "claude-sonnet-5-5": {
+    "inputTokens": 110,
+    "outputTokens": 104959,
+    "thinkingTokens": 84730,
+    "cacheReadInputTokens": 1650474,
+    "cacheCreationInputTokens": 142009,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 142009,
+    "webSearchRequests": 0,
+    "costUSD": 1.7828934,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "canonicalModel": "claude-sonnet-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "stop_reason": "end_turn"
+ }
+}

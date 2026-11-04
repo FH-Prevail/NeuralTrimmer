@@ -1,0 +1,36 @@
+OUTPUT of Python run 74 of at most 300:
+```
+/work ['best_0', 'best_1', 'beta_C6.npy', 'edited', 'fwd_1', 'fwd_2', 'fwd_3', 'fwd_4', 'fwd_5', 'fwd_6', 'fwd_7', 'ingredients_v1.npz', 'ingredients_v2.npz', 'notes.md', 'probe1_series.json']
+/work/edited ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+/work/best_1 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+----
+# Notes (TimesFM 2.5 yearly repair)
+- split: md5(item_id)%1000 <500 -> EXPL, >=500 -> CONF (keep CONF untouched until confirmation)
+- fwd_1: original on 18000 windows (9000 items x origins 6,7): CRPS .1389 MASE 3.89; coverage10-90 .53 (nominal .8); median below actual in 71%.
+- fwd_2: INTERNALS (4096 windows, both flips, all layers, last patch). fwd_3: edited(only L19 ff1) vs original on same 18000: CRPS -0.41%, MASE -0.62% (small).
+- offline post-hoc test (EXPL): f' = f + c*h*dall (dall=whole-context mean slope) gives CRPS .1385->.1211 (-12.6%), MASE 3.83->3.32 at c~0.75-1  => main failure = TREND DAMPING.
+- damping depends on context length: model fraction of dall-slope extrapolated: L<=13: 0.04, 14-17: .32, 18-20: .57, 21-32: ~.68, 33-48: .97, 49-64: 1.4; actual ~1.3-2.0 everywhere. In sigma units model 6-step change from last ~0.1-0.3 sigma (L<=13: -0.1) vs actual 0.8-2.7.
+- flip invariance cancels any constant drift => only odd trend-extrapolation can be repaired; down-trends continue less in M4 (actual ratio ~.5) than up-trends (~1.8).
+- no final norm: resid_20 feeds heads directly. post_attn_ln/post_ff_ln RMSNorm => scaling ff1/out by constant is a no-op; only direction edits matter.
+
+## Progress (conversation 2)
+- Probe (fwd_4): clean ramps/exp growth/zigzag-ramps are extrapolated ~perfectly (slope ratio .92-1.06) at all n>=8 -> damping is NOT inherent; it is selective: real random-walk-like (irregular) trends are treated as mean-reverting noise. By dn=dall/scale: monotone(dn>.98) model ratio .96 vs noisy(.35-.9) -.2..+.5; actual ratio ~1.7-1.8 in both.
+- Lag regression: model's response to last diff is NEGATIVE (-0.18) (reverts last move); actual +0.5..0.7 (momentum). Sum-of-lag response to uniform drift: model .43 vs actual 3.0 (h=6, sigma units).
+- Attribution along readout beta (ridge of C6 on resid_20, R2 .85 heldout), per unit slope, clean vs noisy up-trends: tok -2.05 both; M0 .78/-.05, M1 .62/-.74, M2 .36/-.01, M3 .70/.14, M18 .88/.29, M19 1.78/.29, A19 -.55/-.01, A18 -.15/.30; totals clean 2.89 vs noisy -1.15. => gating by trend regularity lives mostly in MLPs 0-3 and 18-19.
+- Slope (OLS slope of last<=32 values in sigma units) is linearly decodable from RMS-normalised resid at every layer (R2 .99 at L0, .89 heldout at L19).
+- Post-hoc oracle: f + 0.75*h*olsslope gives EXPL CRPS .1385->.1221, MASE 3.83->3.34.
+- EDIT v1 (L19 neuron pair 984/316 overwritten: ff0 rows +-rho (slope decode), ff1 cols +-omega, min-norm omega from C-readouts): CRPS -2.6%, MASE -3.0%. Realized profile (-1,-.3,0,.5,.9,1.5) != designed (.75..4.5): mistake = used C_h readouts (change from last) not Z_h, and min-norm direction leaves natural subspace.
+- EDIT v2 (same neurons; omega = kappa*rms_ref*delta_nat/s19, delta_nat = natural-variation (PCA K=60) pattern for dZ_h = h per unit slope with last-value feature fixed; kappa=.5): fwd_6 sample(9000,seed1) origins 6,7: CRPS -10.1%, MASE -11.2% (all categories improve; >80 ctx slightly worse n=84). Saved as /work/best_1. ingredients in /work/ingredients_v2.npz.
+- silu(z)-silu(-z)=z => neuron pair is an exactly linear path; neurons 984,316 are ~dead (importance 300x below median).
+
+----
+/work/fwd_1 ['forecast_original.npz', 'summary.json']
+/work/fwd_2 ['attn_out_0.npy', 'attn_out_1.npy', 'attn_out_10.npy', 'attn_out_11.npy', 'attn_out_12.npy', 'attn_out_13.npy', 'attn_out_14.npy', 'attn_out_15.npy', 'attn_out_16.npy', 'attn_out_17.npy', 'attn_out_18.npy', 'attn_out_19.npy']
+/work/fwd_3 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+/work/fwd_4 ['probe_edited.npy', 'probe_original.npy', 'summary.json']
+/work/fwd_5 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+/work/fwd_6 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+/work/fwd_7 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+
+```

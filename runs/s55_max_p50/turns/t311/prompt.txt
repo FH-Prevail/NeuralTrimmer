@@ -1,0 +1,8 @@
+OUTPUT of Python run 273 of at most 300:
+```
+[h-only (MLP19 hidden readout)] allL13: CRPS +4.22% MASE +7.90% (len-mix: +2.99/+7.55) | HOLD: CRPS +4.29% MASE +8.21% (len-mix: +3.31/+9.47) | shift6 vs v5: slope 0.07 corr 0.41; mean|shift6| 0.33 (v5 0.91)
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.04985
+saved edit stacked_xf.19.ff1.weight: 1638398 of 1638400 entries changed, relative change 0.1727
+installed v5 at lam 0.5 (rel 0.588 )
+
+```

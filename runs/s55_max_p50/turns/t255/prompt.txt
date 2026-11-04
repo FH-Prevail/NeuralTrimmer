@@ -1,0 +1,10 @@
+OUTPUT of Python run 221 of at most 300:
+```
+pre_ff_ln.scale (1280,) 1.2070099115371704
+meta keys ['item_id', 'origin', 'category', 'context_length']
+n W5 src19 2111  n pass19 4069
+matched 2111
+max abs diff xn part 1.9073486e-06  h part 0.0  scale of X 0.23234111
+Q diff 0.0  Y diff 0.0
+
+```

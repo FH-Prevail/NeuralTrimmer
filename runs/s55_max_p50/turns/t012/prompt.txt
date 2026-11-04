@@ -1,0 +1,20 @@
+OUTPUT of Python run 10 of at most 300:
+```
+windows ctx>=13: 14197
+model CRPS (my calc) 0.12980821105577334  tool-saved ql_sum-based: 0.12980821105577334
+model MASE 3.730174983394835
+model                      CRPS 0.1298 MASE 3.730 cov 0.559
+drift full   spread x1.0  CRPS 0.1150 MASE 3.378 cov 0.605
+drift full   spread x1.5  CRPS 0.1126 MASE 3.378 cov 0.752
+drift full   spread x2.0  CRPS 0.1137 MASE 3.378 cov 0.835
+drift full   spread x2.5  CRPS 0.1171 MASE 3.378 cov 0.884
+drift last10 spread x1.0  CRPS 0.1117 MASE 3.141 cov 0.628
+drift last10 spread x1.5  CRPS 0.1096 MASE 3.141 cov 0.768
+drift last10 spread x2.0  CRPS 0.1109 MASE 3.141 cov 0.847
+drift last10 spread x2.5  CRPS 0.1145 MASE 3.141 cov 0.894
+model-median spread x1.0  CRPS 0.1298 cov 0.559
+model-median spread x1.5  CRPS 0.1261 cov 0.709
+model-median spread x2.0  CRPS 0.1260 cov 0.800
+model-median spread x2.5  CRPS 0.1284 cov 0.859
+
+```

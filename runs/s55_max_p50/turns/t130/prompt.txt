@@ -1,0 +1,16 @@
+OUTPUT of Python run 118 of at most 300:
+```
+ALL            0.1096  (-6.9% vs v3a)
+drop drift     0.1097  (-6.8% vs v3a)
+drop last      0.1100  (-6.5% vs v3a)
+drop range     0.1094  (-7.0% vs v3a)
+drop gate      0.1101  (-6.4% vs v3a)
+drop own       0.1119  (-4.9% vs v3a)
+only drift     0.1132  (-3.8% vs v3a)
+only last      0.1148  (-2.4% vs v3a)
+only range     0.1156  (-1.8% vs v3a)
+only gate      0.1140  (-3.1% vs v3a)
+only own       0.1128  (-4.2% vs v3a)
+Huber linear all feats 0.1121
+
+```

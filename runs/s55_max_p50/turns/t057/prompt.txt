@@ -1,0 +1,8 @@
+OUTPUT of Python run 52 of at most 300:
+```
+loaded 0.9677236080169678
+readout R2 on EXPL (train): 0.8946056272106291
+readout R2 on CONF windows: 0.8496767098214824
+|beta| 0.41791699192500764  typical |r_20| 77.46112
+
+```

@@ -1,0 +1,12 @@
+OUTPUT of Python run 131 of at most 300:
+```
+v3a-style sim with x+h decode: EXPL 0.1134 CONF 0.1138  (x only: .1142/.1139)
+B dall6,O6                 EXPL 0.1136 CONF 0.1142   coef [ 1.32 -0.59]
+C s10,O6                   EXPL 0.1165 CONF 0.1144   coef [ 0.86 -0.47]
+D dall6,s10,s32,O6,O3      EXPL 0.1133 CONF 0.1132   coef [ 1.39  0.28 -0.43 -0.72  0.22]
+E D+lev,mnmx               EXPL 0.1122 CONF 0.1132   coef [ 1.31 -0.08 -0.06 -0.93  0.47  0.94]
+F E+s5,curv6,last5,fu      EXPL 0.1122 CONF 0.1124   coef [ 0.54  0.08  0.41 -1.04  0.5   0.66]
+G F+d1,d2,d3               EXPL 0.1123 CONF 0.1125   coef [ 0.56  0.09  0.4  -1.04  0.5   0.66]
+H G+gated                  EXPL 0.1117 CONF 0.1116   coef [ 0.06 -0.01  0.32  1.13 -0.29  0.59]
+
+```

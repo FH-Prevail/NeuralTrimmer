@@ -1,0 +1,8 @@
+OUTPUT of Python run 290 of at most 300:
+```
+gate10 [1236, 696, 706, 192, 343, 1194, 861, 521, 1104, 226] pred removed (clean, noisy): (0.465, 0.136)
+gate30 pred: (0.676, 0.17)  ctrl10 [226, 1080, 770, 910, 324, 603, 353, 227, 1231, 147] pred: (0.217, 0.185)
+saved edit stacked_xf.19.ff1.weight: 12800 of 1638400 entries changed, relative change 0.06266
+edited now: ['stacked_xf.19.ff1.weight']
+
+```

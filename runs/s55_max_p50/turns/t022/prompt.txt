@@ -1,0 +1,22 @@
+OUTPUT of Python run 19 of at most 300:
+```
+horizon | group | model: const, b_zl, b_zrec | actual: const, b_zl, b_zrec
+<cell>:6: RuntimeWarning: invalid value encountered in divide
+h=1 smooth R2>=.9  n= 6815 | model -0.029  0.042  0.529 | actual  0.053 -0.003  0.797
+h=3 smooth R2>=.9  n= 6815 | model -0.074  0.100  1.436 | actual  0.240 -0.000  2.573
+h=6 smooth R2>=.9  n= 6815 | model -0.172  0.224  2.175 | actual  0.411  0.079  4.815
+h=1 noisy R2<.8    n= 4883 | model -0.024 -0.066 -0.437 | actual  0.143  0.028  0.240
+h=3 noisy R2<.8    n= 4883 | model -0.064 -0.138 -0.766 | actual  0.523  0.160  0.347
+h=6 noisy R2<.8    n= 4883 | model -0.093 -0.207 -1.042 | actual  0.769  0.196  1.143
+h=1 all            n=14197 | model  0.027  0.057 -0.453 | actual  0.120  0.007  0.414
+h=3 all            n=14197 | model  0.048  0.136 -0.857 | actual  0.453  0.063  1.021
+h=6 all            n=14197 | model  0.072  0.228 -1.217 | actual  0.736  0.180  1.929
+--- noisy windows: bins of zl (last position rel. to context mean): median model 6-step change, actual 6-step change
+zl -3.10..-0.87 n= 814  model  0.316  actual -0.088
+zl -0.87..-0.03 n= 814  model  0.039  actual  0.146
+zl -0.03.. 0.59 n= 814  model -0.168  actual  0.316
+zl  0.59.. 1.21 n= 814  model -0.275  actual  0.580
+zl  1.21.. 2.01 n= 814  model -0.619  actual  0.713
+zl  2.01.. 5.24 n= 814  model -1.123  actual  1.422
+
+```

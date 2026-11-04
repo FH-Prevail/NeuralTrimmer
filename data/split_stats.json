@@ -1,0 +1,30 @@
+{
+ "dataset": "GIFT-Eval m4_yearly (M4 competition, yearly series)",
+ "horizon": 6,
+ "series_total": 22974,
+ "series_practice": 18379,
+ "series_unseen_never_shown": 4595,
+ "practice_length_min_median_max": [
+  13,
+  29,
+  278
+ ],
+ "practice_categories": {
+  "Micro": 5246,
+  "Finance": 5205,
+  "Macro": 3135,
+  "Industry": 2952,
+  "Other": 961,
+  "Demographic": 879,
+  "unknown": 1
+ },
+ "seed": 20261104,
+ "unseen_categories": {
+  "Finance": 1314,
+  "Micro": 1292,
+  "Macro": 768,
+  "Industry": 764,
+  "Other": 248,
+  "Demographic": 209
+ }
+}

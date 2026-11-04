@@ -1,0 +1,13 @@
+OUTPUT of Python run 143 of at most 300:
+```
+decode time 9.0
+<cell>:26: RuntimeWarning: divide by zero encountered in divide
+original (natural-mix weighted): EXPL CRPS 0.1295 MASE inf | CONF CRPS 0.1299 MASE 3.983
+<cell>:26: RuntimeWarning: divide by zero encountered in divide
+gated50 alpha=0.01: EXPL CRPS 0.1095 MASE inf | CONF CRPS 0.1097 MASE 3.313
+<cell>:26: RuntimeWarning: divide by zero encountered in divide
+gated50 alpha=0.1: EXPL CRPS 0.1095 MASE inf | CONF CRPS 0.1097 MASE 3.313
+<cell>:26: RuntimeWarning: divide by zero encountered in divide
+gated50 alpha=1.0: EXPL CRPS 0.1094 MASE inf | CONF CRPS 0.1097 MASE 3.312
+
+```

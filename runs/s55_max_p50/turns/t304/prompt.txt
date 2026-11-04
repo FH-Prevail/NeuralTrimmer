@@ -1,0 +1,21 @@
+OUTPUT of Python run 268 of at most 300:
+```
+{'item': <StringDtype(na_value=nan)>, 'origin': dtype('int64'), 'L': dtype('int64'), 'src': dtype('int64'), 'expl': dtype('bool'), 'item_s': <StringDtype(na_value=nan)>, 'm': dtype('int64'), 'hold': dtype('bool')}
+[[ 3031.73623115  3683.82142857 10485.            28.        ]
+ [ 2817.08323217  4239.26266276  9124.70019531    75.        ]
+ [ 1419.67320472  6354.98075984  8549.20019531    26.        ]]
+<cell>:8: RuntimeWarning: invalid value encountered in divide
+ctxstats col check (corr with sd6, last6): [np.float64(1.0), np.float64(0.533), np.float64(0.729), np.float64(0.199)] [np.float64(0.729), np.float64(0.776), np.float64(1.0), np.float64(0.264)]
+<cell>:19: RuntimeWarning: invalid value encountered in divide
+<cell>:19: RuntimeWarning: divide by zero encountered in divide
+S6 (before lam) quantiles: [-0.5   0.27  0.7   1.29  2.42]
+Traceback (most recent call last):
+  File "<cell>", line 24, in <module>
+  File "/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+
+```

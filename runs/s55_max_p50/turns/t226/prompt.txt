@@ -1,0 +1,11 @@
+OUTPUT of Python run 199 of at most 300:
+```
+EXACT cols30    nfeat=30 lam2=0.01  CONF crps0 -15.32 mase0 -17.16 | raw crps -12.52 mase -13.98
+EXACT cols30    nfeat=30 lam2=0.1   CONF crps0 -15.05 mase0 -16.47 | raw crps -12.64 mase -13.96
+EXACT E1 (+21)  nfeat=51 lam2=0.01  CONF crps0 -15.67 mase0 -17.89 | raw crps -12.52 mase -14.25
+EXACT E1 (+21)  nfeat=51 lam2=0.1   CONF crps0 -15.44 mase0 -17.38 | raw crps -12.69 mase -14.34
+EXACT E2 (+39)  nfeat=69 lam2=0.01  CONF crps0 -15.83 mase0 -18.20 | raw crps -12.98 mase -15.01
+EXACT E2 (+39)  nfeat=69 lam2=0.1   CONF crps0 -15.70 mase0 -17.81 | raw crps -13.05 mase -14.92
+decoded cols30 (nu=.003,lam2=.01): crps0 -14.44 mase0 -16.19
+
+```

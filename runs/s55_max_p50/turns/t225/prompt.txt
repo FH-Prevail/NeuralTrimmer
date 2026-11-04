@@ -1,0 +1,21 @@
+OUTPUT of Python run 198 of at most 300:
+```
+nu=0.003 lam2=0.003 (EXPL-OOF crps0 -15.82) crps0 -14.46 mase0 -16.27 | raw crps -11.29 mase -12.40
+nu=0.003 lam2=0.01 (EXPL-OOF crps0 -15.84) crps0 -14.44 mase0 -16.19 | raw crps -11.47 mase -12.62
+nu=0.003 lam2=0.03 (EXPL-OOF crps0 -15.69) crps0 -14.32 mase0 -15.89 | raw crps -11.61 mase -12.65
+nu=0.01 lam2=0.003 (EXPL-OOF crps0 -15.88) crps0 -14.50 mase0 -16.33 | raw crps -11.38 mase -12.60
+nu=0.01 lam2=0.01 (EXPL-OOF crps0 -15.90) crps0 -14.48 mase0 -16.24 | raw crps -11.56 mase -12.79
+nu=0.01 lam2=0.03 (EXPL-OOF crps0 -15.76) crps0 -14.36 mase0 -15.94 | raw crps -11.68 mase -12.80
+per-length-bin CONF: new vs v3b-1 (CRPS%, MASE%)
+  [ 13,  21) n= 2435  new:  -21.2  -22.0 | v3b-1:  -19.7  -19.7
+  [ 21,  33) n= 4217  new:  -14.2  -16.9 | v3b-1:  -13.1  -14.5
+  [ 33,  41) n= 2683  new:  -12.4  -13.8 | v3b-1:  -10.6  -12.2
+  [ 41,  49) n= 1831  new:   -2.5   -8.3 | v3b-1:   -0.0   -7.8
+  [ 49,  61) n=  491  new:   -4.1   -9.6 | v3b-1:    1.0   -6.9
+  [ 61,  81) n=  594  new:    8.5   -1.0 | v3b-1:   16.3    4.6
+  [ 81, 999) n=  707  new:    8.5    5.7 | v3b-1:   19.9   24.0
+by origin CONF (new CRPS%, v3b-1 CRPS%): {6: (np.float64(-15.6), np.float64(-13.6)), 7: (np.float64(-14.7), np.float64(-12.6)), 8: (np.float64(-10.2), np.float64(-8.2)), 9: (np.float64(-8.5), np.float64(-6.5))}
+level-2 coefficients (std-scaled), nu=.003 lam2=.01:
+{'mnmx': np.float64(-0.672), 's32': np.float64(0.481), 'dall6': np.float64(0.427), 'O6': np.float64(-0.36), 'O6*vol': np.float64(0.327), 'dall6*lnLc': np.float64(0.325), 'lev': np.float64(0.319), 'O6*mad': np.float64(-0.306), 's10*vol': np.float64(-0.269), 'O3': np.float64(-0.259), 'dall6*dn': np.float64(-0.224), 'd1': np.float64(0.203)}
+
+```

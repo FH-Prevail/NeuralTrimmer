@@ -1,0 +1,27 @@
+OUTPUT of Python run 240 of at most 300:
+```
+HOLD L>=13
+  v5 vs orig  crps -17.60 (se 1.25) mase -19.93 (se 0.91) n=3610
+  v4b vs orig crps -17.31 (se 1.17) mase -19.39 (se 0.85) n=3610
+  v5 vs v4b   crps -0.35 (se 0.38) mase -0.68 (se 0.32) n=3610
+HOLD L<13
+  v5 vs orig  crps -21.23 (se 1.38) mase -20.80 (se 1.07) n=960
+  v4b vs orig crps -21.42 (se 1.40) mase -21.06 (se 1.13) n=960
+  v5 vs v4b   crps +0.23 (se 0.33) mase +0.34 (se 0.27) n=960
+HOLD all
+  v5 vs orig  crps -18.49 (se 1.00) mase -20.12 (se 0.74) n=4570
+  v4b vs orig crps -18.32 (se 0.95) mase -19.76 (se 0.71) n=4570
+  v5 vs v4b   crps -0.21 (se 0.30) mase -0.45 (se 0.26) n=4570
+HOLD L>=13 origin0-mix: v5 vs orig crps -17.34 (se 1.31) mase -19.27 (se 1.12) n=3610
+                         v4b vs orig crps -17.18 (se 1.19) mase -19.20 (se 0.95) n=3610
+                         v5 vs v4b  crps -0.19 (se 0.43) mase -0.09 (se 0.53) n=3610
+ HOLD ctx 13-20: v5 vs orig crps -17.90 (se 1.91) mase -20.30 (se 1.43) n=1057 | v4b vs orig crps -18.08 (se 1.89) mase -20.12 (se 1.48) n=1057 | v5 vs v4b crps +0.22 (se 0.51) mase -0.23 (se 0.38) n=1057
+ HOLD ctx 21-32: v5 vs orig crps -18.66 (se 2.19) mase -21.13 (se 1.46) n=1199 | v4b vs orig crps -17.99 (se 2.20) mase -20.09 (se 1.48) n=1199 | v5 vs v4b crps -0.82 (se 0.51) mase -1.30 (se 0.38) n=1199
+ HOLD ctx 33-48: v5 vs orig crps -16.52 (se 2.36) mase -18.71 (se 1.86) n=1237 | v4b vs orig crps -16.20 (se 1.72) mase -18.42 (se 1.48) n=1237 | v5 vs v4b crps -0.38 (se 1.04) mase -0.35 (se 0.83) n=1237
+ HOLD ctx 49-80: v5 vs orig crps -9.76 (se 7.26) mase -12.42 (se 6.68) n=97 | v4b vs orig crps -13.27 (se 4.89) mase -15.61 (se 4.48) n=97 | v5 vs v4b crps +4.05 (se 3.33) mase +3.78 (se 3.65) n=97
+ HOLD L>=13 origin 6: v5 vs orig crps -17.81 (se 1.70) mase -21.19 (se 1.25) n=1833 | v4b vs orig crps -16.87 (se 1.60) mase -20.10 (se 1.16) n=1833
+ HOLD L>=13 origin 7: v5 vs orig crps -17.36 (se 1.84) mase -18.54 (se 1.32) n=1777 | v4b vs orig crps -17.78 (se 1.71) mase -18.59 (se 1.25) n=1777
+md5 500-749 L>=13  v5 vs orig crps -17.61 (se 1.50) mase -21.00 (se 0.97) n=3472 | v4b vs orig crps -16.75 (se 1.39) mase -19.97 (se 0.89) n=3472 | v5 vs v4b crps -1.03 (se 0.38) mase -1.29 (se 0.35) n=3472
+md5<500 L>=13  v5 vs orig crps -21.14 (se 0.90) mase -22.86 (se 0.69) n=7067 | v4b vs orig crps -19.91 (se 0.83) mase -21.21 (se 0.64) n=7067 | v5 vs v4b crps -1.53 (se 0.26) mase -2.10 (se 0.25) n=7067
+
+```

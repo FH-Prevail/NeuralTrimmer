@@ -1,0 +1,14 @@
+OUTPUT of Python run 209 of at most 300:
+```
+unweighted ridge       orc     R2vsOracle 0.882 | m=0.9 crps0 -15.17 mase0 -16.75 raw -12.62/-13.75 | m=1.0 crps0 -14.84 mase0 -16.69 raw -12.08/-13.45
+unweighted ridge       mix.15  R2vsOracle 0.878 | m=0.9 crps0 -15.63 mase0 -17.35 raw -13.15/-14.37 | m=1.0 crps0 -15.28 mase0 -17.29 raw -12.61/-14.08
+unweighted ridge       mix.4   R2vsOracle 0.846 | m=0.9 crps0 -16.05 mase0 -17.88 raw -13.60/-14.78 | m=1.0 crps0 -15.58 mase0 -17.74 raw -12.95/-14.39
+sd-weighted ridge      orc     R2vsOracle 0.876 | m=0.9 crps0 -15.09 mase0 -16.67 raw -12.51/-13.59 | m=1.0 crps0 -14.78 mase0 -16.63 raw -11.98/-13.29
+sd-weighted ridge      mix.15  R2vsOracle 0.872 | m=0.9 crps0 -15.55 mase0 -17.20 raw -13.02/-14.11 | m=1.0 crps0 -15.26 mase0 -17.20 raw -12.52/-13.86
+sd-weighted ridge      mix.4   R2vsOracle 0.841 | m=0.9 crps0 -15.98 mase0 -17.66 raw -13.43/-14.40 | m=1.0 crps0 -15.64 mase0 -17.64 raw -12.89/-14.12
+sqrt(sd)-weighted ridge orc     R2vsOracle 0.880 | m=0.9 crps0 -15.15 mase0 -16.73 raw -12.59/-13.70 | m=1.0 crps0 -14.83 mase0 -16.69 raw -12.07/-13.42
+sqrt(sd)-weighted ridge mix.15  R2vsOracle 0.876 | m=0.9 crps0 -15.62 mase0 -17.31 raw -13.12/-14.28 | m=1.0 crps0 -15.30 mase0 -17.29 raw -12.61/-14.02
+sqrt(sd)-weighted ridge mix.4   R2vsOracle 0.846 | m=0.9 crps0 -16.07 mase0 -17.84 raw -13.59/-14.71 | m=1.0 crps0 -15.68 mase0 -17.77 raw -13.01/-14.40
+elapsed 30 s
+
+```

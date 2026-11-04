@@ -1,0 +1,412 @@
+{
+ "m4_quarterly": {
+  "config": "m4_quarterly/Q/short",
+  "windows": 24000,
+  "prediction_length": 8,
+  "windows_per_series": 1,
+  "season": 4,
+  "original": {
+   "crps": 0.07606785823044443,
+   "mase": 1.2049703671768102,
+   "n": 24000
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.076067860075728,
+   "mase": 1.2049703896311814
+  },
+  "edited": {
+   "crps": 0.08078866342775821,
+   "mase": 1.2803627658045993,
+   "n": 24000
+  },
+  "paired": {
+   "n": 24000,
+   "crps_ref": 0.07606785823044443,
+   "crps_new": 0.08078866342775821,
+   "crps_diff": 0.004720805197313781,
+   "crps_diff_se": 0.00041371931293046583,
+   "crps_rel_change_pct": 6.206044585891057,
+   "mase_ref": 1.2049703671768102,
+   "mase_new": 1.2803627658045993,
+   "mase_diff": 0.07539239862778895,
+   "mase_diff_se": 0.0047473439668892755,
+   "mase_rel_change_pct": 6.256784455573779,
+   "series_better_crps": 11350,
+   "series_worse_crps": 12650
+  },
+  "seconds": 114.0
+ },
+ "m4_monthly": {
+  "config": "m4_monthly/M/short",
+  "windows": 48000,
+  "prediction_length": 18,
+  "windows_per_series": 1,
+  "season": 12,
+  "original": {
+   "crps": 0.09402596752101772,
+   "mase": 0.9461520730029279,
+   "n": 48000
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0940259682317909,
+   "mase": 0.9461520763200302
+  },
+  "edited": {
+   "crps": 0.10643986006985245,
+   "mase": 1.155007084093441,
+   "n": 48000
+  },
+  "paired": {
+   "n": 48000,
+   "crps_ref": 0.09402596752101772,
+   "crps_new": 0.10643986006985245,
+   "crps_diff": 0.012413892548834756,
+   "crps_diff_se": 0.00027639433278530085,
+   "crps_rel_change_pct": 13.202621441847825,
+   "mase_ref": 0.9461520730029279,
+   "mase_new": 1.155007084093441,
+   "mase_diff": 0.20885501109051333,
+   "mase_diff_se": 0.0029374691415190797,
+   "mase_rel_change_pct": 22.07414823154618,
+   "series_better_crps": 18449,
+   "series_worse_crps": 29551
+  },
+  "seconds": 447.4
+ },
+ "m4_weekly": {
+  "config": "m4_weekly/W/short",
+  "windows": 359,
+  "prediction_length": 13,
+  "windows_per_series": 1,
+  "season": 1,
+  "original": {
+   "crps": 0.03672889162644978,
+   "mase": 2.002005594870471,
+   "n": 359
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0367288999392248,
+   "mase": 2.002006738398413
+  },
+  "edited": {
+   "crps": 0.058016134698716575,
+   "mase": 5.34327240669853,
+   "n": 359
+  },
+  "paired": {
+   "n": 359,
+   "crps_ref": 0.03672889162644978,
+   "crps_new": 0.058016134698716575,
+   "crps_diff": 0.021287243072266804,
+   "crps_diff_se": 0.0022774828025295332,
+   "crps_rel_change_pct": 57.9577605792414,
+   "mase_ref": 2.002005594870471,
+   "mase_new": 5.34327240669853,
+   "mase_diff": 3.3412668118280586,
+   "mase_diff_se": 0.3571673355578634,
+   "mase_rel_change_pct": 166.89597773298115,
+   "series_better_crps": 98,
+   "series_worse_crps": 261
+  },
+  "seconds": 12.5
+ },
+ "m4_hourly": {
+  "config": "m4_hourly/H/short",
+  "windows": 414,
+  "prediction_length": 48,
+  "windows_per_series": 1,
+  "season": 24,
+  "original": {
+   "crps": 0.0236036840203241,
+   "mase": 0.7336223466489454,
+   "n": 414
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0236036871968026,
+   "mase": 0.7336225635960946
+  },
+  "edited": {
+   "crps": 0.045298942296162145,
+   "mase": 1.3280368207705486,
+   "n": 414
+  },
+  "paired": {
+   "n": 414,
+   "crps_ref": 0.0236036840203241,
+   "crps_new": 0.045298942296162145,
+   "crps_diff": 0.02169525827583805,
+   "crps_diff_se": 0.007951195737332557,
+   "crps_rel_change_pct": 91.91471236929459,
+   "mase_ref": 0.7336223466489454,
+   "mase_new": 1.3280368207705486,
+   "mase_diff": 0.5944144741216033,
+   "mase_diff_se": 0.05267083377153054,
+   "mase_rel_change_pct": 81.02458667416299,
+   "series_better_crps": 66,
+   "series_worse_crps": 348
+  },
+  "seconds": 5.7
+ },
+ "hospital": {
+  "config": "hospital/M/short",
+  "windows": 767,
+  "prediction_length": 12,
+  "windows_per_series": 1,
+  "season": 12,
+  "original": {
+   "crps": 0.0507028138330374,
+   "mase": 0.7589560541337784,
+   "n": 767
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0507028122166365,
+   "mase": 0.7589560550538742
+  },
+  "edited": {
+   "crps": 0.05746328667574634,
+   "mase": 0.8022007761138127,
+   "n": 767
+  },
+  "paired": {
+   "n": 767,
+   "crps_ref": 0.0507028138330374,
+   "crps_new": 0.05746328667574634,
+   "crps_diff": 0.006760472842708949,
+   "crps_diff_se": 0.0036269076048242987,
+   "crps_rel_change_pct": 13.333525955721019,
+   "mase_ref": 0.7589560541337784,
+   "mase_new": 0.8022007761138127,
+   "mase_diff": 0.04324472198003448,
+   "mase_diff_se": 0.009043583083008316,
+   "mase_rel_change_pct": 5.6979217366400885,
+   "series_better_crps": 356,
+   "series_worse_crps": 411
+  },
+  "seconds": 1.8
+ },
+ "covid_deaths": {
+  "config": "covid_deaths/D/short",
+  "windows": 266,
+  "prediction_length": 30,
+  "windows_per_series": 1,
+  "season": 1,
+  "original": {
+   "crps": 0.03520742654748386,
+   "mase": 36.90652729237383,
+   "n": 266
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.035207333217684,
+   "mase": 36.90652519783753
+  },
+  "edited": {
+   "crps": 0.05819737717407922,
+   "mase": 41.01416097525767,
+   "n": 266
+  },
+  "paired": {
+   "n": 266,
+   "crps_ref": 0.03520742654748386,
+   "crps_new": 0.05819737717407922,
+   "crps_diff": 0.02298995062659536,
+   "crps_diff_se": 0.008343872830922479,
+   "crps_rel_change_pct": 65.29858294411002,
+   "mase_ref": 36.90652729237383,
+   "mase_new": 41.01416097525767,
+   "mase_diff": 4.107633682883827,
+   "mase_diff_se": 0.5781457150324757,
+   "mase_rel_change_pct": 11.129829827507521,
+   "series_better_crps": 52,
+   "series_worse_crps": 178
+  },
+  "seconds": 1.0
+ },
+ "us_births/M": {
+  "config": "us_births/M/short",
+  "windows": 2,
+  "prediction_length": 12,
+  "windows_per_series": 2,
+  "season": 12,
+  "original": {
+   "crps": 0.012589301887481861,
+   "mase": 0.6082879566001785,
+   "n": 2
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0125893064709787,
+   "mase": 0.6082879638609939
+  },
+  "edited": {
+   "crps": 0.019410574199926714,
+   "mase": 0.9652653505580682,
+   "n": 2
+  },
+  "paired": {
+   "n": 2,
+   "crps_ref": 0.012589301887481861,
+   "crps_new": 0.019410574199926714,
+   "crps_diff": 0.0068212723124448545,
+   "crps_diff_se": 0.0012825692863317768,
+   "crps_rel_change_pct": 54.18308634911336,
+   "mase_ref": 0.6082879566001785,
+   "mase_new": 0.9652653505580682,
+   "mase_diff": 0.3569773939578896,
+   "mase_diff_se": 0.0021822180048805535,
+   "mase_rel_change_pct": 58.685592914430686,
+   "series_better_crps": 0,
+   "series_worse_crps": 2
+  },
+  "seconds": 0.3
+ },
+ "us_births/W": {
+  "config": "us_births/W/short",
+  "windows": 14,
+  "prediction_length": 8,
+  "windows_per_series": 14,
+  "season": 1,
+  "original": {
+   "crps": 0.012755771189270492,
+   "mase": 1.086583949469386,
+   "n": 14
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.0127557711261431,
+   "mase": 1.0865839544744331
+  },
+  "edited": {
+   "crps": 0.014403898872939726,
+   "mase": 1.233917192297513,
+   "n": 14
+  },
+  "paired": {
+   "n": 14,
+   "crps_ref": 0.012755771189270492,
+   "crps_new": 0.014403898872939726,
+   "crps_diff": 0.0016481276836692298,
+   "crps_diff_se": 0.0006041419489824469,
+   "crps_rel_change_pct": 12.920643207017944,
+   "mase_ref": 1.086583949469386,
+   "mase_new": 1.233917192297513,
+   "mase_diff": 0.14733324282812726,
+   "mase_diff_se": 0.06235385258924583,
+   "mase_rel_change_pct": 13.559306015892727,
+   "series_better_crps": 4,
+   "series_worse_crps": 10
+  },
+  "seconds": 1.6
+ },
+ "saugeenday/M": {
+  "config": "saugeen/M/short",
+  "windows": 7,
+  "prediction_length": 12,
+  "windows_per_series": 7,
+  "season": 12,
+  "original": {
+   "crps": 0.29799740826457527,
+   "mase": 0.7143579833408713,
+   "n": 7
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.2979973343270517,
+   "mase": 0.7143579153975297
+  },
+  "edited": {
+   "crps": 0.30070537085036947,
+   "mase": 0.7243168419956421,
+   "n": 7
+  },
+  "paired": {
+   "n": 7,
+   "crps_ref": 0.29799740826457527,
+   "crps_new": 0.30070537085036947,
+   "crps_diff": 0.002707962585794211,
+   "crps_diff_se": 0.00486810662454199,
+   "crps_rel_change_pct": 0.9087201803412873,
+   "mase_ref": 0.7143579833408713,
+   "mase_new": 0.7243168419956421,
+   "mase_diff": 0.0099588586547708,
+   "mase_diff_se": 0.013534778466082689,
+   "mase_rel_change_pct": 1.394099161347052,
+   "series_better_crps": 3,
+   "series_worse_crps": 4
+  },
+  "seconds": 0.6
+ },
+ "saugeenday/W": {
+  "config": "saugeen/W/short",
+  "windows": 20,
+  "prediction_length": 8,
+  "windows_per_series": 20,
+  "season": 1,
+  "original": {
+   "crps": 0.37806345202737707,
+   "mase": 1.2478240541737238,
+   "n": 20
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.3780635645502282,
+   "mase": 1.2478244362544069
+  },
+  "edited": {
+   "crps": 0.4285355939862741,
+   "mase": 1.3983137171614006,
+   "n": 20
+  },
+  "paired": {
+   "n": 20,
+   "crps_ref": 0.37806345202737707,
+   "crps_new": 0.4285355939862741,
+   "crps_diff": 0.05047214195889706,
+   "crps_diff_se": 0.028394736193227445,
+   "crps_rel_change_pct": 13.35017751338793,
+   "mase_ref": 1.2478240541737238,
+   "mase_new": 1.3983137171614006,
+   "mase_diff": 0.15048966298767685,
+   "mase_diff_se": 0.08687542327212645,
+   "mase_rel_change_pct": 12.060166854799665,
+   "series_better_crps": 7,
+   "series_worse_crps": 13
+  },
+  "seconds": 3.2
+ },
+ "hierarchical_sales/W": {
+  "config": "hierarchical_sales/W/short",
+  "windows": 472,
+  "prediction_length": 8,
+  "windows_per_series": 4,
+  "season": 1,
+  "original": {
+   "crps": 0.34775591170251063,
+   "mase": 0.7191135950769253,
+   "n": 472
+  },
+  "leaderboard_timesfm25": {
+   "crps": 0.3477559083695211,
+   "mase": 0.7191135875727374
+  },
+  "edited": {
+   "crps": 0.4098944392480387,
+   "mase": 0.7848947915905004,
+   "n": 472
+  },
+  "paired": {
+   "n": 472,
+   "crps_ref": 0.34775591170251063,
+   "crps_new": 0.4098944392480387,
+   "crps_diff": 0.06213852754552804,
+   "crps_diff_se": 0.00830947261847545,
+   "crps_rel_change_pct": 17.86843169432148,
+   "mase_ref": 0.7191135950769253,
+   "mase_new": 0.7848947915905004,
+   "mase_diff": 0.06578119651357504,
+   "mase_diff_se": 0.007098790195276555,
+   "mase_rel_change_pct": 9.147538992992931,
+   "series_better_crps": 161,
+   "series_worse_crps": 311
+  },
+  "seconds": 1.7
+ },
+ "restaurant": {
+  "skipped": "has missing values"
+ }
+}

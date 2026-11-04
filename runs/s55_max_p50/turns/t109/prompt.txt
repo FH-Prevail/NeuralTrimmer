@@ -1,0 +1,11 @@
+OUTPUT of Python run 99 of at most 300:
+```
+train windows 8192 unique items 2048
+target     O6  dall6  needed(1.4)
+alpha                            
+10      0.821  0.844        0.830
+30      0.823  0.842        0.830
+100     0.822  0.836        0.826
+300     0.814  0.822        0.813
+
+```

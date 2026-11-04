@@ -1,0 +1,7 @@
+OUTPUT of Python run 185 of at most 300:
+```
+['stacked_xf.19.attn.key_ln.scale', 'stacked_xf.19.attn.out.weight', 'stacked_xf.19.attn.per_dim_scale.per_dim_scale', 'stacked_xf.19.attn.qkv_proj.weight', 'stacked_xf.19.attn.query_ln.scale', 'stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight', 'stacked_xf.19.post_attn_ln.scale', 'stacked_xf.19.post_ff_ln.scale', 'stacked_xf.19.pre_attn_ln.scale', 'stacked_xf.19.pre_ff_ln.scale']
+{'item_id': ((18000,), dtype('<U5')), 'origin': ((18000,), dtype('int64')), 'category': ((18000,), dtype('<U11')), 'context_length': ((18000,), dtype('int64')), 'y': ((18000, 6), dtype('float64')), 'q': ((18000, 6, 9), dtype('float32')), 'ql_sum': ((18000,), dtype('float64')), 'abs_y': ((18000,), dtype('float64')), 'mase': ((18000,), dtype('float64'))}
+dict_keys(['type', 'windows', 'skipped_too_short', 'edited_tensors', 'models', 'paired_edited_minus_original', 'breakdown', 'seconds', 'files'])
+
+```

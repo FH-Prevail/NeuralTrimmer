@@ -1,0 +1,9 @@
+OUTPUT of Python run 202 of at most 300:
+```
+reconstruction of v3b-1: max|ff0 diff| 9.04e-09  max|ff1 diff| 4.93e-05
+beta_full at pair cols (should be ~0 or excluded): [0. 0.]
+decoded s_new vs exact oracle on CONF: corr 0.940 ; std s_new 0.706 vs std(0.819*s_old) 0.639 ; corr(s_new, s_old) 0.906
+norms: rho_new 1.415 vs rho_old 1.546 ; beta_new 1.134 vs beta_old 0.926 ; zeroed pair entries of beta_new: [ 0.0055 -0.0032]
+saved cand_v4a; change vs best_3: ||ff1_n-ff1_b3||/||ff1_b3-ff1_o|| = 0.59
+
+```

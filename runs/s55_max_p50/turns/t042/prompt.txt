@@ -1,0 +1,89 @@
+OUTPUT of Python run 38 of at most 300:
+```
+/work:
+total 4
+drwxr-xr-x.  1 1000 1000   58 Nov  4 13:52 .
+drwxr-xr-x. 12 1000 1000  320 Nov  4 13:59 ..
+drwxr-xr-x.  1 1000 1000   56 Nov  4 13:52 edited
+drwxr-xr-x.  1 1000 1000   66 Nov  4 13:32 fwd_1
+drwxr-xr-x.  1 1000 1000 1614 Nov  4 13:36 fwd_2
+drwxr-xr-x.  1 1000 1000  104 Nov  4 13:53 fwd_3
+-rw-r--r--.  1 1000 1000  133 Nov  4 13:31 notes.md
+
+/work/edited:
+total 6404
+drwxr-xr-x. 1 1000 1000      56 Nov  4 13:52 .
+drwxr-xr-x. 1 1000 1000      58 Nov  4 13:52 ..
+-rw-r--r--. 1 1000 1000 6553728 Nov  4 13:52 stacked_xf.19.ff1.weight.npy
+
+/work/fwd_1:
+total 4012
+drwxr-xr-x. 1 1000 1000      66 Nov  4 13:32 .
+drwxr-xr-x. 1 1000 1000      58 Nov  4 13:52 ..
+-rw-r--r--. 1 1000 1000 4102432 Nov  4 13:32 forecast_original.npz
+-rw-r--r--. 1 1000 1000    1839 Nov  4 13:32 summary.json
+
+/work/fwd_2:
+total 2581908
+drwxr-xr-x. 1 1000 1000     1614 Nov  4 13:36 .
+drwxr-xr-x. 1 1000 1000       58 Nov  4 13:52 ..
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_0.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_1.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_10.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_11.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_12.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_13.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_14.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_15.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_16.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_17.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_18.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_19.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_2.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_3.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_4.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_5.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_6.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_7.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_8.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 attn_out_9.npy
+-rw-r--r--. 1 1000 1000   884864 Nov  4 13:36 forecast_q.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 head_point_hidden.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 head_quantile_hidden.npy
+-rw-r--r--. 1 1000 1000   105347 Nov  4 13:36 meta.json
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_0.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_1.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_10.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_11.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_12.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_13.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_14.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_15.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_16.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_17.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_18.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_19.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_2.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_3.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_4.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_5.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_6.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_7.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_8.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 mlp_9.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_0.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_1.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_10.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_11.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_12.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_13.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_14.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_15.npy
+-rw-r--r--. 1 1000 1000 41943168 Nov  4 13:36 resid_16.npy
+
+# Notes (TimesFM 2.5 yearly repair)
+
+- split: md5(item_id)%1000 <500 -> EXPL, >=500 -> CONF (keep CONF untouched until confirmation)
+
+
+```

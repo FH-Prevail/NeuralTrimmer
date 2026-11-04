@@ -1,0 +1,22 @@
+OUTPUT of Python run 18 of at most 300:
+```
+<cell>:17: RuntimeWarning: invalid value encountered in divide
+windows 14197
+R2lin bin | n | median ramp slope (norm) | median model slope T | median actual A | T/ramp | A/ramp   (positive-slope windows only)
+0.000-0.500 n= 1582 ramp=0.058 T=-0.038 A=0.066  T/ramp=-0.60 A/ramp=1.14
+0.500-0.800 n= 1961 ramp=0.124 T=-0.058 A=0.123  T/ramp=-0.47 A/ramp=1.09
+0.800-0.900 n= 2329 ramp=0.142 T=0.013 A=0.209  T/ramp=0.12 A/ramp=1.69
+0.900-0.950 n= 2603 ramp=0.146 T=0.076 A=0.226  T/ramp=0.58 A/ramp=1.65
+0.950-0.980 n= 2394 ramp=0.107 T=0.100 A=0.191  T/ramp=0.78 A/ramp=1.54
+0.980-0.995 n= 1597 ramp=0.104 T=0.106 A=0.169  T/ramp=0.92 A/ramp=1.46
+0.995-1.010 n=   87 ramp=0.165 T=0.114 A=0.170  T/ramp=0.80 A/ramp=1.08
+--- near-linear (R2>0.95, up) by context length
+N  13- 16 n= 708 ramp=0.246 T=0.120 A=0.239  T/ramp=0.49 A/ramp=0.94
+N  17- 20 n= 258 ramp=0.188 T=0.141 A=0.205  T/ramp=0.75 A/ramp=1.12
+N  21- 26 n= 530 ramp=0.154 T=0.120 A=0.245  T/ramp=0.80 A/ramp=1.62
+N  27- 32 n= 290 ramp=0.122 T=0.095 A=0.172  T/ramp=0.81 A/ramp=1.44
+N  33- 40 n=1977 ramp=0.101 T=0.103 A=0.169  T/ramp=1.01 A/ramp=1.66
+N  41- 64 n= 279 ramp=0.078 T=0.068 A=0.087  T/ramp=0.88 A/ramp=1.18
+N  65-300 n=  36 ramp=0.045 T=0.024 A=0.025  T/ramp=0.58 A/ramp=0.58
+
+```

@@ -1,0 +1,22 @@
+OUTPUT of Python run 154 of at most 300:
+```
+POOLED fit (EXPL ctx>=13) -> eval on CONF by bin: orig / v3b1 / oracle-with-own-forecast
+13-16: n= 1470 orig 0.1444 | v3b1 -18.0% | oracle pooled -17.1% | mase 3.749 / 2.986 / 2.859
+17-20: n=  575 orig 0.1589 | v3b1 -18.0% | oracle pooled -15.6% | mase 3.554 / 2.866 / 2.807
+21-26: n= 1638 orig 0.1613 | v3b1 -20.6% | oracle pooled -21.6% | mase 4.954 / 3.874 / 3.675
+27-32: n=  640 orig 0.1556 | v3b1 -14.8% | oracle pooled -17.0% | mase 4.127 / 3.477 / 3.476
+33-48: n= 2509 orig 0.1063 | v3b1 -10.2% | oracle pooled -4.5% | mase 3.152 / 2.719 / 2.835
+49-999: n=  250 orig 0.0821 | v3b1 -1.6% | oracle pooled +9.5% | mase 4.023 / 4.036 / 4.660
+13-999: n= 7082 orig 0.1338 | v3b1 -15.7% | oracle pooled -13.8% | mase 3.844 / 3.169 / 3.154
+PER-BIN fit:
+13-16: v3b1 -18.0% | oracle per-bin -15.5% | mase 3.749 / 2.986 / 2.858
+17-20: v3b1 -18.0% | oracle per-bin -13.2% | mase 3.554 / 2.866 / 2.860
+21-26: v3b1 -20.6% | oracle per-bin -21.1% | mase 4.954 / 3.874 / 3.700
+27-32: v3b1 -14.8% | oracle per-bin -16.3% | mase 4.127 / 3.477 / 3.533
+33-48: v3b1 -10.2% | oracle per-bin -7.8% | mase 3.152 / 2.719 / 2.727
+49-999: v3b1 -1.6% | oracle per-bin +8.0% | mase 4.023 / 4.036 / 4.516
+h 1 corr(v3b1 shift, oracle shift)=0.686  std v3b1 0.098 oracle 0.293  slope v3b1 on oracle 0.29
+h 3 corr(v3b1 shift, oracle shift)=0.845  std v3b1 0.334 oracle 0.677  slope v3b1 on oracle 0.50
+h 6 corr(v3b1 shift, oracle shift)=0.902  std v3b1 0.713 oracle 1.119  slope v3b1 on oracle 0.65
+
+```

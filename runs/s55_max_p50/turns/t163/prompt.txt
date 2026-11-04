@@ -1,0 +1,23 @@
+OUTPUT of Python run 148 of at most 300:
+```
+['best_0', 'best_1', 'best_2', 'best_3', 'beta_C6.npy', 'cal_req.json', 'edited', 'expl_blocks.json', 'fwd_1', 'fwd_10', 'fwd_11', 'fwd_12', 'fwd_2', 'fwd_3', 'fwd_4', 'fwd_5', 'fwd_6', 'fwd_7', 'fwd_8', 'fwd_9', 'ingredients_v1.npz', 'ingredients_v2.npz', 'ingredients_v3.npz', 'ingredients_v3b1.npz', 'long_req.json', 'notes.md', 'probe1_series.json', 'probe6.npz']
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+/work/fwd_1 11-04 13:32 ['forecast_original.npz', 'summary.json'] 
+/work/fwd_2 11-04 13:36 ['resid_0.npy', 'attn_out_0.npy', 'mlp_0.npy', 'resid_1.npy', 'attn_out_1.npy', 'mlp_1.npy'] ...
+/work/fwd_3 11-04 13:53 ['forecast_original.npz', 'forecast_edited.npz', 'summary.json'] 
+/work/fwd_4 11-04 14:05 ['probe_original.npy', 'probe_edited.npy', 'summary.json'] 
+/work/fwd_5 11-04 14:14 ['forecast_original.npz', 'forecast_edited.npz', 'summary.json'] 
+/work/fwd_6 11-04 14:19 ['forecast_original.npz', 'forecast_edited.npz', 'summary.json'] 
+/work/fwd_7 11-04 14:23 ['resid_19.npy', 'attn_out_19.npy', 'resid_20.npy', 'meta.json', 'forecast_q.npy', 'y.npy'] ...
+/work/fwd_8 11-04 14:39 ['resid_19.npy', 'attn_out_19.npy', 'mlp_19.npy', 'resid_20.npy', 'meta.json', 'forecast_q.npy'] ...
+/work/fwd_9 11-04 14:39 ['resid_19.npy', 'attn_out_19.npy', 'mlp_19.npy', 'resid_20.npy', 'meta.json', 'forecast_q.npy'] ...
+/work/fwd_10 11-04 14:45 ['forecast_original.npz', 'forecast_edited.npz', 'summary.json'] 
+/work/fwd_11 11-04 15:09 ['forecast_original.npz', 'forecast_edited.npz', 'summary.json'] 
+/work/fwd_12 11-04 15:10 ['resid_19.npy', 'attn_out_19.npy', 'mlp_19.npy', 'resid_20.npy', 'meta.json', 'forecast_q.npy'] ...
+.1139 vs orig .1332 on CONF L>=13): v3a-style .1142/.1139 (EXPL oof/CONF); +h readout(rank-1 ff1 update) H-set(24 targets incl gated products) .1117/.1116; per-h free rank2 .1101/.1095 (profiles: pi1~[.165,.336,.532,.723,.876,1], pi2=[-.33,-.48,-.49,-.29,.13,.57]).
+- GBM(odd) ceiling with exact feats: -5.5% vs v3a; odd-linear gated -4.5%; decode noise eats most.
+- v3b-1 BUILT (ingredients_v3b1.npz): same dnat pattern, rho_x & beta over [x_n,h] for H-set combo; sim says ~-2% vs v3a. best_2 = v3a (backup).
+- fwd_11 = v3b-1 vs original on fwd_10 windows (sample 9000 seed1, origins 6,7): CRPS .13850->.11497 (-16.99%, se .00066), MASE 3.916->3.214 (-17.9%); v3a was -15.04/-15.6 => v3b-1 is -2.3% CRPS/-2.7% MASE better than v3a. Saved /work/best_3. L>80 bin worse (+11% CRPS, n=84), 41-80 -5.1%.
+
+
+```

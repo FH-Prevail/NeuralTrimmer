@@ -1,0 +1,15 @@
+OUTPUT of Python run 195 of at most 300:
+```
+EXPL-OOF: optimal strength multiplier by origin (CRPS-sim), and gain at lam=1 / at best
+origin 6     n= 3128  lam_opt(crps0)=1.0 lam_opt(mase)=1.0 | crps0 gain lam=1: -19.0%  best: -19.0% | mase gain lam=1 -20.1%
+origin 7     n= 3033  lam_opt(crps0)=1.0 lam_opt(mase)=0.8 | crps0 gain lam=1: -17.9%  best: -17.9% | mase gain lam=1 -17.1%
+origin 8     n= 2270  lam_opt(crps0)=0.8 lam_opt(mase)=1.0 | crps0 gain lam=1: -14.3%  best: -14.9% | mase gain lam=1 -16.7%
+origin 9     n= 2140  lam_opt(crps0)=0.8 lam_opt(mase)=0.8 | crps0 gain lam=1: -11.1%  best: -12.6% | mase gain lam=1 -15.5%
+origin 10-22 n= 1375  lam_opt(crps0)=0.4 lam_opt(mase)=0.6 | crps0 gain lam=1: 6.3%  best: -6.6% | mase gain lam=1 -1.6%
+origin 6-7   n= 6161  lam_opt(crps0)=1.0 lam_opt(mase)=1.0 | crps0 gain lam=1: -18.4%  best: -18.4% | mase gain lam=1 -18.7%
+{6: 3128, 7: 3033, 8: 2270, 9: 2140, 10: 125, 11: 125, 12: 125, 13: 125, 14: 125, 15: 125, 16: 125, 17: 125, 18: 125, 20: 125, 22: 125}
+origin 6-7 slope of clipped s* on s_oof: 1.05
+origin 8-9 slope of clipped s* on s_oof: 1.04
+origin 10+ slope of clipped s* on s_oof: 0.71
+
+```

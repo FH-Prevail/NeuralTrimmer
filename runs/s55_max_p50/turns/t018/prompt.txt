@@ -1,0 +1,14 @@
+OUTPUT of Python run 15 of at most 300:
+```
+ids in EXPL: 1.0  unique items 2048
+(4096, 6, 9) (4096, 6)
+<cell>:16: RuntimeWarning: invalid value encountered in divide
+<cell>:17: RuntimeWarning: invalid value encountered in divide
+<cell>:19: RuntimeWarning: divide by zero encountered in divide
+<cell>:19: RuntimeWarning: invalid value encountered in divide
+<cell>:20: RuntimeWarning: divide by zero encountered in divide
+<cell>:20: RuntimeWarning: invalid value encountered in divide
+n ok 3198  T median 0.03429961722881386  A median 0.1668213772375755
+train/test windows 1592 1606
+
+```

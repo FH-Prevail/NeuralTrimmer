@@ -1,0 +1,7 @@
+OUTPUT of Python run 70 of at most 300:
+```
+Traceback (most recent call last):
+  File "<cell>", line 5, in <module>
+TypeError: Categorical.value_counts() got an unexpected keyword argument 'normalize'
+
+```

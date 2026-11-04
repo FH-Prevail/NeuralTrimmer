@@ -1,0 +1,8 @@
+OUTPUT of Python run 51 of at most 300:
+```
+norm orig 108.92542266845703  norm delta 4.498601913452148  rel 0.041299834847450256
+top singular values of delta: [4.499 0.    0.    0.    0.    0.   ]  rank@1e-3 rel: 1
+rows touched (out dims) top: [599, 988, 622, 463, 281] [0.448  0.4435 0.4422 0.4256 0.4214]
+cols touched (neurons) top: [1108, 560, 653, 706, 654] [1.6325 1.0206 0.7281 0.709  0.6879]  n cols nonzero: 1280
+
+```

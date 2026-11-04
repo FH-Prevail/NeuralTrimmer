@@ -1,0 +1,1 @@
+{"type": "forecast", "model": "edited", "items": {"sample": 2500, "seed": 5, "min_length": 30, "max_length": 50}, "origins": [6, 7, 8, 9, 10, 11, 12, 13]}

@@ -1,0 +1,25 @@
+OUTPUT of Python run 47 of at most 300:
+```
+fwd_2 windows found in W: 1.0  origins: {6: 2048, 7: 2048}  conf share: 0.49169921875
+resid_0 (4096, 2, 1280) float32
+forecast_q (4096, 6, 9)
+max abs diff vs fwd_1 q: 0.0517578125
+<cell>:14: RuntimeWarning: divide by zero encountered in divide
+<cell>:14: RuntimeWarning: invalid value encountered in divide
+<cell>:15: RuntimeWarning: invalid value encountered in divide
+           mean          50%          std
+ns     0.128052     0.118821     0.147119
+sd   935.212661   638.727136   912.550838
+mu  3168.649746  2412.252548  2308.435847
+             ns6     df     da
+Lb                            
+(0, 13]    1.246 -0.104  2.673
+(13, 17]   0.858  0.067  1.623
+(17, 20]   0.716  0.191  1.315
+(20, 26]   0.757  0.297  1.685
+(26, 32]   0.417  0.169  1.086
+(32, 48]   0.428  0.279  0.838
+(48, 64]   0.310  0.278  0.787
+(64, 300]  0.146  0.112  0.189
+
+```

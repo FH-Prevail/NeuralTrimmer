@@ -1,0 +1,15 @@
+=== 18:01:50 uv run python -m neuraltrimmer.finetune --out runs/ft_lora_r16_lr1e-4 --mode lora --rank 16 --lr 1e-4 --epochs 3 --gpu-fraction 0.95
+diff_forecast vs library: max rel. error median 0.00e+00, all quantiles 0.00e+00
+train windows 44556 (origins [6, 12, 18, 24]), dev windows 2756
+mode lora: 4,096,000 trainable numbers (80 LoRA matrices)
+dev before training: {'crps': 0.13970897749441363, 'mase': 3.9053385907195493, 'n': 2756}
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/finetune.py:231: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  log.append({"step": step, "epoch": ep, "train_loss": float(loss), **d})
+step 200 ep 0 loss 4.1700 dev CRPS 0.10550 MASE 2.9802 (68s)
+step 400 ep 1 loss 2.3023 dev CRPS 0.10440 MASE 2.9226 (134s)
+step 600 ep 1 loss 2.1041 dev CRPS 0.10373 MASE 2.9126 (201s)
+step 800 ep 2 loss 2.2055 dev CRPS 0.10309 MASE 2.8868 (268s)
+step 1000 ep 2 loss 2.1645 dev CRPS 0.10367 MASE 2.8843 (335s)
+best dev: {'crps': 0.10308536198763815, 'mase': 2.886812339329941, 'n': 2756} -> runs/ft_lora_r16_lr1e-4/work/edited
+=== 18:07:56 exit 0

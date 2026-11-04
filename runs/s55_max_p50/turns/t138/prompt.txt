@@ -1,0 +1,7 @@
+OUTPUT of Python run 126 of at most 300:
+```
+(12288, 2, 1280) (12288, 2) max |resid_20 - recomputed| 0.0001220703125 time 0.5
+{(2, 'CONF'): 2014, (2, 'EXPL'): 2082, (8, 'EXPL'): 4096, (9, 'EXPL'): 4096}
+rms_o: mean/std/min/max 0.74672836 0.24670736 0.25160313 4.7805033  flip0 vs flip1 corr 0.7365304745910671
+
+```

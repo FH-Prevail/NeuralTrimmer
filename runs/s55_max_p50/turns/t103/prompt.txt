@@ -1,0 +1,11 @@
+OUTPUT of Python run 95 of at most 300:
+```
+combined windows 7788 EXPL 3966 CONF 3822
+target           O6  dall6  needed(1.4)
+n_EXPL_train                           
+500           0.749  0.791        0.769
+1000          0.776  0.814        0.794
+2000          0.804  0.832        0.812
+3966          0.816  0.852        0.832
+
+```

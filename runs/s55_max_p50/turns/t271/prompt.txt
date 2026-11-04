@@ -1,0 +1,8 @@
+OUTPUT of Python run 237 of at most 300:
+```
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.05417
+saved edit stacked_xf.19.ff1.weight: 1638399 of 1638400 entries changed, relative change 0.224
+edited: ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']  ff0 row984 norm 2.1440058  v4b rho norm 1.320480556127317
+1716
+
+```

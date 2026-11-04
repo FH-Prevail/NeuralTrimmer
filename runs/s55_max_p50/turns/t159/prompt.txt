@@ -1,0 +1,12 @@
+OUTPUT of Python run 145 of at most 300:
+```
+H-new (24) CONF crps per bin [np.float64(0.115), np.float64(0.1421), np.float64(0.0718), np.float64(0.0841), np.float64(0.0674), np.float64(0.072)]
+H + g4 (36) CONF crps per bin [np.float64(0.1147), np.float64(0.1429), np.float64(0.0712), np.float64(0.0846), np.float64(0.063), np.float64(0.0689)]
+H + g4 + g3 (48) CONF crps per bin [np.float64(0.1156), np.float64(0.1418), np.float64(0.0697), np.float64(0.0851), np.float64(0.0629), np.float64(0.0684)]
+             design  EXPL_CRPS  EXPL_MASE  CONF_CRPS  CONF_MASE
+0        H-new (24)     0.1091     3.2187     0.1091     3.3135
+1       H + g4 (36)     0.1091     3.2113     0.1091     3.3002
+2  H + g4 + g3 (48)     0.1090     3.2078     0.1088     3.3052
+reference v3b-1 decode: CONF .1089/3.3125 ; orig per-bin crps [.1438,.1703,.0796,.0975,.0620,.0657]; v3b-1 [.1147,.1418,.0714,.0843,.0681,.0746]
+
+```

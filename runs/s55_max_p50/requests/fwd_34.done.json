@@ -1,0 +1,94 @@
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "edited": {
+   "crps": 0.11696,
+   "mase": 3.28289,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -0.59642,
+   "median_bias_in_scale_units_median": -0.10844,
+   "coverage_10_90": 0.58654,
+   "mean_width_10_90_in_scale_units": 5.84953,
+   "forecast_slope_over_recent_slope_median": 0.94737,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.50152,
+   "windows_with_zero_scale": 0
+  }
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "crps": 0.07997097038845905,
+    "mase": 2.409524664327174,
+    "n": 870
+   },
+   "Finance": {
+    "crps": 0.12789308435701757,
+    "mase": 3.6636149081595586,
+    "n": 5036
+   },
+   "Industry": {
+    "crps": 0.13161910412639338,
+    "mase": 3.2594417350628992,
+    "n": 2932
+   },
+   "Macro": {
+    "crps": 0.12778140600544816,
+    "mase": 3.4449793596537783,
+    "n": 3052
+   },
+   "Micro": {
+    "crps": 0.09529541809745665,
+    "mase": 3.0373552120944494,
+    "n": 5138
+   },
+   "Other": {
+    "crps": 0.11468892234084511,
+    "mase": 2.951649507609502,
+    "n": 972
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "crps": 0.10625385320390941,
+    "mase": 3.288803716816029,
+    "n": 7901
+   },
+   "41-80": {
+    "crps": 0.11185947692964719,
+    "mase": 3.3442976297501468,
+    "n": 2044
+   },
+   "<=20": {
+    "crps": 0.13161559717846125,
+    "mase": 3.2387288151912137,
+    "n": 7971
+   },
+   ">80": {
+    "crps": 0.07494990494250783,
+    "mase": 5.42209287856834,
+    "n": 84
+   }
+  },
+  "origin": {
+   "6": {
+    "crps": 0.11632770110064737,
+    "mase": 3.245569709434057,
+    "n": 9000
+   },
+   "7": {
+    "crps": 0.11762329886284037,
+    "mase": 3.320202036061682,
+    "n": 9000
+   }
+  }
+ },
+ "seconds": 24.4,
+ "files": "/work/fwd_34/"
+}

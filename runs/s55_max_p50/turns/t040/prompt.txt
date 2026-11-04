@@ -1,0 +1,17 @@
+OUTPUT of Python run 36 of at most 300:
+```
+median shortfall (A - T) in normalised slope units, rows=zl bins, cols=R2lin bins; [n]
+        R2   -9-0.5  R2  0.5-0.8  R2  0.8-0.9  R2  0.9-0.95 R2 0.95-1.1 
+zl  -9..0   -0.011[1199] -0.027[ 470] -0.032[ 174] -0.024[  72] -0.007[  62]
+zl   0..1    0.115[ 661]  0.091[ 634]  0.106[ 324]  0.132[  87]      --     
+zl   1..1.5  0.180[ 245]  0.143[ 375]  0.140[ 441]  0.139[ 511]  0.125[ 638]
+zl 1.5..2    0.293[ 174]  0.263[ 302]  0.198[ 510]  0.136[ 871]  0.072[2796]
+zl   2..2.5  0.467[ 102]  0.328[ 285]  0.183[ 801]  0.136[1101]  0.059[ 638]
+zl 2.5..9    0.523[ 122]  0.386[ 314]  0.185[ 249]  0.212[  33]      --     
+baseline MASE 3.730 CRPS 0.1298
+oracle per-cell slope shift: MASE 3.296 CRPS 0.1138
+ ... with spreads x1.25: MASE 3.296 CRPS 0.1120
+ ... with spreads x1.50: MASE 3.296 CRPS 0.1112
+half-strength oracle: MASE 3.313 CRPS 0.1155
+
+```

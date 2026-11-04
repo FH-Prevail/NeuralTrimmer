@@ -1,0 +1,15 @@
+OUTPUT of Python run 207 of at most 300:
+```
+<cell>:5: RuntimeWarning: divide by zero encountered in divide
+<cell>:5: RuntimeWarning: invalid value encountered in divide
+<cell>:6: RuntimeWarning: invalid value encountered in matmul
+mean/std of LS s1,s2 (EXPL): [1.001 0.01 ] [2.35  1.164]
+s1 oracle corr with LS target on CONF: 0.514
+s2 oracle corr with LS target on CONF: 0.352
+orig CONF {'crps': np.float64(0.1142), 'crps0': np.float64(0.1229), 'mase': np.float64(3.8993), 'mase0': np.float64(3.8205)}
+1-profile exact oracle (s1 only): {'crps': np.float64(-13.1), 'crps0': np.float64(-15.87), 'mase': np.float64(-15.15), 'mase0': np.float64(-18.21)}
+2-profile exact oracle (s1 + 0.5*s2): {'crps': np.float64(-13.6), 'crps0': np.float64(-16.41), 'mase': np.float64(-15.72), 'mase0': np.float64(-18.84)}
+2-profile exact oracle (s1 + 1.0*s2): {'crps': np.float64(-13.83), 'crps0': np.float64(-16.69), 'mase': np.float64(-15.96), 'mase0': np.float64(-19.15)}
+check: fitted s1-oracle with pi2 absent equals earlier E2 sim? (earlier -15.83 crps0)
+
+```

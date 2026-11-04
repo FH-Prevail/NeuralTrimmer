@@ -1,0 +1,23 @@
+OUTPUT of Python run 9 of at most 300:
+```
+9000 9379
+<cell>:21: RuntimeWarning: invalid value encountered in divide
+<cell>:22: RuntimeWarning: divide by zero encountered in divide
+<cell>:22: RuntimeWarning: invalid value encountered in divide
+<cell>:23: RuntimeWarning: divide by zero encountered in divide
+ok 17998
+all        n=17998 fc~recent: b=0.322 a=0.038 | act~recent: b=0.674 a=0.593 | med s_fc=0.096 med s_act=0.869 med s_recent=0.765
+len 6-10   n= 2916 fc~recent: b=-0.052 a=0.016 | act~recent: b=0.674 a=0.608 | med s_fc=-0.066 med s_act=0.739 med s_recent=0.649
+len 11-14  n= 2880 fc~recent: b=0.126 a=-0.037 | act~recent: b=0.745 a=0.317 | med s_fc=-0.032 med s_act=0.492 med s_recent=0.592
+len 15-20  n= 2160 fc~recent: b=0.258 a=0.032 | act~recent: b=0.675 a=0.586 | med s_fc=0.046 med s_act=0.778 med s_recent=0.621
+len 21-30  n= 4263 fc~recent: b=0.313 a=0.053 | act~recent: b=0.745 a=0.617 | med s_fc=0.229 med s_act=1.132 med s_recent=1.037
+len 31-40  n= 3600 fc~recent: b=0.545 a=0.105 | act~recent: b=0.641 a=0.783 | med s_fc=0.642 med s_act=1.418 med s_recent=1.097
+len 41-80  n= 2083 fc~recent: b=0.401 a=0.056 | act~recent: b=0.816 a=0.346 | med s_fc=0.074 med s_act=0.282 med s_recent=0.389
+len 81-300 n=   96 fc~recent: b=0.030 a=0.519 | act~recent: b=-0.142 a=0.988 | med s_fc=0.248 med s_act=0.301 med s_recent=0.353
+<cell>:30: RuntimeWarning: divide by zero encountered in divide
+<cell>:30: RuntimeWarning: invalid value encountered in divide
+step1 offset from last (scale units): median 0.2676653937286504 mean abs 0.8260988471109731
+<cell>:32: RuntimeWarning: invalid value encountered in divide
+actual step1 offset: median 0.7725051118654835
+
+```

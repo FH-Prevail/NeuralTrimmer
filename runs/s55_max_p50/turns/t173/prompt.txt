@@ -1,0 +1,8 @@
+OUTPUT of Python run 157 of at most 300:
+```
+CONF ctx>=13 CRPS: v3b1 0.11282 | per-h global 0.11078 (-1.80%) | per-ctx-bin 0.11054 (-2.02%) | per-vol-bin 0.11068 (-1.89%)
+Traceback (most recent call last):
+  File "<cell>", line 21, in <module>
+NameError: name 'vb3' is not defined. Did you mean: 'vb'?
+
+```

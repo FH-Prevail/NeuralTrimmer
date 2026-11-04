@@ -1,0 +1,25 @@
+OUTPUT of Python run 86 of at most 300:
+```
+const gain (one bin)         dall           CONF CRPS 0.1256 (-0.8% vs v2)
+const gain (one bin)         ols32          CONF CRPS 0.1257 (-0.7% vs v2)
+const gain (one bin)         dall+ols32     CONF CRPS 0.1249 (-1.4% vs v2)
+vol q5                       dall           CONF CRPS 0.1211 (-4.3% vs v2)
+vol q5                       ols32          CONF CRPS 0.1227 (-3.1% vs v2)
+vol q5                       dall+ols32     CONF CRPS 0.1207 (-4.7% vs v2)
+vol q10                      dall           CONF CRPS 0.1210 (-4.4% vs v2)
+vol q10                      ols32          CONF CRPS 0.1227 (-3.1% vs v2)
+vol q10                      dall+ols32     CONF CRPS 0.1206 (-4.8% vs v2)
+dn q5                        dall           CONF CRPS 0.1224 (-3.4% vs v2)
+dn q5                        ols32          CONF CRPS 0.1235 (-2.5% vs v2)
+dn q5                        dall+ols32     CONF CRPS 0.1220 (-3.6% vs v2)
+L q5                         dall           CONF CRPS 0.1257 (-0.7% vs v2)
+L q5                         ols32          CONF CRPS 0.1256 (-0.8% vs v2)
+L q5                         dall+ols32     CONF CRPS 0.1247 (-1.5% vs v2)
+vol q5 x L(<=20,21-32,>32)   dall           CONF CRPS 0.1220 (-3.7% vs v2)
+vol q5 x L(<=20,21-32,>32)   ols32          CONF CRPS 0.1236 (-2.4% vs v2)
+vol q5 x L(<=20,21-32,>32)   dall+ols32     CONF CRPS 0.1216 (-4.0% vs v2)
+vol q4 x dn q4               dall           CONF CRPS 0.1218 (-3.9% vs v2)
+vol q4 x dn q4               ols32          CONF CRPS 0.1228 (-3.1% vs v2)
+vol q4 x dn q4               dall+ols32     CONF CRPS 0.1214 (-4.1% vs v2)
+
+```

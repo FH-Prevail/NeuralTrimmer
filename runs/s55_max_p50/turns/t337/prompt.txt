@@ -1,0 +1,10 @@
+OUTPUT of Python run 291 of at most 300:
+```
+== gate10 ablation (fwd_43)
+  slope of C6 on 6-step trend drift: clean 0.363  noisy -0.412 | orig clean 0.881 noisy -0.258 | delta clean -0.517 noisy -0.155 | predicted delta (-0.465, -0.136)
+  dn[0.3,0.5) n=1623: -0.52->-0.58 | dn[0.5,0.7) n=1781: -0.24->-0.40 | dn[0.7,0.9) n=2252: 0.14->-0.16 | dn[0.9,0.98) n=1588: 0.58->0.13 | dn[0.98,1.01) n=3488: 0.93->0.40
+ctrl10b (disjoint from gate30): [770, 910, 324, 603, 353, 227, 1231, 147, 64, 654] pred removed (clean, noisy): 0.114 0.109
+saved edit stacked_xf.19.ff1.weight: 38400 of 1638400 entries changed, relative change 0.1301
+edited now: ['stacked_xf.19.ff1.weight']  (gate30 installed; predicted removal clean .676 noisy .170)
+
+```

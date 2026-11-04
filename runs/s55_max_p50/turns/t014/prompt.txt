@@ -1,0 +1,7 @@
+OUTPUT of Python run 12 of at most 300:
+```
+usage(total=1021414735872, used=504576425984, free=514156609536)
+[]
+MB per 1000 windows (full capture, float32): 624.64
+
+```

@@ -1,0 +1,17 @@
+OUTPUT of Python run 89 of at most 300:
+```
+h=1: O_h = 0.29 * O_6 (ref h/6=0.17), R2 0.60
+h=2: O_h = 0.47 * O_6 (ref h/6=0.33), R2 0.75
+h=3: O_h = 0.63 * O_6 (ref h/6=0.50), R2 0.85
+h=4: O_h = 0.77 * O_6 (ref h/6=0.67), R2 0.92
+h=5: O_h = 0.89 * O_6 (ref h/6=0.83), R2 0.97
+CV R2 dall6_hat 0.924  O6_hat 0.805
+fwd_2 orig: EXPL 0.1412 CONF 0.1426
+c=1.0 al=0.50  exact-feature: EXPL 0.1260 CONF 0.1264 | decoded(CV): EXPL 0.1273 CONF 0.1283
+c=1.0 al=0.75  exact-feature: EXPL 0.1232 CONF 0.1231 | decoded(CV): EXPL 0.1250 CONF 0.1257
+c=1.0 al=1.00  exact-feature: EXPL 0.1237 CONF 0.1231 | decoded(CV): EXPL 0.1261 CONF 0.1262
+c=1.4 al=0.50  exact-feature: EXPL 0.1214 CONF 0.1220 | decoded(CV): EXPL 0.1228 CONF 0.1242
+c=1.4 al=0.75  exact-feature: EXPL 0.1194 CONF 0.1197 | decoded(CV): EXPL 0.1217 CONF 0.1228
+c=1.4 al=1.00  exact-feature: EXPL 0.1228 CONF 0.1228 | decoded(CV): EXPL 0.1258 CONF 0.1266
+
+```

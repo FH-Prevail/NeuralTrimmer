@@ -1,0 +1,14 @@
+OUTPUT of Python run 187 of at most 300:
+```
+2 67 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+   meta keys ['item_id', 'origin', 'category', 'context_length'] n 4096 origins [6, 7] ctx min/med/max 6 22 269
+7 7 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+   meta keys ['item_id', 'origin', 'category', 'context_length'] n 4096 origins [6, 7] ctx min/med/max 33 35 269
+12 8 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+   meta keys ['item_id', 'origin', 'category', 'context_length'] n 3585 origins [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 22] ctx min/med/max 40 71 272
+(64, 2, 1280) (64, 2, 1280)
+scale max|h-mlp19| 7.38287683432759e-06
+1+scale max|h-mlp19| 6.058170746966283
+scale stats 1.207009823798444 0.2639143380283753 0.0007530123111791909 1.8635650873184204
+
+```

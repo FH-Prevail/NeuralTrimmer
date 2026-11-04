@@ -1,0 +1,14 @@
+OUTPUT of Python run 146 of at most 300:
+```
+fixed profile: EXPL [np.float64(0.1091), np.float64(3.2113)] CONF [np.float64(0.1091), np.float64(3.3002)]
+free per-h   : EXPL [np.float64(0.1075), np.float64(3.1652)] CONF [np.float64(0.1068), np.float64(3.2232)]
+sing values [187.2  25.5   9.7   4.5   2.5   1.6]
+profiles
+[[-0.099 -0.203 -0.322 -0.438 -0.533 -0.608]
+ [-0.323 -0.473 -0.495 -0.292  0.128  0.57 ]
+ [-0.722 -0.325  0.213  0.36   0.252 -0.366]]
+rank 1: EXPL [np.float64(0.1086), np.float64(3.194)] CONF [np.float64(0.1081), np.float64(3.2617)]
+rank 2: EXPL [np.float64(0.1076), np.float64(3.1682)] CONF [np.float64(0.1069), np.float64(3.2287)]
+rank 3: EXPL [np.float64(0.1076), np.float64(3.1655)] CONF [np.float64(0.1068), np.float64(3.2246)]
+
+```

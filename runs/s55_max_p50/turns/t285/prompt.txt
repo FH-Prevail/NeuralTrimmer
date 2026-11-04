@@ -1,0 +1,83 @@
+OUTPUT of Python run 250 of at most 300:
+```
+/work/F_v4.pkl                                     5562615 11-04 16:13
+/work/QY_v4.npz                                    8555050 11-04 16:13
+/work/QY_v5.npz                                   14539210 11-04 16:19
+/work/QY_v6.npz                                   19287850 11-04 16:44
+/work/W_v4.pkl                                      669467 11-04 16:13
+/work/W_v5.pkl                                     1136562 11-04 16:19
+/work/W_v6.pkl                                     2372761 11-04 16:44
+/work/X_v4.npy                                   364994688 11-04 16:13
+/work/X_v5.npy                                   620318848 11-04 16:19
+/work/X_v6.npy                                   822927488 11-04 16:44
+/work/best_0                                           DIR 11-04 13:52
+/work/best_1                                           DIR 11-04 14:13
+/work/best_2                                           DIR 11-04 14:49
+/work/best_3                                           DIR 11-04 15:09
+/work/best_4                                           DIR 11-04 14:13
+/work/beta_C6.npy                                    10368 11-04 14:06
+/work/beta_E2_nu03.npy                               20608 11-04 16:23
+/work/beta_mix_a05_nu01.npy                          20608 11-04 16:32
+/work/beta_v5_unscaled.npy                           10368 11-04 16:55
+/work/cal_req.json                                   17446 11-04 15:17
+/work/cand_v4a                                         DIR 11-04 16:23
+/work/cand_v4a_installed                               DIR 11-04 14:13
+/work/cand_v4b                                         DIR 11-04 16:32
+/work/cand_v5_l85                                      DIR 11-04 14:13
+/work/ctxstats_v6.npy                              1285952 11-04 16:45
+/work/dec_v5_full.pkl                              1844264 11-04 16:20
+/work/edited                                           DIR 11-04 14:13
+/work/expl_blocks.json                               34825 11-04 14:38
+/work/failed_v3c                                       DIR 11-04 15:22
+/work/fwd_1                                            DIR 11-04 13:32
+/work/fwd_10                                           DIR 11-04 14:45
+/work/fwd_11                                           DIR 11-04 15:09
+/work/fwd_12                                           DIR 11-04 15:10
+/work/fwd_13                                           DIR 11-04 15:21
+/work/fwd_14                                           DIR 11-04 15:31
+/work/fwd_15                                           DIR 11-04 15:38
+/work/fwd_16                                           DIR 11-04 15:42
+/work/fwd_17                                           DIR 11-04 16:04
+/work/fwd_18                                           DIR 11-04 16:04
+/work/fwd_19                                           DIR 11-04 16:18
+/work/fwd_2                                            DIR 11-04 13:36
+/work/fwd_20                                           DIR 11-04 16:18
+/work/fwd_21                                           DIR 11-04 16:18
+/work/fwd_22                                           DIR 11-04 16:19
+/work/fwd_23                                           DIR 11-04 16:19
+/work/fwd_24                                           DIR 11-04 16:19
+/work/fwd_25                                           DIR 11-04 16:24
+/work/fwd_26                                           DIR 11-04 16:33
+/work/fwd_27                                           DIR 11-04 16:43
+/work/fwd_28                                           DIR 11-04 16:43
+/work/fwd_29                                           DIR 11-04 16:43
+/work/fwd_3                                            DIR 11-04 13:53
+/work/fwd_30                                           DIR 11-04 16:43
+/work/fwd_31                                           DIR 11-04 16:43
+/work/fwd_32                                           DIR 11-04 16:57
+/work/fwd_4                                            DIR 11-04 14:05
+/work/fwd_5                                            DIR 11-04 14:14
+/work/fwd_6                                            DIR 11-04 14:19
+/work/fwd_7                                            DIR 11-04 14:23
+/work/fwd_8                                            DIR 11-04 14:39
+/work/fwd_9                                            DIR 11-04 14:39
+/work/idx_v4.pkl                                    143031 11-04 16:16
+/work/ingredients_v1.npz                             93406 11-04 14:13
+/work/ingredients_v2.npz                             31728 11-04 14:18
+/work/ingredients_v3.npz                             42498 11-04 14:44
+/work/ingredients_v3b1.npz                           22884 11-04 15:08
+/work/ingredients_v4a.npz                            21502 11-04 16:23
+/work/ingredients_v4b.npz                            21984 11-04 16:32
+/work/ingredients_v5.npz                             32478 11-04 16:55
+/work/long_req.json                                   2276 11-04 15:10
+/work/notes.md                                       15420 11-04 16:57
+/work/probe1_series.json                              4263 11-04 14:05
+/work/probe6.npz                                    583200 11-04 15:17
+/work/rmso_v6.npy                                   321584 11-04 16:45
+/work/s_old.npy                                     142704 11-04 16:13
+edited(): ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+/work/edited ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+/work/cand_v5_l85 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+/work/best_4 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+
+```

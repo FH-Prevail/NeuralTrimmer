@@ -1,0 +1,9 @@
+OUTPUT of Python run 132 of at most 300:
+```
+per-h free fit (H feats): EXPL 0.11 CONF 0.1093  | fixed profile H: .1117/.1116
+implied shift profile S_h/S_6 (EXPL oof): [0.154, 0.319, 0.51, 0.702, 0.865, 1.0]  fixed prof: [0.149 0.308 0.478 0.652 0.824 1.   ]
+h-only lam 30.0  R2 CONF dall6/s10/O6/O6*mad: [np.float64(0.865), np.float64(0.89), np.float64(0.902), np.float64(0.768)]
+h-only lam 100.0  R2 CONF dall6/s10/O6/O6*mad: [np.float64(0.857), np.float64(0.885), np.float64(0.897), np.float64(0.76)]
+h-only lam 300.0  R2 CONF dall6/s10/O6/O6*mad: [np.float64(0.842), np.float64(0.874), np.float64(0.886), np.float64(0.741)]
+
+```

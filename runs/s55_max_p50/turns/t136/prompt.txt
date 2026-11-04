@@ -1,0 +1,10 @@
+OUTPUT of Python run 124 of at most 300:
+```
+cos(rho_edit, designed) 1.0 norm ratio edit/designed 1.0
+cos(omega_edit, dnat) 0.9068 cos(omega_edit, omega_unit) 1.0
+norms: omega_edit 10.155908584594727 dnat 47.95087432861328 omega_unit 53.62316131591797  rho_d 1.4834314584732056 rho_O 1.9923336505889893
+s19 mean/std 0.4933655858039856 0.1580294668674469  pre scale mean 1.2070097923278809
+dnat/s19 k 0.13544708490371704 resid rel 5.6121145064480515e-08
+om_u k 0.18939395248889923 resid rel 7.909819998985768e-08
+
+```

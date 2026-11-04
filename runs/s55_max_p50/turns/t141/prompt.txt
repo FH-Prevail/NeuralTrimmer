@@ -1,0 +1,14 @@
+OUTPUT of Python run 129 of at most 300:
+```
+original (no shift) EXPL 0.1328 CONF 0.1332
+v3a-style sim: EXPL 0.1142 CONF 0.1139
+                     set  EXPL_oofL2    CONF
+0             B dall6,O6      0.1143  0.1144
+1               C s10,O6      0.1171  0.1146
+2  D dall6,s10,s32,O6,O3      0.1139  0.1132
+3           E D+lev,mnmx      0.1129  0.1134
+4  F E+s5,curv6,last5,fu      0.1130  0.1130
+5           G F+d1,d2,d3      0.1130  0.1130
+6              H G+gated      0.1122  0.1123
+
+```

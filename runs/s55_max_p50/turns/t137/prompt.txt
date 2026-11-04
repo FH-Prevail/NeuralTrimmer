@@ -1,0 +1,12 @@
+OUTPUT of Python run 125 of at most 300:
+```
+2 {'resid_19': ((4096, 2, 1280), dtype('float32')), 'attn_out_19': ((4096, 2, 1280), dtype('float32')), 'resid_20': ((4096, 2, 1280), dtype('float32')), 'forecast_q': ((4096, 6, 9), dtype('float32')), 'y': ((4096, 6), dtype('float64')), 'mlp_19': ((4096, 2, 1280), dtype('float32'))} n meta 4096
+   split {'EXPL': 2082, 'CONF': 2014}  L range 6 269  median 22.0  origins [6 7]
+7 {'resid_19': ((4096, 2, 1280), dtype('float32')), 'attn_out_19': ((4096, 2, 1280), dtype('float32')), 'resid_20': ((4096, 2, 1280), dtype('float32')), 'forecast_q': ((4096, 6, 9), dtype('float32')), 'y': ((4096, 6), dtype('float64'))} n meta 4096
+   split {'EXPL': 2104, 'CONF': 1992}  L range 33 269  median 35.0  origins [6 7]
+8 {'resid_19': ((4096, 2, 1280), dtype('float32')), 'attn_out_19': ((4096, 2, 1280), dtype('float32')), 'resid_20': ((4096, 2, 1280), dtype('float32')), 'forecast_q': ((4096, 6, 9), dtype('float32')), 'y': ((4096, 6), dtype('float64')), 'mlp_19': ((4096, 2, 1280), dtype('float32'))} n meta 4096
+   split {'EXPL': 4096}  L range 7 269  median 22.0  origins [6 7 8 9]
+9 {'resid_19': ((4096, 2, 1280), dtype('float32')), 'attn_out_19': ((4096, 2, 1280), dtype('float32')), 'resid_20': ((4096, 2, 1280), dtype('float32')), 'forecast_q': ((4096, 6, 9), dtype('float32')), 'y': ((4096, 6), dtype('float64')), 'mlp_19': ((4096, 2, 1280), dtype('float32'))} n meta 4096
+   split {'EXPL': 4096}  L range 7 269  median 23.0  origins [6 7 8 9]
+
+```

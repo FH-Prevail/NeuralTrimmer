@@ -1,0 +1,32 @@
+OUTPUT of Python run 218 of at most 300:
+```
+text drift) and O6 (model's own 6-step median change). Stacked-ridge decode from MLP19 input x_n=RMSNorm(resid_19+attn_out_19)*pre_ff_ln.scale; CONF R2 .84/.82 (x_n), .87/.89 with MLP hidden h too.
+- Offline blend ceiling (original forecasts, exact feats): median'=(1-a)*own + a*(last+c*h*dall) -> CONF CRPS .1176-.1190 (vs orig .1405, v2 .1266). vol-gating adds only ~1%. FEEDBACK design: shift_h=(h/6)*a*(c*6*dall - O6): decode via pair neurons 984/316. Validated linear-shift model on v2: realized median shift = gamma_h*designed, corr .97, gamma_h~(.82..92); dilution via exact post_ff_ln arithmetic (resid_20=a+post_ff_ln(ff1 h) verified to 1e-4).
+- v3a built: rho=a*(c*rho_d-rho_O) (RMS-scaled targets t=T*rms_o/rms_ref), omega=(rms_ref/s19)*dnat/(6*.88); c=1.8,a=.65 (ingredients_v3.npz). Offline sim on fwd_2 CONF: CRPS .1426 -> ~.121.
+
+## Progress (conversation 4)
+- fwd_10 = v3a (== /work/edited, saved to /work/best_2) vs original on the same 18000 windows as fwd_6: CRPS .13850->.11766 (-15.0%, se .0006), MASE 3.916->3.304 (-15.6%); coverage10-90 .529->.603; share median below actual .71->.58; fwd slope/recent .24->.78 (actual .99). v2 was -10.1/-11.2 => v3a clearly better.
+- (conv4) v3a convention recovered: rho_edit=.65*(1.8*rho_d-rho_O), omega_edit=(rms_ref/s19)*dnat/(6*.88); pair 984/316 rows +-rho, cols +-omega; z=rho.x_n; x_n=RMSNorm(resid_19+attn_out_19)*pre_ff_ln.scale; target RMS-scaled t=T*rms_o/rms_ref (rms_o = rms of ff1@h).
+- many near-dead L19 neurons (frac_mean ~1e-7..8e-7 vs median 5.7e-4): 316,984,851,15,42,825,81,1059,943,1087,727,377,252,444,605,231,924,752,664,321,523...
+- sim framework (translate original fan; decode on x_n (+h), level-2 Huber on flip-averaged decoded feats; sim reproduces v3a: .1139 vs orig .1332 on CONF L>=13): v3a-style .1142/.1139 (EXPL oof/CONF); +h readout(rank-1 ff1 update) H-set(24 targets incl gated products) .1117/.1116; per-h free rank2 .1101/.1095 (profiles: pi1~[.165,.336,.532,.723,.876,1], pi2=[-.33,-.48,-.49,-.29,.13,.57]).
+- GBM(odd) ceiling with exact feats: -5.5% vs v3a; odd-linear gated -4.5%; decode noise eats most.
+- v3b-1 BUILT (ingredients_v3b1.npz): same dnat pattern, rho_x & beta over [x_n,h] for H-set combo; sim says ~-2% vs v3a. best_2 = v3a (backup).
+- fwd_11 = v3b-1 vs original on fwd_10 windows (sample 9000 seed1, origins 6,7): CRPS .13850->.11497 (-16.99%, se .00066), MASE 3.916->3.214 (-17.9%); v3a was -15.04/-15.6 => v3b-1 is -2.3% CRPS/-2.7% MASE better than v3a. Saved /work/best_3. L>80 bin worse (+11% CRPS, n=84), 41-80 -5.1%.
+
+
+## Progress (conversation 5)
+- v3c (6 neuron pairs, per-h free directions; /work/failed_v3c) FAILED: fwd_13 CRPS +23.6% MASE +27% (shifts negatively correlated with v3b-1's). Off-manifold e_h (norm 2-4x dnat) + rms(Delta)/rms_ref ~9: sim not trustworthy off the natural manifold. best_3 (v3b-1) restored as /work/edited.
+- v3b-1 construction (exact, verified 1e-7): ff0 rows 984=+rho_x, 316=-rho_x ; ff1 cols 984=+f*omega_u, 316=-f*omega_u, f=0.18939; non-pair cols += f*omega_u*beta_full^T (rank-1). => added MLP19 output = f*omega_u*(rho_x.x_n + beta_full.h). x_n=RMSNorm(resid_19+attn_out_19)*pre_ff_ln.scale (eps 1e-6; verified vs mlp_19 to 1e-6). ingredients_v3b1.npz: rho_x, beta_full, coef(24), tnames; ingredients_v3.npz: omega_unit, dnat, rms_ref .715, gam.
+- v3b-1 offline checks (fwd_11 windows): CONF CRPS -16.3% MASE -17.6% ; EXPL -17.7/-18.2 
+F_v4 <class 'pandas.DataFrame'> (17822, 39)
+['dall6', 's5', 's10', 's32', 'curv6', 'd1', 'd2', 'd3', 'last5', 'lev', 'mnmx', 'fu', 'O6', 'O3', 'O1', 'vol', 'lnLc', 'mad', 'dn', 'hL', 'sd', 'mu', 'lastv', 'madraw', 'dall6*vol', 'dall6*lnLc', 'dall6*mad', 'dall6*hL', 'dall6*dn', 'O6*vol', 'O6*lnLc', 'O6*mad', 'O6*hL', 'O6*dn', 's10*vol', 's10*lnLc', 's10*mad', 's10*hL', 's10*dn']
+(17822, 39)
+{'cols30': 30, 'expl_all': 11946, 'conf': 5874}
+  item  origin   L  src  expl
+0   51       6  28    8  True
+1   58       6  75    8  True
+2   59       6  26    8  True
+{2: 2759, 8: 3426, 9: 3520, 12: 3349, 17: 2443, 18: 2325, 19: 2111, 20: 2067, 21: 2580, 22: 2014, 23: 1655, 24: 2040}
+{6: 7792, 7: 7596, 8: 6258, 9: 6014, 10: 239, 11: 239, 12: 239, 13: 239, 14: 239, 15: 239, 16: 239, 17: 239, 18: 239, 20: 239, 22: 239}
+
+```

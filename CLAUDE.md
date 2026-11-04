@@ -1,0 +1,155 @@
+# NeuralTrimmer: context for Claude Code
+
+Written for a future Claude Code session. Read it end to end before touching anything.
+
+## What this is
+
+An LLM agent (default **Sonnet 5.5**, `claude-sonnet-5-5`, through Claude Code headless) edits the weights of a time
+series foundation model, **TimesFM 2.5** (`google/timesfm-2.5-200m-pytorch`, 200M, Apache-2.0), to make it better on
+one target domain, **with no gradient descent**. It is the time series version of Experiment 8 of "Sparks of Weight
+Space Programming" (logs: github.com/RikiyaT/lm_understand-logs), where gpt-6-astra edited Qwen3.5-0.8B and took
+MATH-500 from 7.9 to 48.1 by removing a "repetition loop" direction from 131,072 weights. A local copy of those logs
+is NOT kept in the repo; re-clone if needed (`exp8_math/runs/p50c/turns/t001/prompt.txt` is the prompt we adapted).
+
+The user (Sina) proposed the idea on 2026-11-04 and named it NeuralTrimmer ("trim and adjust weights").
+
+## Why these choices (decided 2026-11-04)
+
+- **Model: TimesFM 2.5, not 3.0.** TimesFM 3.0 (`google/timesfm-3.0-pytorch`, 0.3B) is better on GIFT-Eval but under
+  the *TimesFM Non-Commercial License*; 2.5 is Apache-2.0, which matters if the method is later used on partner data.
+  3.0 serves as a reference ("better is possible").
+- **Target: GIFT-Eval `m4_yearly`** (23,000 annual business/economic series, horizon 6). Reasons:
+  1. leakage-free: TimesFM 2.5 was trained on GiftEvalPretrain, which excludes the GIFT-Eval test sets
+     (leaderboard flag `testdata_leakage: No`);
+  2. real, explainable headroom: on the leaderboard even Auto_ETS beats TimesFM 2.5 here
+     (CRPS 0.1110 vs 0.1271, MASE 3.080 vs 3.575), as do TimesFM-3 (0.1137) and Chronos-2 (0.1115);
+  3. 23,000 series give tight paired standard errors; forecasting all of them takes seconds;
+  4. the headline number is directly comparable with the leaderboard.
+  M5 (the user's MetaFiLM data) was rejected for the clean test: M5 is very likely inside GiftEvalPretrain
+  (LOTSA), so TimesFM 2.5 has probably seen its test period. CarParts and the sales sets have almost no headroom
+  (TimesFM 2.5 within about 5 % of the best reference).
+- Reference numbers: `data/leaderboard_m4_yearly.json`.
+
+## The split (`neuraltrimmer/data.py`, seed 20261104)
+
+- **SEALED**: the last 6 values of every series (the official M4 test). Only `evaluate.py` reads
+  `data/sealed/`. The forward server never loads it.
+- **UNSEEN**: 20 % of series (4,595 of 22,974) never shown in any form. Their sealed windows test transfer to new series.
+- **PRACTICE**: the other 18,379 series with the sealed 6 values cut off. All the agent can touch.
+
+## Rules given to the agent (`prompts/task_v1.md`)
+
+Same as the Qwen experiment, adapted: no gradients / training / automatic weight search; no running the model in the
+kernel; edits only in `stacked_xf.*` (the 20 transformer layers); the tokenizer and both output heads are refused
+(they are TimesFM's input embedding and output layer); no whole-tensor constant multiplication; global knobs are
+discouraged. Budget of forward passes (10 / 25 / 50) and 300 Python runs.
+
+## Code
+
+| File | Role |
+|---|---|
+| `neuraltrimmer/data.py` | download GIFT-Eval m4_yearly, build the split |
+| `neuraltrimmer/metrics.py` | GIFT-Eval CRPS (weighted quantile loss) and MASE, paired differences with SE |
+| `neuraltrimmer/model.py` | TimesFM 2.5 with edits, GIFT-Eval batching (1,024 in dataset order) |
+| `neuraltrimmer/rules.py` | edit scope checks, shared by sandbox and server |
+| `neuraltrimmer/server.py` | forward-pass tool: `forecast`, `internals`, `probe` on practice data, GPU |
+| `neuraltrimmer/kernel_main.py`, `sandbox.py` | persistent Python kernel inside bubblewrap (no net, no GPU), systemd scope memory cap |
+| `neuraltrimmer/harness.py` | the agent loop (Claude Code headless or codex exec backends) |
+| `neuraltrimmer/evaluate.py` | sealed evaluation of a run's submitted edit |
+| `model_view/` | what the agent sees in `/model`: ARCHITECTURE.md and the model source |
+| `scripts/headroom_check.py` | experimenter-side: TimesFM vs AutoETS on practice windows |
+
+## Running the editor agent in isolation
+
+The agent runs from `~/.local/share/neuraltrimmer/agent_home/<run>` (outside every git repo) with
+`--tools "" --strict-mcp-config --disable-slash-commands --setting-sources local`, `autoMemoryEnabled: false` and
+`CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`. Without the memory switch, the user's personal MEMORY.md index leaked into the
+agent's context (checked with a probe on 2026-11-04). `--bare` is not usable: it needs an API key and the user is on
+OAuth. What still reaches the agent: generic environment info (date, OS, working dir) and the account email; both
+are harmless for the experiment.
+
+## Commands
+
+```
+uv run python -m neuraltrimmer.data                                  # build the split (once)
+uv run python -m neuraltrimmer.evaluate --original-only              # must reproduce leaderboard 0.1271 / 3.575
+uv run python -m neuraltrimmer.harness --run runs/<name> --passes 50 # the agent run (resumable)
+uv run python -m neuraltrimmer.evaluate --run runs/<name>            # sealed score of the submitted edit
+```
+
+## Status (2026-11-04, first session)
+
+Verified:
+- `evaluate --original-only` reproduces the leaderboard **exactly**: CRPS 0.12711, MASE 3.5746.
+- `collateral --original-only` reproduces the leaderboard exactly on hospital, us_births/M, saugeen/M,
+  covid_deaths, hierarchical_sales/W (CPU run; the rest of the panel not yet run).
+- `finetune.diff_forecast` (differentiable copy of the forecast path) matches the library with zero error.
+- Headroom on practice windows (origin 6, 18,379 windows, `data/headroom_practice_origin6.json`): AutoETS beats
+  TimesFM 2.5 by 12.0 % CRPS / 12.3 % MASE (leaderboard sealed gap: 12.7 % / 13.8 %); largest for 21-32 values
+  (one full patch). Failure signature: forecast slope = 0.26 x recent slope while actuals continue at 1.0x
+  (trend damping), 72 % of medians below the actuals, 10-90 % interval covers only 52 %.
+  This is NOT told to the agent; it found it itself in its first forward pass.
+- A dummy edit (zeroing head 3 of layer 10) moved practice CRPS +0.21 % and sealed CRPS +0.23 %: practice
+  windows predict the sealed test well. Paired SE on sealed CRPS is about 0.04 % relative.
+
+First run, `runs/s55_max_p50` (Sonnet 5.5, effort max, 50 passes, 13:30-17:56, 350 turns, 297 Python runs):
+- Edit: only `stacked_xf.19.ff0.weight` (rows 316, 984) and `stacked_xf.19.ff1.weight` (cols 316/984 = +-omega,
+  plus a rank-1 term on all other columns). Two near-dead neurons used as an exactly linear pair
+  (silu(z) - silu(-z) = z) that read "series trend minus the model's own forecast" and write a trend-shift
+  direction. Since v4 the readout is a closed-form ridge fit against practice futures (allowed by the letter of
+  rule (a), "no iterative fitting", but closer to training a linear probe; the input-only v3a gave -15 % practice).
+- Agent's evidence: knock-out of 10 "gate" neurons in MLP19 (1236, 696, 706, 192, 343, 1194, 861, 521, 1104, 226)
+  +13.0 % CRPS, 30 neurons +18.8 %, 10 control neurons +4.2 %; sign-reversed edit +51.6 %.
+- Practice estimate (held-out items, origin 6): CRPS -18.6 %, MASE -20.9 %; length-mix reweighted about -16 %.
+- **SEALED** (`runs/s55_max_p50/eval/sealed.json`): CRPS 0.12711 -> **0.11296 (-11.13 %, se 0.00069)**,
+  MASE 3.5746 -> **3.1987 (-10.52 %)**; practice series -11.07 %, unseen series -11.39 % CRPS (transfers to new
+  series; the practice-window estimate was about 5 points too optimistic, a time effect, not a series effect).
+  Every category improves (Demographic -7.2 %, Micro -8.0 %, Finance -12.8 %). On the leaderboard the edited
+  model ranks 3rd on CRPS (Auto_ETS 0.1110, Chronos-2 0.1115, ahead of TimesFM-3 0.1137) and closes 88 % of the
+  CRPS gap and 76 % of the MASE gap to Auto_ETS.
+
+Gradient baselines. LoRA r16 on all stacked_xf matrices (`runs/ft_lora_r16_lr1e-4`, 4.1M trainable numbers,
+6 minutes, 3 epochs, early stopping on a 15 % practice dev split): **SEALED CRPS 0.10573 (-16.82 %), MASE 3.0045
+(-15.95 %)**, unseen series -16.90 %; better than every leaderboard row including Auto_ETS (0.1110).
+
+Full fine-tuning (`runs/ft_full_lr1e-5`, 196.7M trainable numbers, batch 64, 3 epochs, 7 minutes):
+**SEALED CRPS 0.10719 (-15.67 %), MASE 3.0348 (-15.10 %)**, unseen series -15.38 %.
+
+Side effects (`collateral`, CRPS change vs original; the original reproduces the leaderboard exactly on all 11
+datasets; restaurant skipped, 797 of 807 series have missing values):
+
+| dataset (n windows) | agent edit | LoRA | full FT |
+|---|---|---|---|
+| m4_quarterly (24,000) | +6.2 % | -2.7 % | -3.5 % |
+| m4_monthly (48,000) | +13.2 % | -1.3 % | -1.4 % |
+| m4_weekly (359) | +58.0 % | +3.3 % | +2.3 % |
+| m4_hourly (414) | +91.9 % | +6.4 % | +3.3 % |
+| hospital (767) | +13.3 % | +3.4 % | +1.2 % |
+| covid_deaths (266) | +65.3 % | +19.3 % | +13.8 % |
+| hierarchical_sales/W (472) | +17.9 % | +3.5 % | +2.1 % |
+| us_births M/W, saugeen M/W (2-20) | +1 to +54 % | +1 to +10 % | -0.5 to +2 % |
+
+Verdict of the first run: the agent's edit is worse than both gradient baselines on the target (-11.1 % vs
+-16.8 % / -15.7 %) AND does far more damage elsewhere. It pushes every forecast along its trend whatever the
+input; the agent only ever saw yearly data and was not asked to preserve anything. Obvious next version: give the
+agent a preservation set (e.g. practice windows from other M4 frequencies) and score collateral, and forbid
+fitting readouts against future values (rule (a) tightened).
+
+Second agent run, GPT-6 Astra (`runs/astra_max_p50`, started 19:32, codex backend, max effort, same task and
+budget). Codex isolation (2026-11-04, codex-cli 0.164.0): `--ignore-user-config --ignore-rules`, web search off,
+`project_doc_max_bytes=0`, 20 features disabled (see `CodexBackend.DISABLE` in harness.py). The model still sees
+`functions.exec` and `collaboration.*` tool names, but exec fails closed ("code-mode host is disabled"); tool
+attempts are logged per turn in `tool_attempts.json`.
+
+Paper (`paper/`, see `paper/README.md`): Springer LNCS for **IDA 2027** (Pisa, 21-23 April 2027; abstract
+28 Nov 2026, full paper 5 Dec 2026; 10-12 pages including references; single-blind, so author names stay).
+Authors: Mirshahi, Falatouri, Brandtner, Nasseri, Kominkova Oplatkova (affiliations from the MetaFiLM paper, to be
+confirmed). Every number comes from `paper/generated/` (scripts in `paper/scripts/`). Costs: the agents run on the
+Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
+
+Repository: private GitHub `FH-Prevail/foundation_models_tunning` (this folder is its own git repo; commits as
+Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,
+submitted edits and results; drops `.venv`, downloaded data, agents' intermediate files and fine-tuned tensors.
+
+Note: another Claude session (neuraltrimmer-b1) briefly worked in this folder on 2026-11-04 and left
+`data/gift_eval/solar/10T` (not used by this code; left untouched).

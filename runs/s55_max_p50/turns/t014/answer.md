@@ -1,0 +1,5 @@
+There's plenty of disk space (about 514 GB). For the internals pass I'll use the original model on 2,048 sampled items (same seed as before, so I expect them to lie inside the exploration set, which I'll verify afterwards) at origins 6 and 7, for 4,096 windows. I'll capture the residual stream at all layers, the MLP hidden activations and attention outputs at all layers, and the output heads' hidden activations, all at the last patch. The aim is to find where in the layers the trend information is built up and where it is lost. I'll analyse the activations by regression and by decomposing sublayer outputs, without re-running any layer in the kernel.
+
+```forward
+{"type": "internals", "model": "original", "items": {"sample": 2048, "seed": 7}, "origins": [6, 7], "capture": {"resid": "all", "mlp": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19], "attn_out": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19], "attn_probs": [], "heads": true}, "positions": "last"}
+```

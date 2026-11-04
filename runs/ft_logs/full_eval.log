@@ -1,0 +1,8 @@
+=== 18:37:46 uv run python -m neuraltrimmer.evaluate --run runs/ft_full_lr1e-5
+original : CRPS 0.12711  MASE 3.5746   (leaderboard TimesFM-2.5: CRPS 0.12711  MASE 3.5746)
+edited   : CRPS 0.10719  MASE 3.0348
+change   : CRPS -15.67% (diff -0.01992 +- 0.00077)   MASE -15.10% (diff -0.5398 +- 0.0153)
+  practice n=18379  CRPS -15.74%  MASE -15.33%
+  unseen   n= 4595  CRPS -15.38%  MASE -14.15%
+written runs/ft_full_lr1e-5/eval/sealed.json
+=== 18:38:50 exit 0

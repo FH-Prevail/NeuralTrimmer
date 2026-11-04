@@ -1,0 +1,9 @@
+OUTPUT of Python run 211 of at most 300:
+```
+learning curve (CONF sim, nu=.1, mult .9): train fraction of EXPL items -> crps0 / mase0 / raw crps
+   40% (n= 6970 windows)  alpha=0.0: -14.77 -16.40 -12.08 | alpha=0.5: -15.41 -17.18 -12.56
+   60% (n=10365 windows)  alpha=0.0: -14.96 -16.62 -12.39 | alpha=0.5: -15.74 -17.66 -13.20
+   80% (n=13968 windows)  alpha=0.0: -15.06 -16.62 -12.52 | alpha=0.5: -15.92 -17.76 -13.54
+  100% (n=17329 windows)  alpha=0.0: -15.14 -16.69 -12.64 | alpha=0.5: -16.04 -17.91 -13.62
+
+```

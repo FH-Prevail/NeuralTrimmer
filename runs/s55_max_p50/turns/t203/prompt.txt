@@ -1,0 +1,14 @@
+OUTPUT of Python run 182 of at most 300:
+```
+['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+{'/work/best_3/stacked_xf.19.ff0.weight.npy': 6553728, '/work/best_3/stacked_xf.19.ff1.weight.npy': 6553728}
+{'stacked_xf.19.ff0.weight': (1280, 1280), 'stacked_xf.19.ff1.weight': (1280, 1280)}
+8 4096 items 1024 EXPL frac 1.0 origins [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] ctx q [  7.  11.  22.  42. 269.]
+9 4096 items 1024 EXPL frac 1.0 origins [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] ctx q [  7.  12.  23.  42. 269.]
+17 4076 items 1024 EXPL frac 0.512 origins [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] ctx q [  6.   8.  21.  41. 236.]
+18 4072 items 1024 EXPL frac 0.508 origins [np.int64(6), np.int64(7), np.int64(8), np.int64(9)] ctx q [  6.   8.  22.  41. 272.]
+overlap items 17&18 62 17&8 60 17&9 64 18&8 65 18&9 53
+{'type': 'internals', 'model': 'original', 'windows': 4076, 'saved': {'resid_19': 'resid_19.npy (n, 2 [x, -x], 1280) at the last patch', 'attn_out_19': 'attn_out_19.npy (n, 2 [x, -x], 1280) at the last patch', 'mlp_19': 'mlp_19.npy (n, 2 [x, -x], 1280) at the last patch', 'resid_20': 'resid_20.npy (n, 2 [x, -x], 1280) at the last patch'}, 'also': 'meta.json (ids, origins, lengths), forecast_q.npy (n, 6, 9), y.npy (targets)', 'seconds': 6.4, 'files': '/work/fwd_17/'}
+{'type': 'internals', 'model': 'original', 'windows': 4072, 'saved': {'resid_19': 'resid_19.npy (n, 2 [x, -x], 1280) at the last patch', 'attn_out_19': 'attn_out_19.npy (n, 2 [x, -x], 1280) at the last patch', 'mlp_19': 'mlp_19.npy (n, 2 [x, -x], 1280) at the last patch', 'resid_20': 'resid_20.npy (n, 2 [x, -x], 1280) at the last patch'}, 'also': 'meta.json (ids, origins, lengths), forecast_q.npy (n, 6, 9), y.npy (targets)', 'seconds': 7.1, 'files': '/work/fwd_18/'}
+
+```

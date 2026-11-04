@@ -1,0 +1,24 @@
+OUTPUT of Python run 215 of at most 300:
+```
+edited: ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']  equal to cand_v4b: True
+shift (scale units) percentiles at h=6: [-8.49 -4.9  -1.76  1.2   3.24  5.16  8.73 11.89 16.73]
+abs shift max 22.5
+per-window rel diff percentiles [-0.348 -0.217 -0.143 -0.018  0.09   0.223  0.548]
+worst windows: item,orig,L, ql diff/abs_y, shift6, mase_o, mase_e
+14575 6 44 5.8 17.06 12.95 22.41
+2261 6 23 0.54 8.67 3.83 8.77
+14575 7 43 0.48 9.28 8.08 13.02
+10258 6 31 0.25 12.13 3.41 8.36
+18410 7 22 0.45 8.69 6.54 11.33
+share of total gain from top1% windows 0.177  loss share from worst 1% -0.148
+check ql vs file 2.9103830456733704e-11
+lam | CONF all: crps%, mase% | origin6 crps%, mase% | origin7 crps%, mase%
+0.6 [np.float64(-14.98), np.float64(-15.86), np.float64(-15.08), np.float64(-16.45), np.float64(-14.87), np.float64(-15.25)]
+0.8 [np.float64(-17.06), np.float64(-18.46), np.float64(-17.18), np.float64(-19.29), np.float64(-16.94), np.float64(-17.61)]
+0.9 [np.float64(-17.52), np.float64(-19.18), np.float64(-17.64), np.float64(-20.13), np.float64(-17.39), np.float64(-18.2)]
+1.0 [np.float64(-17.59), np.float64(-19.53), np.float64(-17.72), np.float64(-20.59), np.float64(-17.46), np.float64(-18.44)]
+1.1 [np.float64(-17.28), np.float64(-19.5), np.float64(-17.41), np.float64(-20.65), np.float64(-17.14), np.float64(-18.32)]
+1.2 [np.float64(-16.6), np.float64(-19.14), np.float64(-16.73), np.float64(-20.36), np.float64(-16.46), np.float64(-17.88)]
+1.4 [np.float64(-14.17), np.float64(-17.4), np.float64(-14.33), np.float64(-18.78), np.float64(-14.01), np.float64(-15.99)]
+
+```

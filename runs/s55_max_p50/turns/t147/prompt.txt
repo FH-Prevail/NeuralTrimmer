@@ -1,0 +1,12 @@
+OUTPUT of Python run 135 of at most 300:
+```
+(16384, 2, 1280) 14238 Z std by h [1.15 1.2  1.26 1.32 1.37 1.43] last-feature corr with Z1 0.974
+top singular values [5384.6 4200.4 1753.9 1299.2 1011.5  845.3  805.9  700.1]  var explained by K=60: 0.9244
+K=30 whiten=False: cos with saved dnat = 0.685  norm ratio 1.298
+K=30 whiten=True: cos with saved dnat = 0.312  norm ratio 0.190
+K=60 whiten=False: cos with saved dnat = 0.689  norm ratio 0.795
+K=60 whiten=True: cos with saved dnat = 0.409  norm ratio 0.154
+K=100 whiten=False: cos with saved dnat = 0.614  norm ratio 0.676
+K=100 whiten=True: cos with saved dnat = 0.345  norm ratio 0.167
+
+```

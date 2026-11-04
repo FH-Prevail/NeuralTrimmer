@@ -1,0 +1,97 @@
+RESULT of forward pass 39 of 50 (11 left):
+```
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "edited": {
+   "crps": 0.11182,
+   "mase": 3.10398,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -1.09906,
+   "median_bias_in_scale_units_median": -0.49779,
+   "coverage_10_90": 0.61751,
+   "mean_width_10_90_in_scale_units": 5.82832,
+   "forecast_slope_over_recent_slope_median": 0.81932,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.55468,
+   "windows_with_zero_scale": 0
+  }
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "crps": 0.0747800513674578,
+    "mase": 2.203878848831824,
+    "n": 870
+   },
+   "Finance": {
+    "crps": 0.12278252752046179,
+    "mase": 3.528709416082465,
+    "n": 5036
+   },
+   "Industry": {
+    "crps": 0.1273587425501173,
+    "mase": 3.1218301806511772,
+    "n": 2932
+   },
+   "Macro": {
+    "crps": 0.12309587324031257,
+    "mase": 3.2879293004953194,
+    "n": 3052
+   },
+   "Micro": {
+    "crps": 0.08908841704932284,
+    "mase": 2.780010695966174,
+    "n": 5138
+   },
+   "Other": {
+    "crps": 0.11069571744310867,
+    "mase": 2.790162005892472,
+    "n": 972
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "crps": 0.09987938511494927,
+    "mase": 3.0488425710777385,
+    "n": 7901
+   },
+   "41-80": {
+    "crps": 0.10233610368529211,
+    "mase": 2.9569725316347015,
+    "n": 2044
+   },
+   "<=20": {
+    "crps": 0.12932576578975769,
+    "mase": 3.183588107323321,
+    "n": 7971
+   },
+   ">80": {
+    "crps": 0.06711538931091622,
+    "mase": 4.313287452820168,
+    "n": 84
+   }
+  },
+  "origin": {
+   "6": {
+    "crps": 0.11172400686670247,
+    "mase": 3.1039861678172462,
+    "n": 9000
+   },
+   "7": {
+    "crps": 0.11192935094219515,
+    "mase": 3.103975383100268,
+    "n": 9000
+   }
+  }
+ },
+ "seconds": 24.6,
+ "files": "/work/fwd_39/"
+}
+```

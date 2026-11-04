@@ -1,0 +1,14 @@
+{
+ "type": "internals",
+ "model": "original",
+ "windows": 4058,
+ "saved": {
+  "resid_19": "resid_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_19": "attn_out_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_19": "mlp_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_20": "resid_20.npy (n, 2 [x, -x], 1280) at the last patch"
+ },
+ "also": "meta.json (ids, origins, lengths), forecast_q.npy (n, 6, 9), y.npy (targets)",
+ "seconds": 6.9,
+ "files": "/work/fwd_23/"
+}

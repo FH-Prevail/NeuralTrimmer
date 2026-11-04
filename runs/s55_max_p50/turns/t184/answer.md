@@ -1,0 +1,7 @@
+The exact-shift test settles the long-context question: even a noise-free designed shift gives only -3 to -4% for ctx 41-56, about 0 for ctx 57-80, and +1.4% for ctx over 80. So on long series the original model already extrapolates well, there is little to repair, and the extra harm at ctx over 80 (+11.7% realized against +1.4% exact) is decode noise. Those are the 11% of series with length 49 or more, and only 1.4% are above 60. A gate is worth roughly 0.1 to 0.5% overall, so I'll skip it.
+
+A more important risk is time-slice robustness. All my design windows and the CONF check use origins 6 and 7, which are the same calendar slice, so the CONF items are held out only across items, not across time. The per-origin results in fwd_14 varied a lot (from -3% to +8.6% for long series). I'll test whether the short and medium series gain holds at other origins. This pass uses 2,500 sampled series of length 30 to 50 over origins 6 to 13, so every window has a context of at least 17 and the same items are compared across time slices.
+
+```forward
+{"type": "forecast", "model": "both", "items": {"sample": 2500, "seed": 5, "min_length": 30, "max_length": 50}, "origins": [6, 7, 8, 9, 10, 11, 12, 13]}
+```

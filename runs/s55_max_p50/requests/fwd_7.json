@@ -1,0 +1,1 @@
+{"type":"internals","model":"original","items":{"sample":2048,"seed":3,"min_length":40},"origins":[6,7],"capture":{"resid":[19,20],"attn_out":[19],"heads":false},"positions":"last"}

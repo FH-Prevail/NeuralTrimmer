@@ -1,0 +1,12 @@
+OUTPUT of Python run 189 of at most 300:
+```
+<cell>:11: RuntimeWarning: invalid value encountered in divide
+<cell>:19: RuntimeWarning: invalid value encountered in scalar divide
+features built (17822, 39) 1.0 s; NaN 62
+realized median-shift profile (rel. to h=6): [0.132 0.291 0.467 0.663 0.832 1.   ]
+h=6 shift of each quantile rel. to median shift: [1.02  1.01  1.    0.999 1.    1.    1.001 1.009 1.03 ]
+overlap windows with fwd_11: 4544
+realized 6-step shift (sigma) vs s_old: slope 0.8191 intercept 0.0574 corr 0.930
+MASE def check max abs err: 0.0
+
+```

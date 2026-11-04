@@ -1,0 +1,12 @@
+OUTPUT of Python run 72 of at most 300:
+```
+stratified base ORIGINAL (half A, half B): [0.128  3.9123] [0.1221 3.7491]
+c | half A CRPS MASE | half B CRPS MASE | stratified half B CRPS MASE
+(0.4, np.float64(0.1225), np.float64(3.3755), np.float64(0.1166), np.float64(3.3841), np.float64(0.1078), np.float64(3.2671))
+(0.5, np.float64(0.1212), np.float64(3.3433), np.float64(0.1153), np.float64(3.342), np.float64(0.1069), np.float64(3.2413))
+(0.6, np.float64(0.1211), np.float64(3.3473), np.float64(0.1151), np.float64(3.3351), np.float64(0.1071), np.float64(3.2491))
+(0.7, np.float64(0.1221), np.float64(3.3872), np.float64(0.1161), np.float64(3.3628), np.float64(0.1084), np.float64(3.2908))
+(0.8, np.float64(0.1241), np.float64(3.4581), np.float64(0.1182), np.float64(3.4228), np.float64(0.1106), np.float64(3.3669))
+(0.9, np.float64(0.1272), np.float64(3.5602), np.float64(0.1213), np.float64(3.5115), np.float64(0.1138), np.float64(3.4727))
+
+```

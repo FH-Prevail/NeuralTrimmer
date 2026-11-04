@@ -1,0 +1,16 @@
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Model & CRPS & $\Delta$CRPS (SE) & MASE & $\Delta$MASE & $\Delta$CRPS & changed \\
+ & & & & & unseen & (rank) \\
+\midrule
+TimesFM 2.5 & 0.1271 & & 3.575 & & & 0 \\
++ edit by Sonnet 5.5 & 0.1130 & $-$11.1\,\% (0.5) & 3.199 & $-$10.5\,\% & $-$11.4\,\% & 1.6\,M (3) \\
++ edit by GPT-6 Astra & \textcolor{red}{[TBD]} & \textcolor{red}{[TBD]}\,\% (\textcolor{red}{[TBD]}) & \textcolor{red}{[TBD]} & \textcolor{red}{[TBD]}\,\% & \textcolor{red}{[TBD]}\,\% & 38.4\,k (1) \\
++ LoRA ($r=16$) & 0.1057 & $-$16.8\,\% (0.6) & 3.004 & $-$15.9\,\% & $-$16.9\,\% & 196.6\,M (16) \\
++ full fine-tuning & 0.1072 & $-$15.7\,\% (0.6) & 3.035 & $-$15.1\,\% & $-$15.4\,\% & 196.7\,M (1280) \\
+\midrule
+AutoETS$^\dagger$ & 0.1110 & & 3.080 & & & \\
+Chronos-2$^\dagger$ & 0.1115 & & 3.236 & & & \\
+TimesFM 3$^\dagger$ & 0.1137 & & 3.146 & & & \\
+\bottomrule
+\end{tabular}

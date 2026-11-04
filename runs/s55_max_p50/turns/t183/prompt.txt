@@ -1,0 +1,13 @@
+OUTPUT of Python run 166 of at most 300:
+```
+NEW rows: ||r984||=1.5464 ||r316||=1.5464 cos(r984,-r316)=1.00000 cos(r984,rho_x)=1.00000 ratio ||r984||/||rho_x||=1.0000
+NEW cols: ||c984||=10.1559 ||c316||=10.1559 cos(c984,-c316)=1.00000 cos(c984,om_u)=1.00000 ratio ||c984||/||om_u||=0.18939
+rank of update on non-pair cols: top sv [9.3996 0.     0.     0.    ]
+omega_r direction cos with om_u: 1.00000  beta_r (non-pair) cos with beta_full[mask]: 1.00000
+update ~ fac * om_u beta_full^T  with fac = 0.18939 ; residual rel norm = 3.00e-07
+old col984 norm 3.2396 ; old col316 norm 3.1652 ; new col - fac_pair*om_u: 
+pair col coefficients on om_u: k984=0.18939 k316=-0.18939 ; residual norms 2.82e-07 2.82e-07
+row coefficient on rho_x: 1.00000 ; residual 3.77e-08
+pre_ff_ln scale stats: mean 1.207 ; post_ff_ln scale stats: mean 0.493 min 0.121 max 3.033
+
+```

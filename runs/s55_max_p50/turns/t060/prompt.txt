@@ -1,0 +1,7 @@
+OUTPUT of Python run 55 of at most 300:
+```
+corr(ns, osl) on L<=32: 0.9279378993575494
+layer, R2 train, R2 conf  (decoding OLS slope in sigma units from RMS-normalised residual, single-patch windows)
+[(0, np.float64(0.99), np.float64(0.991)), (1, np.float64(0.996), np.float64(0.994)), (2, np.float64(0.997), np.float64(0.994)), (3, np.float64(0.997), np.float64(0.994)), (5, np.float64(0.996), np.float64(0.984)), (8, np.float64(0.994), np.float64(0.978)), (12, np.float64(0.992), np.float64(0.971)), (16, np.float64(0.985), np.float64(0.948)), (18, np.float64(0.973), np.float64(0.898)), (19, np.float64(0.967), np.float64(0.886)), (20, np.float64(0.96), np.float64(0.87))]
+
+```

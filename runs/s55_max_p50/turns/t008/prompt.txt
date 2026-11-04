@@ -1,0 +1,11 @@
+OUTPUT of Python run 7 of at most 300:
+```
+9270
+naive (np.float64(4.700842801185251), np.float64(3.672678296386878), 9270)
+drift full (np.float64(3.425386106635826), np.float64(2.4167795844625117), 9270)
+drift damp .9 (np.float64(3.6357797152911795), np.float64(2.5790979442747197), 9270)
+drift last 5 (np.float64(3.3335940877190526), np.float64(2.433045489524858), 9270)
+drift last 10 (np.float64(3.207554369417749), np.float64(2.2548624295365984), 9270)
+past slope vs future slope: corr 0.4552318303071327 regress coef [0.74714535 0.51427483] median fut slope 0.8524976500676507 mean fut slope 1.0573289989453185
+
+```

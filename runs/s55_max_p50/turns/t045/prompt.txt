@@ -1,0 +1,8 @@
+OUTPUT of Python run 41 of at most 300:
+```
+{'item_id': ((18000,), dtype('<U5')), 'origin': ((18000,), dtype('int64')), 'category': ((18000,), dtype('<U11')), 'context_length': ((18000,), dtype('int64')), 'y': ((18000, 6), dtype('float64')), 'q': ((18000, 6, 9), dtype('float32')), 'ql_sum': ((18000,), dtype('float64')), 'abs_y': ((18000,), dtype('float64')), 'mase': ((18000,), dtype('float64'))}
+<class 'dict'> ['item_id', 'origin', 'category', 'context_length']
+{'item_id': ('list', 4096), 'origin': ('list', 4096), 'category': ('list', 4096), 'context_length': ('list', 4096)}
+['item_id', 'origin', 'category', 'context_length', 'y', 'q', 'ql_sum', 'abs_y', 'mase']
+
+```

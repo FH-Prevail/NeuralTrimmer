@@ -1,0 +1,16 @@
+OUTPUT of Python run 25 of at most 300:
+```
+baseline  MASE 3.730 CRPS 0.1298
+lam 1.5  amplify change-from-last: MASE 3.813 CRPS 0.1369 | amplify departure-from-mean: MASE 5.676 CRPS 0.1814
+lam 2.0  amplify change-from-last: MASE 4.275 CRPS 0.1550 | amplify departure-from-mean: MASE 10.219 CRPS 0.3187
+lam 3.0  amplify change-from-last: MASE 5.786 CRPS 0.2104 | amplify departure-from-mean: MASE 20.527 CRPS 0.6436
+--- lam=2 change-from-last, by zl group and smoothness group (MASE model -> new)
+zl<0 MASE 2.09 -> 2.47
+0<=zl<1 MASE 2.95 -> 3.48
+1<=zl<2 MASE 3.60 -> 3.96
+zl>=2 MASE 5.24 -> 6.23
+R2<0.8 MASE 3.55 -> 4.31
+0.8-0.95 MASE 4.47 -> 4.85
+R2>=0.95 MASE 3.01 -> 3.52
+
+```

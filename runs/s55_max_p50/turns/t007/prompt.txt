@@ -1,0 +1,51 @@
+OUTPUT of Python run 6 of at most 300:
+```
+{
+ "dataset": "GIFT-Eval m4_yearly (M4 competition, yearly series)",
+ "horizon": 6,
+ "series_total": 22974,
+ "series_practice": 18379,
+ "series_unseen_never_shown": 4595,
+ "practice_length_min_median_max": [
+  13,
+  29,
+  278
+ ],
+ "practice_categories": {
+  "Micro": 5246,
+  "Finance": 5205,
+  "Macro": 3135,
+  "Industry": 2952,
+  "Other": 961,
+  "Demographic": 879,
+  "unknown": 1
+ },
+ "seed": 20261104
+}
+(18379, 4) ['item_id', 'category', 'history', 'length']
+category
+Micro          5246
+Finance        5205
+Macro          3135
+Industry       2952
+Other           961
+Demographic     879
+unknown           1
+Name: count, dtype: int64
+count    18379.000000
+mean        30.688775
+std         16.993059
+min         13.000000
+25%         20.000000
+50%         29.000000
+75%         40.000000
+max        278.000000
+Name: length, dtype: float64
+  item_id category  length
+0       0  unknown      31
+1       1    Macro      31
+2       2    Macro      31
+9270 9109
+['edited', 'notes.md'] 232
+
+```

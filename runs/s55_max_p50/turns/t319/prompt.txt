@@ -1,0 +1,11 @@
+OUTPUT of Python run 277 of at most 300:
+```
+[v5 at lam 0.7] allL13: CRPS -19.87% MASE -21.79% (len-mix: -16.59/-19.05) | HOLD: CRPS -18.37% MASE -20.24% (len-mix: -16.24/-17.88) | shift6 vs v5: slope 0.88 corr 1.00; mean|shift6| 0.79 (v5 0.91)
+HOLD L>=13      lam .7 minus .85: CRPS -0.94% (se 0.23), MASE -0.39% (se 0.18)
+nonHOLD L>=13   lam .7 minus .85: CRPS -0.59% (se 0.13), MASE -0.11% (se 0.11)
+all L>=13       lam .7 minus .85: CRPS -0.68% (se 0.11), MASE -0.19% (se 0.09)
+HOLD len-mix CRPS%/MASE% | unweighted CRPS%/MASE%: lam 0.5: -15.72/-16.80 | -17.64/-18.67 ; lam 0.7: -16.24/-17.88 | -18.37/-20.24 ; lam 0.85: -15.45/-17.45 | -17.60/-19.93 ; lam 1.2: -11.80/-14.39 | -13.62/-16.58
+nonHOLD len-mix CRPS%/MASE% | unweighted CRPS%/MASE%: lam 0.5: -16.10/-17.95 | -19.03/-20.31 ; lam 0.7: -16.78/-19.51 | -20.39/-22.33 ; lam 0.85: -15.92/-19.23 | -19.92/-22.25 ; lam 1.2: -11.57/-15.85 | -16.20/-18.99
+all len-mix CRPS%/MASE% | unweighted CRPS%/MASE%: lam 0.5: -15.97/-17.62 | -18.67/-19.89 ; lam 0.7: -16.59/-19.05 | -19.87/-21.79 ; lam 0.85: -15.74/-18.73 | -19.32/-21.65 ; lam 1.2: -11.56/-15.42 | -15.54/-18.37
+
+```

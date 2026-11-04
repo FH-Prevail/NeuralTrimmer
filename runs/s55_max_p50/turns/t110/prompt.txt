@@ -1,0 +1,18 @@
+OUTPUT of Python run 100 of at most 300:
+```
+std of x_n coords 0.589, std of h coords 0.358
+     target  w_h  alpha    R2
+         O6  0.0     30 0.807
+         O6  0.5     10 0.889
+         O6  1.0     30 0.891
+         O6  2.0    100 0.892
+      dall6  0.0     10 0.844
+      dall6  0.5     10 0.872
+      dall6  1.0     10 0.873
+      dall6  2.0     10 0.874
+needed(1.4)  0.0     10 0.826
+needed(1.4)  0.5     10 0.882
+needed(1.4)  1.0     10 0.883
+needed(1.4)  2.0     10 0.884
+
+```

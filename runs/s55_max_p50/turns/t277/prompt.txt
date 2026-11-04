@@ -1,0 +1,22 @@
+OUTPUT of Python run 242 of at most 300:
+```
+v5  |S_designed| bin: n | realized/designed | width ratio e/o | upper-tail extra | lower-tail extra (sigma units, h=6)
+   [0,0.25) n= 1841 ratio  1.11 (mean-based  1.20) width 1.000  up  0.009 low  0.002
+   [0.25,0.5) n= 2246 ratio  1.21 (mean-based  1.23) width 1.022  up  0.026 low -0.000
+   [0.5,1) n= 4006 ratio  1.20 (mean-based  1.19) width 1.030  up  0.044 low -0.002
+   [1,1.5) n= 2328 ratio  1.11 (mean-based  1.10) width 1.023  up  0.058 low  0.011
+   [1.5,2) n= 1043 ratio  1.04 (mean-based  1.02) width 0.994  up  0.048 low  0.043
+   [2,3) n=  788 ratio  0.95 (mean-based  0.94) width 0.965  up  0.011 low  0.085
+   [3,5) n=   87 ratio  0.86 (mean-based  0.86) width 0.945  up -0.043 low  0.116
+v4b  |S_designed| bin: n | realized/designed | width ratio e/o | upper-tail extra | lower-tail extra (sigma units, h=6)
+   [0,0.25) n= 2165 ratio  1.11 (mean-based  1.15) width 1.001  up  0.010 low  0.003
+   [0.25,0.5) n= 2438 ratio  1.16 (mean-based  1.17) width 1.017  up  0.024 low  0.002
+   [0.5,1) n= 3415 ratio  1.14 (mean-based  1.13) width 1.024  up  0.041 low  0.003
+   [1,1.5) n= 2265 ratio  1.07 (mean-based  1.07) width 1.019  up  0.058 low  0.012
+   [1.5,2) n= 1156 ratio  1.02 (mean-based  1.01) width 1.000  up  0.057 low  0.039
+   [2,3) n=  771 ratio  0.94 (mean-based  0.92) width 0.967  up  0.020 low  0.084
+   [3,5) n=  129 ratio  0.85 (mean-based  0.84) width 0.934  up -0.052 low  0.137
+std of designed 6-step shift: v5 0.805  v4b 0.835  | mean |S|: v5 0.877  v4b 0.868
+corr(v5 S, v4b S) 0.949
+
+```

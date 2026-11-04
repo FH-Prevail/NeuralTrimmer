@@ -1,0 +1,11 @@
+OUTPUT of Python run 226 of at most 300:
+```
+zero-sd windows 2
+fwd_26 windows in W6: 12339  of 18000
+corr per h: [np.float64(0.86), np.float64(0.937), np.float64(0.961), np.float64(0.974), np.float64(0.978), np.float64(0.979)]
+slope per h (no intercept): [0.103 0.234 0.382 0.548 0.689 0.83 ]
+profile rel. to h=6: [0.124 0.282 0.46  0.66  0.83  1.   ]
+common windows n=12339: orig crps 0.13528 mase 3.907 | real v4b crps 0.10958 (-18.99%) mase 3.087 (-20.98%) | sim crps 0.10998 (-18.70%) mase 3.094 (-20.80%)
+  CONF part n=6054: real -17.58% / -20.20%  sim -17.12% / -19.93%
+
+```

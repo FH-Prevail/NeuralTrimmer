@@ -1,0 +1,12 @@
+OUTPUT of Python run 84 of at most 300:
+```
+['attn_out_0.npy', 'attn_out_1.npy', 'attn_out_10.npy', 'attn_out_11.npy', 'attn_out_12.npy', 'attn_out_13.npy', 'attn_out_14.npy', 'attn_out_15.npy', 'attn_out_16.npy', 'attn_out_17.npy', 'attn_out_18.npy', 'attn_out_19.npy', 'attn_out_2.npy', 'attn_out_3.npy', 'attn_out_4.npy', 'attn_out_5.npy', 'attn_out_6.npy', 'attn_out_7.npy', 'attn_out_8.npy', 'attn_out_9.npy', 'forecast_q.npy', 'head_point_hidden.npy', 'head_quantile_hidden.npy', 'meta.json', 'mlp_0.npy', 'mlp_1.npy', 'mlp_10.npy', 'mlp_11.npy', 'mlp_12.npy', 'mlp_13.npy', 'mlp_14.npy', 'mlp_15.npy', 'mlp_16.npy', 'mlp_17.npy', 'mlp_18.npy', 'mlp_19.npy', 'mlp_2.npy', 'mlp_3.npy', 'mlp_4.npy', 'mlp_5.npy', 'mlp_6.npy', 'mlp_7.npy', 'mlp_8.npy', 'mlp_9.npy', 'resid_0.npy', 'resid_1.npy', 'resid_10.npy', 'resid_11.npy', 'resid_12.npy', 'resid_13.npy', 'resid_14.npy', 'resid_15.npy', 'resid_16.npy', 'resid_17.npy', 'resid_18.npy', 'resid_19.npy', 'resid_2.npy', 'resid_20.npy', 'resid_3.npy', 'resid_4.npy', 'resid_5.npy', 'resid_6.npy', 'resid_7.npy', 'resid_8.npy', 'resid_9.npy', 'summary.json', 'y.npy']
+dict_keys(['item_id', 'origin', 'category', 'context_length'])
+resid_19 (4096, 2, 1280)
+resid_20 (4096, 2, 1280)
+mlp_19 (4096, 2, 1280)
+attn_out_19 (4096, 2, 1280)
+head_point_hidden (4096, 2, 1280)
+[('resid_19', (4096, 2, 1280)), ('resid_20', (4096, 2, 1280)), ('attn_out_19', (4096, 2, 1280)), ('forecast_q', (4096, 6, 9)), ('y', (4096, 6))]
+
+```

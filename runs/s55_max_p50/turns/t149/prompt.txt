@@ -1,0 +1,10 @@
+OUTPUT of Python run 137 of at most 300:
+```
+sim CRPS EXPL oof 0.1115 CONF 0.1117  (v3a-style sim .1142/.1139)
+pair cols unchanged: 0.0 0.0
+norms: rho_x 1.5463592153135353  (v3a rho 2.3432936668395996 )  beta 0.9255281689649223  ff1 change rel 0.0856175422668457
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.05108
+saved edit stacked_xf.19.ff1.weight: 1638399 of 1638400 entries changed, relative change 0.1628
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+
+```

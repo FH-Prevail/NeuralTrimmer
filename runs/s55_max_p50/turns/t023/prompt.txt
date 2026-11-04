@@ -1,0 +1,25 @@
+OUTPUT of Python run 20 of at most 300:
+```
+up windows 2355 smooth 1375 noisy 561
+T mean: smooth 0.108 noisy -0.110 ; zrec mean: smooth 0.190 noisy 0.286 ; zl mean: smooth 1.83 noisy 1.49
+component | mean contrib smooth | noisy | diff(noisy-smooth)   [readout units = normalised slope]
+ff18      0.0370  -0.0088  -0.0457
+ff1       0.0043  -0.0413  -0.0456
+ff19      0.0452   0.0108  -0.0344
+emb      -0.0135  -0.0438  -0.0303
+ff0       0.0087  -0.0196  -0.0283
+ff15      0.0517   0.0262  -0.0255
+ff2       0.0036  -0.0180  -0.0216
+ff17      0.0297   0.0127  -0.0170
+ff7       0.0307   0.0207  -0.0100
+ff14     -0.0470  -0.0564  -0.0094
+...
+ff9      -0.0828  -0.0734   0.0095
+ff3      -0.0115  -0.0020   0.0095
+attn16    0.0181   0.0289   0.0108
+ff11     -0.0579  -0.0466   0.0112
+attn19   -0.0216   0.0038   0.0254
+attn18   -0.0378  -0.0115   0.0264
+total diff -0.19123487
+
+```

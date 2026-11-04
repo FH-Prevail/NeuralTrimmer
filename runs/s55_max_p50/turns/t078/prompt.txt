@@ -1,0 +1,15 @@
+OUTPUT of Python run 71 of at most 300:
+```
+       full histories (evaluation contexts)  my origin-6/7 windows
+<=13                                  0.000                  0.214
+14-17                                 0.155                  0.160
+18-20                                 0.070                  0.053
+21-26                                 0.190                  0.194
+27-32                                 0.201                  0.067
+33-48                                 0.267                  0.278
+49-64                                 0.105                  0.024
+>64                                   0.012                  0.009
+median full length 29.0  share L>32 (full): 0.376  windows: 0.303
+PRACTICE categories: {'Micro': 0.285, 'Finance': 0.283, 'Macro': 0.171, 'Industry': 0.161, 'Other': 0.052, 'Demographic': 0.048, 'unknown': 0.0}
+
+```

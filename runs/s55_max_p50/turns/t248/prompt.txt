@@ -1,0 +1,16 @@
+OUTPUT of Python run 219 of at most 300:
+```
+n items 18379 length>=19: 14737 length>=20: 14242
+groups (min_length,max_length,n_items): [(19, 20, 1991), (21, 25, 1993), (26, 28, 1036), (29, 29, 2372), (30, 39, 1848), (40, 40, 2331), (41, 49, 1766), (50, 278, 1400)]
+19 20 1991 existing origin6/7 windows in group: 1418  of 3982
+21 25 1993 existing origin6/7 windows in group: 1666  of 3986
+26 28 1036 existing origin6/7 windows in group: 996  of 2072
+29 29 2372 existing origin6/7 windows in group: 2272  of 4744
+30 39 1848 existing origin6/7 windows in group: 1740  of 3696
+40 40 2331 existing origin6/7 windows in group: 3018  of 4662
+41 49 1766 existing origin6/7 windows in group: 2282  of 3532
+50 278 1400 existing origin6/7 windows in group: 1996  of 2800
+W5.item dtype str  sample ids in PRACTICE: ['0', '1', '2'] L>=13 windows by origin {6: 7792, 7: 7596, 8: 6258, 9: 6014}
+ctx-length hist of W5 (L): [ 6532  9917 10086  1230  1296  1228]
+
+```

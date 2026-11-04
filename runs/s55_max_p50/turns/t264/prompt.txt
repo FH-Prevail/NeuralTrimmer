@@ -1,0 +1,14 @@
+OUTPUT of Python run 230 of at most 300:
+```
+cols30: ['dall6', 's5', 's10', 's32', 'curv6', 'd1', 'd2', 'd3', 'last5', 'lev', 'mnmx', 'O6', 'O3', 'O1', 'fu', 'dall6*vol', 'O6*vol', 's10*vol', 'dall6*lnLc', 'O6*lnLc', 's10*lnLc', 'dall6*mad', 'O6*mad', 's10*mad', 'dall6*hL', 'O6*hL', 's10*hL', 'dall6*dn', 'O6*dn', 's10*dn']
+<cell>:7: RuntimeWarning: invalid value encountered in divide
+Traceback (most recent call last):
+  File "<cell>", line 9, in <module>
+  File "/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
+    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
+    raise LinAlgError("SVD did not converge in Linear Least Squares")
+numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+
+```

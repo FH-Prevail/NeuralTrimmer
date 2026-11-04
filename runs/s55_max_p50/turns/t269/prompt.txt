@@ -1,0 +1,9 @@
+OUTPUT of Python run 235 of at most 300:
+```
+all origins, equal       lam0.7: plain -17.71/-19.37 mix -16.51/-18.38 | lam0.8: plain -18.11/-20.15 mix -16.78/-19.01 | lam0.9: plain -17.97/-20.39 mix -16.51/-19.12 | lam1.0: plain -17.29/-20.11 mix -15.72/-18.71
+origins 6-7 only         lam0.7: plain -17.62/-19.35 mix -16.26/-18.17 | lam0.8: plain -17.96/-20.03 mix -16.39/-18.64 | lam0.9: plain -17.75/-20.17 mix -15.97/-18.56 | lam1.0: plain -16.99/-19.78 mix -15.0/-17.96
+origin weights 1/.5/.25  lam0.7: plain -17.86/-19.58 mix -16.58/-18.52 | lam0.8: plain -18.27/-20.36 mix -16.82/-19.12 | lam0.9: plain -18.13/-20.6 mix -16.52/-19.19 | lam1.0: plain -17.45/-20.32 mix -15.69/-18.75
+eval-mix length weights  lam0.7: plain -17.51/-19.03 mix -16.31/-17.96 | lam0.8: plain -17.86/-19.75 mix -16.51/-18.49 | lam0.9: plain -17.65/-19.92 mix -16.16/-18.49 | lam1.0: plain -16.91/-19.57 mix -15.28/-17.98
+origin w + length weights lam0.7: plain -17.71/-19.3 mix -16.48/-18.23 | lam0.8: plain -18.09/-20.04 mix -16.67/-18.78 | lam0.9: plain -17.92/-20.24 mix -16.33/-18.79 | lam1.0: plain -17.2/-19.91 mix -15.45/-18.29
+
+```

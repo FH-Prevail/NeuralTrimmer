@@ -1,0 +1,37 @@
+OUTPUT of Python run 282 of at most 300:
+```
+32 original {'item_id': ((18000,), '<U5'), 'origin': ((18000,), 'int64'), 'category': ((18000,), '<U11'), 'context_length': ((18000,), 'int64'), 'y': ((18000, 6), 'float64'), 'q': ((18000, 6, 9), 'float32'), 'ql_sum': ((18000,), 'float64'), 'abs_y': ((18000,), 'float64'), 'mase': ((18000,), 'float64')}
+32 edited {'item_id': ((18000,), '<U5'), 'origin': ((18000,), 'int64'), 'category': ((18000,), '<U11'), 'context_length': ((18000,), 'int64'), 'y': ((18000, 6), 'float64'), 'q': ((18000, 6, 9), 'float32'), 'ql_sum': ((18000,), 'float64'), 'abs_y': ((18000,), 'float64'), 'mase': ((18000,), 'float64')}
+36 original ERR [Errno 2] No such file or directory: '/work/fwd_36/forecast_original.npz'
+36 edited {'item_id': ((18000,), '<U5'), 'origin': ((18000,), 'int64'), 'category': ((18000,), '<U11'), 'context_length': ((18000,), 'int64'), 'y': ((18000, 6), 'float64'), 'q': ((18000, 6, 9), 'float32'), 'ql_sum': ((18000,), 'float64'), 'abs_y': ((18000,), 'float64'), 'mase': ((18000,), 'float64')}
+37 original ERR [Errno 2] No such file or directory: '/work/fwd_37/forecast_original.npz'
+37 edited {'item_id': ((18000,), '<U5'), 'origin': ((18000,), 'int64'), 'category': ((18000,), '<U11'), 'context_length': ((18000,), 'int64'), 'y': ((18000, 6), 'float64'), 'q': ((18000, 6, 9), 'float32'), 'ql_sum': ((18000,), 'float64'), 'abs_y': ((18000,), 'float64'), 'mase': ((18000,), 'float64')}
+39 original ERR [Errno 2] No such file or directory: '/work/fwd_39/forecast_original.npz'
+39 edited {'item_id': ((18000,), '<U5'), 'origin': ((18000,), 'int64'), 'category': ((18000,), '<U11'), 'context_length': ((18000,), 'int64'), 'y': ((18000, 6), 'float64'), 'q': ((18000, 6, 9), 'float32'), 'ql_sum': ((18000,), 'float64'), 'abs_y': ((18000,), 'float64'), 'mase': ((18000,), 'float64')}
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "edited": {
+   "crps": 0.11182,
+   "mase": 3.10398,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -1.09906,
+   "median_bias_in_scale_units_median": -0.49779,
+   "coverage_10_90": 0.61751,
+   "mean_width_10_90_in_scale_units": 5.82832,
+   "forecast_slope_over_recent_slope_median": 0.81932,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.55468,
+   "windows_with_zero_scale": 0
+  }
+ },
+ "b
+<class 'pandas.DataFrame'> (18379, 4) ['item_id', 'category', 'history', 'length']
+
+```

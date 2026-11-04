@@ -1,0 +1,28 @@
+OUTPUT of Python run 200 of at most 300:
+```
+all30                          (30) crps0 -14.44 mase0 -16.19 | raw crps -11.47 mase -12.62
+no O at all                    (22) crps0 -12.07 mase0 -13.11 | raw crps  -8.87 mase  -9.08
+O6 family only (drop O3,O1)    (28) crps0 -14.37 mase0 -16.15 | raw crps -11.46 mase -12.62
+no products                    (15) crps0 -13.92 mase0 -15.41 | raw crps -11.10 mase -11.66
+Torc30 std 0.765  corr with sstar(clipped) on CONF 0.498
+TorcE1 std 0.781  corr with sstar(clipped) on CONF 0.506
+TorcE2 std 0.774  corr with sstar(clipped) on CONF 0.509
+ALL-EXPL + oracle targets n_train 17329 elapsed 92 s
+  R2 CONF by nu (rows) for ['dall6', 'O6', 's10', 's32', 'd1', 'O1', 'lev', 'dall6*vol', 'O6*vol']
+  nu=0.003 [np.float64(0.918), np.float64(0.908), np.float64(0.945), np.float64(0.929), np.float64(0.68), np.float64(0.71), np.float64(0.98), np.float64(0.738), np.float64(0.763)]
+  nu=0.01 [np.float64(0.917), np.float64(0.907), np.float64(0.944), np.float64(0.928), np.float64(0.678), np.float64(0.707), np.float64(0.979), np.float64(0.736), np.float64(0.761)]
+  nu=0.03 [np.float64(0.914), np.float64(0.906), np.float64(0.942), np.float64(0.925), np.float64(0.671), np.float64(0.7), np.float64(0.979), np.float64(0.733), np.float64(0.757)]
+distill Torc30 nu=0.003 (calib k=1.08 applied) crps0 -13.63 mase0 -15.33 | raw crps -10.64 mase -11.54
+distill TorcE1 nu=0.003 (calib k=1.08 applied) crps0 -13.97 mase0 -16.02 | raw crps -10.87 mase -12.19
+distill TorcE2 nu=0.003 (calib k=1.09 applied) crps0 -14.09 mase0 -16.20 | raw crps -11.06 mase -12.53
+distill TorcE2 nu=0.003 (k=1)      crps0 -14.76 mase0 -16.62 | raw crps -11.91 mase -13.17
+distill Torc30 nu=0.01 (calib k=1.09 applied) crps0 -13.64 mase0 -15.35 | raw crps -10.69 mase -11.68
+distill TorcE1 nu=0.01 (calib k=1.08 applied) crps0 -13.99 mase0 -16.04 | raw crps -10.92 mase -12.28
+distill TorcE2 nu=0.01 (calib k=1.09 applied) crps0 -14.10 mase0 -16.22 | raw crps -11.11 mase -12.66
+distill TorcE2 nu=0.01 (k=1)       crps0 -14.80 mase0 -16.66 | raw crps -11.99 mase -13.32
+distill Torc30 nu=0.03 (calib k=1.09 applied) crps0 -13.65 mase0 -15.37 | raw crps -10.73 mase -11.79
+distill TorcE1 nu=0.03 (calib k=1.09 applied) crps0 -13.98 mase0 -16.04 | raw crps -10.95 mase -12.35
+distill TorcE2 nu=0.03 (calib k=1.10 applied) crps0 -14.09 mase0 -16.23 | raw crps -11.14 mase -12.76
+distill TorcE2 nu=0.03 (k=1)       crps0 -14.84 mase0 -16.69 | raw crps -12.08 mase -13.45
+
+```

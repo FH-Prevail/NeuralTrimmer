@@ -1,0 +1,14 @@
+OUTPUT of Python run 91 of at most 300:
+```
+                target features  CV R2  alpha
+0                dall6      x_n  0.860     10
+1                dall6        h  0.816      1
+2                dall6    x_n+h  0.876     10
+3                   O6      x_n  0.805    100
+4                   O6        h  0.863      1
+5                   O6    x_n+h  0.891     10
+6  needed 1.4*dall6-O6      x_n  0.836     10
+7  needed 1.4*dall6-O6        h  0.834      1
+8  needed 1.4*dall6-O6    x_n+h  0.885     10
+
+```

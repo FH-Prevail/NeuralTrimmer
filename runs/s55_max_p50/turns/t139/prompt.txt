@@ -1,0 +1,27 @@
+OUTPUT of Python run 127 of at most 300:
+```
+<cell>:5: RuntimeWarning: invalid value encountered in divide
+/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+train n 8570 test n 1574
+frac            0.25   0.50   1.00
+target lam                        
+O6     10.0    0.737  0.746  0.772
+       100.0   0.780  0.777  0.784
+       1000.0  0.728  0.759  0.777
+d1     10.0    0.535  0.595  0.629
+       100.0   0.609  0.627  0.645
+       1000.0  0.512  0.565  0.609
+dall6  10.0    0.916  0.926  0.931
+       100.0   0.926  0.929  0.933
+       1000.0  0.904  0.915  0.924
+o10    10.0    0.927  0.932  0.940
+       100.0   0.934  0.937  0.941
+       1000.0  0.914  0.926  0.934
+o32    10.0    0.920  0.929  0.936
+       100.0   0.929  0.933  0.937
+       1000.0  0.904  0.919  0.928
+
+```

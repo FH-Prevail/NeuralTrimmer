@@ -1,0 +1,18 @@
+OUTPUT of Python run 29 of at most 300:
+```
+orig forecasts identical to internals-pass forecasts? 0.0517578125
+<cell>:8: RuntimeWarning: divide by zero encountered in divide
+<cell>:8: RuntimeWarning: invalid value encountered in divide
+mean dT 0.0060, sd dT 0.0124 | predicted mean 0.0326, sd 0.0541
+regress dT on predicted contrib: slope 0.188 intercept -0.0001, corr 0.822
+<cell>:18: RuntimeWarning: invalid value encountered in subtract
+h=1 mean change in normalised forecast -0.0260, sd 0.0565
+h=2 mean change in normalised forecast -0.0055, sd 0.0184
+h=3 mean change in normalised forecast 0.0104, sd 0.0244
+h=4 mean change in normalised forecast 0.0206, sd 0.0439
+h=5 mean change in normalised forecast 0.0234, sd 0.0495
+h=6 mean change in normalised forecast 0.0361, sd 0.0742
+smooth up mean dT 0.0103  (pred 0.0452)
+noisy up mean dT -0.0008  (pred 0.0108)
+
+```

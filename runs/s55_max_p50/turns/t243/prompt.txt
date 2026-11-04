@@ -1,0 +1,21 @@
+OUTPUT of Python run 214 of at most 300:
+```
+v4a CONF L>=13 vs orig {'crps_ref': np.float64(0.13379), 'crps_new': np.float64(0.11241), 'crps_pct': np.float64(-15.98), 'crps_diff_se_pct': np.float64(0.92), 'mase_pct': np.float64(-18.42), 'mase_se_pct': np.float64(0.63), 'n': 7082}
+v4a ALL {'crps_ref': np.float64(0.1385), 'crps_new': np.float64(0.11446), 'crps_pct': np.float64(-17.36), 'crps_diff_se_pct': np.float64(0.51), 'mase_pct': np.float64(-18.71), 'mase_se_pct': np.float64(0.37), 'n': 18000}
+v4a CONF {'crps_ref': np.float64(0.14053), 'crps_new': np.float64(0.11701), 'crps_pct': np.float64(-16.73), 'crps_diff_se_pct': np.float64(0.74), 'mase_pct': np.float64(-18.53), 'mase_se_pct': np.float64(0.52), 'n': 9034}
+v4a EXPL {'crps_ref': np.float64(0.13643), 'crps_new': np.float64(0.11186), 'crps_pct': np.float64(-18.01), 'crps_diff_se_pct': np.float64(0.69), 'mase_pct': np.float64(-18.88), 'mase_se_pct': np.float64(0.53), 'n': 8966}
+v4a CONF L>=13 {'crps_ref': np.float64(0.13379), 'crps_new': np.float64(0.11241), 'crps_pct': np.float64(-15.98), 'crps_diff_se_pct': np.float64(0.92), 'mase_pct': np.float64(-18.42), 'mase_se_pct': np.float64(0.63), 'n': 7082}
+v4a EXPL L>=13 {'crps_ref': np.float64(0.1272), 'crps_new': np.float64(0.10448), 'crps_pct': np.float64(-17.86), 'crps_diff_se_pct': np.float64(0.84), 'mase_pct': np.float64(-18.86), 'mase_se_pct': np.float64(0.65), 'n': 7067}
+v4b ALL {'crps_ref': np.float64(0.1385), 'crps_new': np.float64(0.11279), 'crps_pct': np.float64(-18.56), 'crps_diff_se_pct': np.float64(0.5), 'mase_pct': np.float64(-20.1), 'mase_se_pct': np.float64(0.36), 'n': 18000}
+v4b CONF {'crps_ref': np.float64(0.14053), 'crps_new': np.float64(0.11581), 'crps_pct': np.float64(-17.59), 'crps_diff_se_pct': np.float64(0.73), 'mase_pct': np.float64(-19.53), 'mase_se_pct': np.float64(0.51), 'n': 9034}
+v4b EXPL {'crps_ref': np.float64(0.13643), 'crps_new': np.float64(0.10972), 'crps_pct': np.float64(-19.58), 'crps_diff_se_pct': np.float64(0.68), 'mase_pct': np.float64(-20.68), 'mase_se_pct': np.float64(0.52), 'n': 8966}
+v4b CONF L>=13 {'crps_ref': np.float64(0.13379), 'crps_new': np.float64(0.111), 'crps_pct': np.float64(-17.03), 'crps_diff_se_pct': np.float64(0.91), 'mase_pct': np.float64(-19.67), 'mase_se_pct': np.float64(0.62), 'n': 7082}
+v4b EXPL L>=13 {'crps_ref': np.float64(0.1272), 'crps_new': np.float64(0.10187), 'crps_pct': np.float64(-19.91), 'crps_diff_se_pct': np.float64(0.83), 'mase_pct': np.float64(-21.21), 'mase_se_pct': np.float64(0.64), 'n': 7067}
+v4b vs v4a, CONF {'crps_ref': np.float64(0.11701), 'crps_new': np.float64(0.11581), 'crps_pct': np.float64(-1.03), 'crps_diff_se_pct': np.float64(0.11), 'mase_pct': np.float64(-1.22), 'mase_se_pct': np.float64(0.11), 'n': 9034}
+v4b vs v4a, EXPL {'crps_ref': np.float64(0.11186), 'crps_new': np.float64(0.10972), 'crps_pct': np.float64(-1.91), 'crps_diff_se_pct': np.float64(0.12), 'mase_pct': np.float64(-2.22), 'mase_se_pct': np.float64(0.11), 'n': 8966}
+v4a CONF origin0-mix vs orig {'crps_ref': np.float64(0.13205), 'crps_new': np.float64(0.11138), 'crps_pct': np.float64(-15.65), 'crps_diff_se_pct': np.float64(0.94), 'mase_pct': np.float64(-18.01), 'mase_se_pct': np.float64(0.68), 'n': 7082}
+v4b CONF origin0-mix vs orig {'crps_ref': np.float64(0.13205), 'crps_new': np.float64(0.1102), 'crps_pct': np.float64(-16.55), 'crps_diff_se_pct': np.float64(0.93), 'mase_pct': np.float64(-19.11), 'mase_se_pct': np.float64(0.68), 'n': 7082}
+v4b vs v4a CONF origin0-mix {'crps_ref': np.float64(0.11138), 'crps_new': np.float64(0.1102), 'crps_pct': np.float64(-1.06), 'crps_diff_se_pct': np.float64(0.16), 'mase_pct': np.float64(-1.35), 'mase_se_pct': np.float64(0.17), 'n': 7082}
+334
+
+```

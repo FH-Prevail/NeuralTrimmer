@@ -1,0 +1,34 @@
+OUTPUT of Python run 150 of at most 300:
+```
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.05108
+stacked_xf.19.ff0.weight (1280, 1280) max|diff| vs best_3: 0.0
+saved edit stacked_xf.19.ff1.weight: 1638399 of 1638400 entries changed, relative change 0.1628
+stacked_xf.19.ff1.weight (1280, 1280) max|diff| vs best_3: 0.0
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+{'item_id': ((18000,), dtype('<U5')), 'origin': ((18000,), dtype('int64')), 'category': ((18000,), dtype('<U11')), 'context_length': ((18000,), dtype('int64')), 'y': ((18000, 6), dtype('float64')), 'q': ((18000, 6, 9), dtype('float32')), 'ql_sum': ((18000,), dtype('float64')), 'abs_y': ((18000,), dtype('float64')), 'mase': ((18000,), dtype('float64'))}
+{'item_id': (18000,), 'origin': (18000,), 'category': (18000,), 'context_length': (18000,), 'y': (18000, 6), 'q': (18000, 6, 9), 'ql_sum': (18000,), 'abs_y': (18000,), 'mase': (18000,)}
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.1385,
+   "mase": 3.91571,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -2.82751,
+   "median_bias_in_scale_units_median": -2.02261,
+   "coverage_10_90": 0.52877,
+   "mean_width_10_90_in_scale_units": 5.78884,
+   "forecast_slope_over_recent_slope_median": 0.23879,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.71174,
+   "windows_with_zero_scale": 0
+  },
+  "ed
+
+```

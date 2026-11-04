@@ -1,0 +1,30 @@
+OUTPUT of Python run 11 of at most 300:
+```
+<cell>:4: RuntimeWarning: invalid value encountered in divide
+<cell>:5: RuntimeWarning: invalid value encountered in divide
+<cell>:6: RuntimeWarning: divide by zero encountered in divide
+<cell>:6: RuntimeWarning: invalid value encountered in divide
+<cell>:7: RuntimeWarning: divide by zero encountered in divide
+<cell>:7: RuntimeWarning: invalid value encountered in divide
+bin of normalised recent slope | n | median recent | median fc slope | median actual slope | median fc/recent
+ -1.048.. -0.117 n= 1420 rec=-0.236 fc= 0.020 act= 0.009
+ -0.117..  0.000 n= 1450 rec=-0.046 fc=-0.007 act= 0.018
+  0.000..  0.064 n= 1427 rec= 0.037 fc= 0.007 act= 0.086
+  0.064..  0.108 n= 1420 rec= 0.088 fc= 0.036 act= 0.133
+  0.108..  0.141 n= 1420 rec= 0.125 fc= 0.078 act= 0.156
+  0.141..  0.176 n= 1420 rec= 0.158 fc= 0.097 act= 0.174
+  0.176..  0.221 n= 1420 rec= 0.197 fc= 0.104 act= 0.201
+  0.221..  0.277 n= 1419 rec= 0.247 fc= 0.097 act= 0.257
+  0.277..  0.355 n= 1420 rec= 0.313 fc= 0.115 act= 0.310
+  0.355..  1.212 n= 1420 rec= 0.433 fc=-0.081 act= 0.345
+--- by normalised last value zl (position of last point relative to context mean)
+ -3.10.. -0.19 n= 1775 zl=-1.04  step1 fc-last= 0.035 act=-0.007 | slope fc= 0.023 act=-0.012
+ -0.19..  0.94 n= 1775 zl= 0.51  step1 fc-last=-0.048 act= 0.052 | slope fc=-0.030 act= 0.056
+  0.94..  1.40 n= 1775 zl= 1.20  step1 fc-last=-0.001 act= 0.108 | slope fc=-0.016 act= 0.120
+  1.40..  1.66 n= 1775 zl= 1.55  step1 fc-last= 0.062 act= 0.145 | slope fc= 0.035 act= 0.158
+  1.66..  1.84 n= 1775 zl= 1.76  step1 fc-last= 0.103 act= 0.136 | slope fc= 0.077 act= 0.173
+  1.84..  2.01 n= 1775 zl= 1.92  step1 fc-last= 0.132 act= 0.153 | slope fc= 0.103 act= 0.193
+  2.01..  2.25 n= 1775 zl= 2.12  step1 fc-last= 0.167 act= 0.211 | slope fc= 0.124 act= 0.251
+  2.25..  5.24 n= 1775 zl= 2.43  step1 fc-last= 0.157 act= 0.311 | slope fc= 0.086 act= 0.297
+
+```

@@ -1,0 +1,10 @@
+OUTPUT of Python run 208 of at most 300:
+```
+GBM exact oracle depth=3 iters=200 mult=0.9: {'crps0': np.float64(-15.79), 'mase0': np.float64(-17.88), 'crps': np.float64(-13.44), 'mase': np.float64(-15.17)}
+GBM exact oracle depth=3 iters=200 mult=1.0: {'crps0': np.float64(-15.51), 'mase0': np.float64(-17.96), 'crps': np.float64(-13.01), 'mase': np.float64(-15.05)}
+GBM exact oracle depth=5 iters=300 mult=0.9: {'crps0': np.float64(-16.56), 'mase0': np.float64(-19.08), 'crps': np.float64(-14.14), 'mase': np.float64(-16.37)}
+GBM exact oracle depth=5 iters=300 mult=1.0: {'crps0': np.float64(-16.13), 'mase0': np.float64(-19.11), 'crps': np.float64(-13.58), 'mase': np.float64(-16.25)}
+reference: E2 exact oracle (s1) crps0 -15.87 mase0 -18.21
+blend 50/50 GBM5 & E2: {'crps0': np.float64(-16.41), 'mase0': np.float64(-19.08)}
+
+```

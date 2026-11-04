@@ -1,0 +1,17 @@
+OUTPUT of Python run 64 of at most 300:
+```
+EXPL windows 8966  original [0.1364 3.899 ]  edited [0.1223 3.4625]
+realized dZ_h per unit slope (sigma):  [0.36 0.76 1.19 1.65 2.07 2.48]  designed 0.5*h = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
+L (0, 13) 2380 kappa_eff 0.336  CRPS/MASE orig [0.1614 4.1573]  edited [0.144  3.6935]
+L (14, 20) 1594 kappa_eff 0.434  CRPS/MASE orig [0.1547 3.5841]  edited [0.1405 3.1682]
+L (21, 32) 2290 kappa_eff 0.513  CRPS/MASE orig [0.1458 4.2794]  edited [0.1268 3.7078]
+L (33, 64) 2626 kappa_eff 0.362  CRPS/MASE orig [0.1045 3.5207]  edited [0.0966 3.2039]
+L (65, 300) 76 kappa_eff 0.222  CRPS/MASE orig [0.0351 4.0196]  edited [0.0339 3.9418]
+dn (-1.01, -0.9) 95 kappa_eff 0.504  CRPS orig/edited 0.0793 0.0909
+dn (-0.9, -0.35) 380 kappa_eff 0.328  CRPS orig/edited 0.1178 0.121
+dn (-0.35, 0.35) 2307 kappa_eff 0.224  CRPS orig/edited 0.1731 0.1687
+dn (0.35, 0.7) 1721 kappa_eff 0.348  CRPS orig/edited 0.1644 0.1492
+dn (0.7, 0.98) 2318 kappa_eff 0.459  CRPS orig/edited 0.1273 0.1072
+dn (0.98, 1.01) 2145 kappa_eff 0.47  CRPS orig/edited 0.0963 0.0782
+
+```

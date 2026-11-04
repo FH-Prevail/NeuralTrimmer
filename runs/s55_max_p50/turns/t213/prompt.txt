@@ -1,0 +1,19 @@
+OUTPUT of Python run 192 of at most 300:
+```
+v3b-1 decode-sim CONF ref: crps0 -14.85 mase0 -14.34 | exact-feature oracle (huber, sd-wt) crps0 -17.3
+OLD-data  w=none lam2=0.001  | train-OOF crps0 -12.49 mase0 -13.76 | CONF crps0 -13.19 crps  -3.59 mase0 -14.35 mase   0.26
+OLD-data  w=none lam2=0.01   | train-OOF crps0 -13.15 mase0 -14.36 | CONF crps0 -13.56 crps  -4.84 mase0 -14.86 mase  -1.62
+OLD-data  w=none lam2=0.1    | train-OOF crps0 -13.69 mase0 -14.49 | CONF crps0 -13.50 crps  -5.24 mase0 -14.50 mase  -1.07
+OLD-data  w=1.0  lam2=0.001  | train-OOF crps0 -13.41 mase0 -13.83 | CONF crps0 -14.71 crps  -4.73 mase0 -14.97 mase  -0.03
+OLD-data  w=1.0  lam2=0.01   | train-OOF crps0 -13.97 mase0 -14.35 | CONF crps0 -14.89 crps  -5.91 mase0 -15.27 mase  -2.01
+OLD-data  w=1.0  lam2=0.1    | train-OOF crps0 -14.28 mase0 -14.41 | CONF crps0 -14.58 crps  -6.82 mase0 -14.86 mase  -3.33
+ALL-EXPL  w=none lam2=0.001  | train-OOF crps0 -13.93 mase0 -16.90 | CONF crps0 -13.90 crps  -8.24 mase0 -15.47 mase  -7.89
+ALL-EXPL  w=none lam2=0.01   | train-OOF crps0 -14.41 mase0 -16.87 | CONF crps0 -14.02 crps  -8.60 mase0 -15.41 mase  -8.25
+ALL-EXPL  w=none lam2=0.1    | train-OOF crps0 -14.55 mase0 -15.99 | CONF crps0 -13.71 crps  -8.56 mase0 -14.56 mase  -7.49
+ALL-EXPL  w=1.0  lam2=0.001  | train-OOF crps0 -15.47 mase0 -17.60 | CONF crps0 -15.53 crps  -9.82 mase0 -16.31 mase  -8.49
+ALL-EXPL  w=1.0  lam2=0.01   | train-OOF crps0 -15.68 mase0 -17.48 | CONF crps0 -15.43 crps -10.12 mase0 -16.16 mase  -8.97
+ALL-EXPL  w=1.0  lam2=0.1    | train-OOF crps0 -15.48 mase0 -16.53 | CONF crps0 -14.86 crps -10.01 mase0 -15.27 mase  -8.53
+EXACT feats closed-form w=none: CONF {'crps': np.float64(-10.91), 'crps0': np.float64(-15.43), 'mase': np.float64(-10.13), 'mase0': np.float64(-16.78)}
+EXACT feats closed-form w=1.0: CONF {'crps': np.float64(-11.96), 'crps0': np.float64(-16.3), 'mase': np.float64(-11.46), 'mase0': np.float64(-17.26)}
+
+```

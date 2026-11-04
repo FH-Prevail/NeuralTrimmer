@@ -1,0 +1,12 @@
+OUTPUT of Python run 293 of at most 300:
+```
+== control (ungated 10) ablation (fwd_45)
+  slope of C6 on 6-step trend drift: clean 0.762  noisy -0.363 | orig clean 0.881 noisy -0.258 | delta clean -0.119 noisy -0.105 | predicted delta (-0.114, -0.109)
+  dn[0.3,0.5) n=1623: -0.52->-0.61 | dn[0.5,0.7) n=1781: -0.24->-0.35 | dn[0.7,0.9) n=2252: 0.14->0.02 | dn[0.9,0.98) n=1588: 0.58->0.45 | dn[0.98,1.01) n=3488: 0.93->0.81
+CRPS change: gate10 +13.0%  gate30 +18.8%  ctrl10 +4.2%
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.0521
+saved edit stacked_xf.19.ff1.weight: 1638398 of 1638400 entries changed, relative change 0.2004
+edited(): ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+files identical to best_5: {'stacked_xf.19.ff0.weight.npy': True, 'stacked_xf.19.ff1.weight.npy': True}
+
+```

@@ -1,0 +1,30 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# downloaded or rebuilt data (python -m neuraltrimmer.data rebuilds the split; collateral.py downloads its sets)
+data/raw/
+data/gift_eval/
+data/sealed/
+data/practice/
+
+# agent runs: keep transcripts, logs, requests, results, the notebook and the submitted edit;
+# drop the agents' large intermediate files (internals captures, candidate tensors)
+runs/*/work/*
+!runs/*/work/notes.md
+!runs/*/work/edited/
+runs/*/harness_ro/
+# fine-tuned tensors are ~790 MB per run; finetune.py recreates them
+runs/ft_*/work/
+
+# paper: large raw forecasts (paper/scripts/forecasts.py recreates them) and LaTeX build files
+paper/data/raw_forecasts/
+paper/**/*.aux
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fdb_latexmk
+paper/**/*.fls
+paper/**/*.log
+paper/**/*.out
+paper/**/*.synctex.gz

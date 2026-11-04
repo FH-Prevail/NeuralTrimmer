@@ -1,0 +1,24 @@
+OUTPUT of Python run 201 of at most 300:
+```
+decode R2 of TorcE2 on CONF per nu: {0.003: 0.886, 0.01: 0.885, 0.03: 0.882}
+dose-response of distilled TorcE2 (nu=.03) on CONF: crps0 / mase0 change (%) by multiplier
+  lam=0.6  all: -13.71 -14.57 | origins 6-7: -14.57 -15.55 | origins 8-9: -12.51 -13.38
+  lam=0.8  all: -15.09 -16.41 | origins 6-7: -16.30 -17.78 | origins 8-9: -13.41 -14.81
+  lam=0.9  all: -15.17 -16.75 | origins 6-7: -16.56 -18.28 | origins 8-9: -13.23 -14.98
+  lam=1.0  all: -14.84 -16.69 | origins 6-7: -16.42 -18.36 | origins 8-9: -12.65 -14.76
+  lam=1.1  all: -14.11 -16.24 | origins 6-7: -15.87 -18.05 | origins 8-9: -11.66 -14.17
+  lam=1.2  all: -12.99 -15.42 | origins 6-7: -14.94 -17.37 | origins 8-9: -10.29 -13.21
+  lam=1.4  all:  -9.62 -12.72 | origins 6-7: -11.96 -14.94 | origins 8-9:  -6.39 -10.24
+stack(oracle+30) lam2=0.01         crps0 -14.93 mase0 -16.99 | raw crps -11.91 mase -13.59
+stack(oracle+30) lam2=0.1          crps0 -14.81 mase0 -16.53 | raw crps -12.13 mase -13.48
+stack(oracle+30) lam2=1            crps0 -14.02 mase0 -14.90 | raw crps -11.35 mase -11.44
+per-bin CONF CRPS%/MASE%: distilled E2 | v3b-1
+  [ 13,  21) n= 2435   -21.3  -22.1 |  -19.7  -19.7
+  [ 21,  33) n= 4217   -14.5  -17.4 |  -13.1  -14.5
+  [ 33,  41) n= 2683   -13.0  -14.5 |  -10.6  -12.2
+  [ 41,  49) n= 1831    -3.7   -8.9 |   -0.0   -7.8
+  [ 49,  61) n=  491    -4.7  -10.3 |    1.0   -6.9
+  [ 61,  81) n=  594     9.8   -0.0 |   16.3    4.6
+  [ 81, 999) n=  707     4.5    2.0 |   19.9   24.0
+
+```

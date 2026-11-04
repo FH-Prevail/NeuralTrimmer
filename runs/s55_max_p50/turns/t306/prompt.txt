@@ -1,0 +1,8 @@
+OUTPUT of Python run 270 of at most 300:
+```
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.05417
+saved edit stacked_xf.19.ff1.weight: 2560 of 1638400 entries changed, relative change 0.138
+installed x-only variant; edited(): ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+check vs v5: |A_x-ff0e| max 1.3411045107769581e-08  ff1 diff max 0.6399773955345154
+
+```

@@ -1,0 +1,11 @@
+OUTPUT of Python run 79 of at most 300:
+```
+CONF CRPS orig 0.1405  v2 0.1266
+ols32        CONF CRPS 0.1257 (-0.7% vs v2)  EXPL(in-sample) -0.8%
+dall         CONF CRPS 0.1256 (-0.8% vs v2)  EXPL(in-sample) -1.0%
+ols32+dall   CONF CRPS 0.1249 (-1.4% vs v2)  EXPL(in-sample) -1.6%
++lastdiffs   CONF CRPS 0.1254 (-0.9% vs v2)  EXPL(in-sample) -2.3%
++lev         CONF CRPS 0.1257 (-0.8% vs v2)  EXPL(in-sample) -2.3%
+all          CONF CRPS 0.1256 (-0.8% vs v2)  EXPL(in-sample) -2.6%
+
+```

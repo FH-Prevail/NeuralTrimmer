@@ -1,0 +1,12 @@
+OUTPUT of Python run 241 of at most 300:
+```
+v5 realized vs decoded (lam .85): corr per h [np.float64(0.881), np.float64(0.943), np.float64(0.962), np.float64(0.973), np.float64(0.975), np.float64(0.976)]
+ slope per h (realized per decoded) [0.134 0.3   0.482 0.688 0.86  1.034]  expected pi: [0.124 0.282 0.46  0.66  0.83  1.   ]
+all common   n=12339: real v5 -20.08/-22.39 | sim v5 -21.03/-23.17
+HOLD         n= 3086: real v5 -18.01/-20.22 | sim v5 -18.62/-20.95
+md5 500-749  n= 2968: real v5 -18.86/-22.44 | sim v5 -19.79/-23.04
+md5<500      n= 6285: real v5 -21.78/-23.47 | sim v5 -22.91/-24.37
+all common  : real v4b -18.99/-20.98 | sim v4b -18.70/-20.80
+HOLD        : real v4b -17.60/-19.55 | sim v4b -17.38/-19.63
+
+```

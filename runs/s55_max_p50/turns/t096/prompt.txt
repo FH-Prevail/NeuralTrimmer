@@ -1,0 +1,12 @@
+OUTPUT of Python run 88 of at most 300:
+```
+CONF: orig 0.1405  v2(actual) 0.1266
+c=0.8  pure drift extrapolation: CONF 0.1260 | blend al=0.50 0.1273  blend al=0.75 0.1252  blend al=1.00 0.1260  
+c=1.0  pure drift extrapolation: CONF 0.1226 | blend al=0.50 0.1243  blend al=0.75 0.1216  blend al=1.00 0.1226  
+c=1.2  pure drift extrapolation: CONF 0.1211 | blend al=0.50 0.1218  blend al=0.75 0.1191  blend al=1.00 0.1211  
+c=1.4  pure drift extrapolation: CONF 0.1215 | blend al=0.50 0.1198  blend al=0.75 0.1178  blend al=1.00 0.1215  
+c=1.6  pure drift extrapolation: CONF 0.1237 | blend al=0.50 0.1182  blend al=0.75 0.1176  blend al=1.00 0.1237  
+LS gain on original median by vol decile (EXPL): [np.float64(0.57), np.float64(0.81), np.float64(0.88), np.float64(0.88), np.float64(1.28), np.float64(1.39), np.float64(1.7), np.float64(1.9), np.float64(2.2), np.float64(2.13)]
+orig + g(vol decile)*h*dall: CONF 0.1249
+
+```

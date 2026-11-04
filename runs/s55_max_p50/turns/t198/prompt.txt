@@ -1,0 +1,14 @@
+OUTPUT of Python run 179 of at most 300:
+```
+v3b1 MASE mean 3.124 ; share of MASE sum from top 1%: 0.08, top 5%: 0.22, top 10%: 0.34, top 25%: 0.57
+top5% windows: median vol 0.232 vs rest 0.205 ; median ctx 24 vs 24
+top5%: median actual/ v3b1 / orig 6-step change along trend direction (sigma): 4.21 / 0.87 / 0.03 ; share actual moved WITH trend: 0.84
+  split top5%% by whether actual continued the trend (act6>0):
+   continued n=593  median act6 4.89  v3b1 0.88  MASE share of top: 0.85
+   reversed  n=114  median act6 -1.84  v3b1 0.77  MASE share of top: 0.15
+top5%: share with actual beyond v3b1 along trend: 0.81 ; their MASE share of top: 0.84
+vol<5%ile n=708: CRPS% ['-19.4', '-13.8', '-2.5', '+13.5', '+56.6']  MASE% ['-16.9', '-10.4', '+1.6', '+18.3', '+59.9']
+vol<10%ile n=1415: CRPS% ['-21.6', '-18.2', '-9.7', '+3.2', '+39.2']  MASE% ['-19.0', '-15.1', '-6.2', '+6.6', '+40.6']
+accelerating (recent slope>prev slope along trend), top30% n=4245: CRPS% ['-18.6', '-21.0', '-21.3', '-19.6', '-10.7']  MASE% ['-19.0', '-22.2', '-23.4', '-22.7', '-16.6']
+
+```

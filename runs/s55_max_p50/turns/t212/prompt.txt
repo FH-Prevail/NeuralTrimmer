@@ -1,0 +1,20 @@
+OUTPUT of Python run 191 of at most 300:
+```
+OLD-DATA (fwd_8,9) n_train 6944 elapsed 6 s
+  R2 CONF by nu (rows) for ['dall6', 'O6', 's10', 's32', 'd1', 'O1', 'lev', 'dall6*vol', 'O6*vol']
+  nu=0.001 [np.float64(0.885), np.float64(0.873), np.float64(0.916), np.float64(0.906), np.float64(0.595), np.float64(0.598), np.float64(0.97), np.float64(0.65), np.float64(0.655)]
+  nu=0.003 [np.float64(0.887), np.float64(0.879), np.float64(0.917), np.float64(0.908), np.float64(0.609), np.float64(0.635), np.float64(0.971), np.float64(0.663), np.float64(0.687)]
+  nu=0.01 [np.float64(0.888), np.float64(0.885), np.float64(0.917), np.float64(0.909), np.float64(0.62), np.float64(0.656), np.float64(0.972), np.float64(0.676), np.float64(0.707)]
+  nu=0.03 [np.float64(0.888), np.float64(0.89), np.float64(0.917), np.float64(0.909), np.float64(0.629), np.float64(0.665), np.float64(0.972), np.float64(0.685), np.float64(0.719)]
+  nu=0.1 [np.float64(0.884), np.float64(0.89), np.float64(0.914), np.float64(0.905), np.float64(0.628), np.float64(0.66), np.float64(0.971), np.float64(0.687), np.float64(0.72)]
+  nu=0.3 [np.float64(0.871), np.float64(0.879), np.float64(0.905), np.float64(0.893), np.float64(0.606), np.float64(0.634), np.float64(0.969), np.float64(0.671), np.float64(0.702)]
+ALL-EXPL n_train 11946 elapsed 12 s
+  R2 CONF by nu (rows) for ['dall6', 'O6', 's10', 's32', 'd1', 'O1', 'lev', 'dall6*vol', 'O6*vol']
+  nu=0.001 [np.float64(0.91), np.float64(0.9), np.float64(0.939), np.float64(0.926), np.float64(0.661), np.float64(0.684), np.float64(0.978), np.float64(0.713), np.float64(0.737)]
+  nu=0.003 [np.float64(0.91), np.float64(0.901), np.float64(0.938), np.float64(0.926), np.float64(0.662), np.float64(0.683), np.float64(0.978), np.float64(0.715), np.float64(0.737)]
+  nu=0.01 [np.float64(0.91), np.float64(0.902), np.float64(0.938), np.float64(0.924), np.float64(0.663), np.float64(0.683), np.float64(0.977), np.float64(0.716), np.float64(0.738)]
+  nu=0.03 [np.float64(0.908), np.float64(0.902), np.float64(0.936), np.float64(0.922), np.float64(0.662), np.float64(0.682), np.float64(0.977), np.float64(0.715), np.float64(0.738)]
+  nu=0.1 [np.float64(0.903), np.float64(0.897), np.float64(0.932), np.float64(0.915), np.float64(0.649), np.float64(0.672), np.float64(0.976), np.float64(0.705), np.float64(0.732)]
+  nu=0.3 [np.float64(0.89), np.float64(0.883), np.float64(0.923), np.float64(0.902), np.float64(0.615), np.float64(0.642), np.float64(0.972), np.float64(0.681), np.float64(0.708)]
+
+```

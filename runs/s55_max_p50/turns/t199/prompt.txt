@@ -1,0 +1,9 @@
+OUTPUT of Python run 180 of at most 300:
+```
+overlapping windows between fwd_11 and fwd_15: 2454
+original: max rel diff 3.59e-05, median 2.06e-07, share windows with rel diff > 1e-3: 0.0000, >1e-2: 0.0000
+edited v3b1: max rel diff 3.32e-05, median 2.26e-07, share windows with rel diff > 1e-3: 0.0000, >1e-2: 0.0000
+corr of h=6 median shift across the two runs: 0.9999999999958711  max abs diff / mean |shift|: 8.027194e-05
+context lengths of overlap: min/median/max 23 34.0 44
+
+```

@@ -1,0 +1,9 @@
+OUTPUT of Python run 197 of at most 300:
+```
+v3b-1 decode-sim (CONF new)        crps0 -12.54 mase0 -13.66 | raw crps  -9.07 mase  -8.45
+Traceback (most recent call last):
+  File "<cell>", line 15, in <module>
+  File "<cell>", line 6, in l2_decoded
+IndexError: index 17822 is out of bounds for axis 0 with size 17822
+
+```

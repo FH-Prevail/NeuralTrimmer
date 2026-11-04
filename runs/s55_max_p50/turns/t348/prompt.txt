@@ -1,0 +1,19 @@
+RESULT of forward pass 50 of 50 (0 left):
+```
+{
+ "type": "probe",
+ "series": 18,
+ "horizon": 6,
+ "models": {
+  "original": {
+   "saved": "probe_original.npy (series, horizon, 9 quantiles 0.1..0.9)"
+  },
+  "edited": {
+   "saved": "probe_edited.npy (series, horizon, 9 quantiles 0.1..0.9)"
+  }
+ },
+ "seconds": 3.7,
+ "files": "/work/fwd_50/"
+}
+```
+That was your last forward pass. You may still run Python (for example to restore your best edit into /work/edited). When done, make your final choice and reply without a code block, saying what you changed, the evidence for it and why you expect it to help.

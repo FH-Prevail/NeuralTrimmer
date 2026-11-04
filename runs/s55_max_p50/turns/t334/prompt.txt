@@ -1,0 +1,23 @@
+OUTPUT of Python run 289 of at most 300:
+```
+<class 'pandas.DataFrame'> (40182, 8)
+['item', 'origin', 'L', 'src', 'expl', 'item_s', 'm', 'hold']
+X (40182, 2, 2560) float32
+features done 2.0
+n clean 11739 n noisy 12273
+chunk0: corr(sum A, slope) = 0.3101239908416164
+TOTAL M19 direct contribution per unit 6-step trend drift: clean 0.499  noisy 0.113  all 0.289
+gap total 0.387
+top   1 neurons by gate: share of clean-noisy gap 0.13 | clean 0.063 noisy 0.011
+top   3 neurons by gate: share of clean-noisy gap 0.37 | clean 0.206 noisy 0.064
+top   5 neurons by gate: share of clean-noisy gap 0.55 | clean 0.239 noisy 0.027
+top  10 neurons by gate: share of clean-noisy gap 0.85 | clean 0.465 noisy 0.136
+top  20 neurons by gate: share of clean-noisy gap 1.14 | clean 0.620 noisy 0.178
+top  50 neurons by gate: share of clean-noisy gap 1.48 | clean 0.739 noisy 0.168
+top 100 neurons by gate: share of clean-noisy gap 1.71 | clean 0.861 noisy 0.199
+top 200 neurons by gate: share of clean-noisy gap 1.95 | clean 0.931 noisy 0.178
+top 400 neurons by gate: share of clean-noisy gap 2.11 | clean 0.995 noisy 0.180
+top 12 neurons (k, clean, noisy): [(1236, 0.063, 0.011), (696, 0.09, 0.039), (706, 0.053, 0.013), (192, -0.016, -0.053), (343, 0.049, 0.016), (1194, 0.064, 0.033), (861, 0.041, 0.016), (521, 0.025, 0.003), (1104, 0.027, 0.007), (226, 0.068, 0.051), (177, 0.035, 0.02), (614, 0.017, 0.003)]
+time 10.7
+
+```

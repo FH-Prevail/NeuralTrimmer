@@ -1,0 +1,13 @@
+OUTPUT of Python run 236 of at most 300:
+```
+n train windows 31060  beta norm 3.363884  pair neuron coefs h984,h316: 0.0023159487 0.00065754674
+HOLD n= 6076  orig crps 0.13648
+ v4b decode sim: plain (np.float64(-17.25), np.float64(-19.45))  mix (np.float64(-16.44), np.float64(-18.54))  | lam .9: (np.float64(-17.29), np.float64(-19.15))
+ v5 lam 0.7: plain (np.float64(-18.3), np.float64(-19.56))  mix (np.float64(-17.2), np.float64(-18.41))
+ v5 lam 0.8: plain (np.float64(-18.75), np.float64(-20.45))  mix (np.float64(-17.51), np.float64(-19.11))
+ v5 lam 0.85: plain (np.float64(-18.76), np.float64(-20.7))  mix (np.float64(-17.46), np.float64(-19.27))
+ v5 lam 0.9: plain (np.float64(-18.63), np.float64(-20.81))  mix (np.float64(-17.27), np.float64(-19.3))
+ v5 lam 1.0: plain (np.float64(-17.96), np.float64(-20.65))  mix (np.float64(-16.48), np.float64(-18.97))
+builder vs v4b: ff0 max diff 0.0  ff1 max diff 0.0  |omega| 53.623165237851374
+
+```

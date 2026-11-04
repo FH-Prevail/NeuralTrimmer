@@ -1,0 +1,12 @@
+OUTPUT of Python run 102 of at most 300:
+```
+overlap windows: 1980
+corr(s0, -s1)= 0.930 ; mean|s_even|/mean|s_odd| = 0.105
+h=1  realized/designed slope 0.75 (corr 0.96) | without rms scaling: slope 0.84 (corr 0.91)
+h=2  realized/designed slope 0.78 (corr 0.98) | without rms scaling: slope 0.87 (corr 0.92)
+h=3  realized/designed slope 0.81 (corr 0.98) | without rms scaling: slope 0.90 (corr 0.92)
+h=4  realized/designed slope 0.84 (corr 0.98) | without rms scaling: slope 0.94 (corr 0.92)
+h=5  realized/designed slope 0.84 (corr 0.98) | without rms scaling: slope 0.94 (corr 0.92)
+h=6  realized/designed slope 0.84 (corr 0.98) | without rms scaling: slope 0.94 (corr 0.92)
+
+```

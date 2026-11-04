@@ -1,0 +1,10 @@
+OUTPUT of Python run 149 of at most 300:
+```
+['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+best_0 ['stacked_xf.19.ff1.weight.npy']
+best_1 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+best_2 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+best_3 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+
+```

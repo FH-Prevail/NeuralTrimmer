@@ -1,0 +1,5 @@
+OUTPUT of Python run 177 of at most 300:
+```
+(no output)
+```
+KERNEL RESTARTED: the run exceeded the time limit of 900 seconds. All variables are lost; files in /work are kept.

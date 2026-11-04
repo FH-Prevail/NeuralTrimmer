@@ -1,0 +1,14 @@
+OUTPUT of Python run 139 of at most 300:
+```
+len>=40: 5497 items (29.9%)
+len>=60: 265 items (1.4%)
+len>=80: 166 items (0.9%)
+len>=90: 101 items (0.5%)
+len>=100: 93 items (0.5%)
+len>=150: 58 items (0.3%)
+len>=200: 36 items (0.2%)
+length quantiles [29. 40. 49. 50. 65.] max 278
+items len>=88: 101 {'EXPL': 53, 'CONF': 48}
+{Interval(12, 20, closed='right'): 3109, Interval(20, 32, closed='right'): 3613, Interval(32, 40, closed='right'): 1893, Interval(40, 60, closed='right'): 1401, Interval(60, 80, closed='right'): 54, Interval(80, 300, closed='right'): 74}
+
+```

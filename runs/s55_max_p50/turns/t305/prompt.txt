@@ -1,0 +1,13 @@
+OUTPUT of Python run 269 of at most 300:
+```
+valid windows 40180 of 40182
+all S6 ~ a*6dall + b*O6 + c : [ 1.068 -0.53   0.284] 0.618
+hold S6 ~ a*6dall + b*O6 + c : [ 1.083 -0.529  0.27 ] 0.614
+with vol-gated drift term D6*exp(-vol/.35): [ 1.101 -0.52  -0.074  0.288] 0.618
+sum of per-feature contribution variances: x_n part 0.603 h part 0.397
+x_n dims top1/5/20/100 share of variance: [0.151 0.276 0.381 0.593]
+MLP19 neurons top1/5/20/100 share of variance: [0.053 0.219 0.419 0.668]
+top x_n dims [275, 749, 471, 622, 428, 989, 599, 1276]  top MLP19 neurons [294, 192, 708, 85, 806, 343, 1266, 226]
+cos(rho_x, rho_d)= 0.148  cos(rho_x, rho_O)= -0.221  cos(rho_d, rho_O)= -0.178
+
+```

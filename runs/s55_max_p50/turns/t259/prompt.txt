@@ -1,0 +1,10 @@
+OUTPUT of Python run 225 of at most 300:
+```
+beta_mix (2560,)
+rho_x vs beta[:1280]*mult/conv: 0.0  beta_full vs: 0.0  |rho| max 0.2811817086528056
+L matches: 1.0  sd min 0.0
+ff1 shape (1280, 1280)
+rms_o mean/std 0.7813103 0.26032534  rms_ref .715
+corr(p0,-p1) 0.8923702717543083  std p [0.82917506 0.82213163]  mean p [ 0.91995543 -0.5378413 ]
+
+```

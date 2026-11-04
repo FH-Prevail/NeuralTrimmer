@@ -1,0 +1,30 @@
+OUTPUT of Python run 160 of at most 300:
+```
+fwd_8 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+    resid_19.npy (4096, 2, 1280) float32
+    attn_out_19.npy (4096, 2, 1280) float32
+    mlp_19.npy (4096, 2, 1280) float32
+    resid_20.npy (4096, 2, 1280) float32
+    forecast_q.npy (4096, 6, 9) float32
+    y.npy (4096, 6) float64
+fwd_9 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+    resid_19.npy (4096, 2, 1280) float32
+    attn_out_19.npy (4096, 2, 1280) float32
+    mlp_19.npy (4096, 2, 1280) float32
+    resid_20.npy (4096, 2, 1280) float32
+    forecast_q.npy (4096, 6, 9) float32
+    y.npy (4096, 6) float64
+fwd_12 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+    resid_19.npy (3585, 2, 1280) float32
+    attn_out_19.npy (3585, 2, 1280) float32
+    mlp_19.npy (3585, 2, 1280) float32
+    resid_20.npy (3585, 2, 1280) float32
+    forecast_q.npy (3585, 6, 9) float32
+    y.npy (3585, 6) float64
+fwd_12 keys ['item_id', 'origin', 'category', 'context_length']  first items ['40', '47', '48'] [6, 6, 6, 6, 6, 6]
+fwd_12 CONF fraction 0.4769874476987448  unique items 239
+shapes resid19 (4096, 2, 1280) attn (4096, 2, 1280) mlp (4096, 2, 1280)
+scale max|silu(ff0 xn) - mlp_19| = 1.2567722071921139e-05  rel 9.61576012156815e-07
+1+scale max|silu(ff0 xn) - mlp_19| = 16.403420340566093  rel 1.255051267568523
+
+```

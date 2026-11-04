@@ -1,0 +1,19 @@
+OUTPUT of Python run 111 of at most 300:
+```
+['best_0', 'best_1', 'beta_C6.npy', 'edited', 'expl_blocks.json', 'fwd_1', 'fwd_10', 'fwd_2', 'fwd_3', 'fwd_4', 'fwd_5', 'fwd_6', 'fwd_7', 'fwd_8', 'fwd_9', 'ingredients_v1.npz', 'ingredients_v2.npz', 'ingredients_v3.npz', 'notes.md', 'probe1_series.json']
+/work/edited ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+/work/best_1 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy']
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+stacked_xf.19.ff0.weight (1280, 1280) cur-orig maxabs 0.5205036401748657 hash 575fc140
+stacked_xf.19.ff1.weight (1280, 1280) cur-orig maxabs 2.387056589126587 hash ee53b386
+(~1.7*(1-exp(-vol/.35))).
+- Gains by regularity dn=|dall|/mean|d|: monotone (dn>.95) -17% MASE, irregular (dn<.2) -0.9%. By vol bin: -16.6% (smoothest) ... -2.9% (most volatile).
+- Global spread scale potential: s=1.6 gives CONF CRPS .1266->.1238 (-2.2%); coverage by h .73,.64,.58,.56,.52,.51 (intervals grow too slowly with horizon). Calibration best s=1 for smoothest vol bin, 1.6 for others.
+- fwd_7 = internals(original) 4096 windows L>32: resid_19, attn_out_19, resid_20, forecast_q, y, meta. 
+
+- Decode study: fit on EXPL internals passes fwd_8,fwd_9 (1024 EXPL items each x origins 6-9; blocks in /work/expl_blocks.json). Targets: 6*dall (whole-context drift) and O6 (model's own 6-step median change). Stacked-ridge decode from MLP19 input x_n=RMSNorm(resid_19+attn_out_19)*pre_ff_ln.scale; CONF R2 .84/.82 (x_n), .87/.89 with MLP hidden h too.
+- Offline blend ceiling (original forecasts, exact feats): median'=(1-a)*own + a*(last+c*h*dall) -> CONF CRPS .1176-.1190 (vs orig .1405, v2 .1266). vol-gating adds only ~1%. FEEDBACK design: shift_h=(h/6)*a*(c*6*dall - O6): decode via pair neurons 984/316. Validated linear-shift model on v2: realized median shift = gamma_h*designed, corr .97, gamma_h~(.82..92); dilution via exact post_ff_ln arithmetic (resid_20=a+post_ff_ln(ff1 h) verified to 1e-4).
+- v3a built: rho=a*(c*rho_d-rho_O) (RMS-scaled targets t=T*rms_o/rms_ref), omega=(rms_ref/s19)*dnat/(6*.88); c=1.8,a=.65 (ingredients_v3.npz). Offline sim on fwd_2 CONF: CRPS .1426 -> ~.121.
+
+
+```

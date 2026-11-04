@@ -1,0 +1,12 @@
+OUTPUT of Python run 59 of at most 300:
+```
+decode R2 (train, centered rho): 0.907  corr 0.953  |rho| 0.126
+check B diag(s) omega_unit = [1. 2. 3. 4. 5. 6.]
+|omega| 15.37  typical ff1 column norm 2.96  rms_ref 0.715
+zr: std 0.179  typical injected |omega*zr| / |y| = 0.093
+rows/cols before: |ff0[j1]| 3.8677849769592285  |ff1[:,j1]| 3.2396373748779297
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.04733
+saved edit stacked_xf.19.ff1.weight: 2560 of 1638400 entries changed, relative change 0.2034
+edited: ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+
+```

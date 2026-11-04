@@ -1,0 +1,7 @@
+OUTPUT of Python run 14 of at most 300:
+```
+dict_keys(['item_id', 'origin', 'category', 'context_length'])
+{'item_id': 4096, 'origin': 4096, 'category': 4096, 'context_length': 4096}
+['resid_0.npy', 'attn_out_0.npy', 'mlp_0.npy', 'resid_1.npy', 'attn_out_1.npy', 'mlp_1.npy', 'resid_2.npy', 'attn_out_2.npy'] 67
+
+```

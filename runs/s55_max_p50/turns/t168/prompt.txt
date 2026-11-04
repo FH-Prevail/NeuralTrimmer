@@ -1,0 +1,30 @@
+OUTPUT of Python run 152 of at most 300:
+```
+CONF only, ctx bins: n, orig crps, v3b1 crps rel%, mase rel%, | v3a rel%
+13-16: n= 1470 crps_o=0.1444 v3b1 -18.0% / -20.3% | v3a -15.8% / -19.0%
+17-20: n=  575 crps_o=0.1589 v3b1 -18.0% / -19.4% | v3a -15.3% / -17.2%
+21-26: n= 1638 crps_o=0.1613 v3b1 -20.6% / -21.8% | v3a -17.6% / -17.8%
+27-32: n=  640 crps_o=0.1556 v3b1 -14.8% / -15.8% | v3a -12.2% / -10.7%
+33-48: n= 2509 crps_o=0.1063 v3b1 -10.2% / -13.7% | v3a -9.3% / -12.4%
+49-80: n=  212 crps_o=0.0749 v3b1 -1.8% / -8.7% | v3a -0.9% / -5.1%
+81-999: n=   38 crps_o=0.1162 v3b1 -1.3% / +37.0% | v3a +4.9% / +33.4%
+reweighted to origin-0 length dist, CONF {'orig': (np.float64(0.13452), np.float64(3.764)), 'v3a': (np.float64(0.12054), np.float64(3.318)), 'v3b1': (np.float64(0.11643), np.float64(3.197))}  rel v3b1: crps -13.44% mase -15.08%
+reweighted to origin-0 length dist, ALL {'orig': (np.float64(0.13027), np.float64(3.771)), 'v3a': (np.float64(0.11663), np.float64(3.348)), 'v3b1': (np.float64(0.11178), np.float64(3.185))}  rel v3b1: crps -14.20% mase -15.55%
+orig P(y<=f_q) by h (rows) at q=.1,.5,.9:
+[[0.093 0.079 0.078 0.07  0.074 0.084]
+ [0.401 0.328 0.279 0.273 0.254 0.258]
+ [0.819 0.703 0.63  0.595 0.541 0.538]]
+   cover 10-90 by h [0.726 0.624 0.552 0.525 0.467 0.454]
+v3b1 P(y<=f_q) by h (rows) at q=.1,.5,.9:
+[[0.17  0.159 0.163 0.156 0.158 0.174]
+ [0.539 0.489 0.462 0.457 0.447 0.462]
+ [0.886 0.821 0.78  0.764 0.735 0.74 ]]
+   cover 10-90 by h [0.716 0.662 0.617 0.608 0.577 0.567]
+h=1: corr(v3c shift, v3b1 shift)=-0.416 slope=-0.98; corr(v3a,v3b1)=0.859
+h=2: corr(v3c shift, v3b1 shift)=-0.387 slope=-0.69; corr(v3a,v3b1)=0.870
+h=3: corr(v3c shift, v3b1 shift)=-0.326 slope=-0.45; corr(v3a,v3b1)=0.875
+h=4: corr(v3c shift, v3b1 shift)=-0.186 slope=-0.26; corr(v3a,v3b1)=0.876
+h=5: corr(v3c shift, v3b1 shift)=-0.150 slope=-0.22; corr(v3a,v3b1)=0.877
+h=6: corr(v3c shift, v3b1 shift)=-0.090 slope=-0.17; corr(v3a,v3b1)=0.878
+
+```

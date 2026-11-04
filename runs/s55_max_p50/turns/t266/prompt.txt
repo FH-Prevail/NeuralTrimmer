@@ -1,0 +1,11 @@
+OUTPUT of Python run 232 of at most 300:
+```
+max abs err vs F_v4 (v4 windows): {'fu': 1.0}
+s* p5,p95 -1.22 4.69  mean 1.06 n trn 21630 n val 6117
+oracle R2 trn 0.25977582613617556  val 0.267935677292815
+VAL n= 6117  v4b decode sim (crps%, mase%, orig crps): (np.float64(-17.51), np.float64(-19.79), np.float64(0.13637))
+ oracle lam 0.8 (np.float64(-17.21), np.float64(-19.75), np.float64(0.13637))
+ oracle lam 1.0 (np.float64(-16.07), np.float64(-19.14), np.float64(0.13637))
+ oracle lam 1.2 (np.float64(-12.77), np.float64(-16.31), np.float64(0.13637))
+
+```

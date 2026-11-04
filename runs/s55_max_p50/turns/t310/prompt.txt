@@ -1,0 +1,97 @@
+RESULT of forward pass 35 of 50 (15 left):
+```
+{
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "edited": {
+   "crps": 0.14145,
+   "mase": 4.12444,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -3.21453,
+   "median_bias_in_scale_units_median": -2.48085,
+   "coverage_10_90": 0.50307,
+   "mean_width_10_90_in_scale_units": 5.76805,
+   "forecast_slope_over_recent_slope_median": 0.10767,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.7482,
+   "windows_with_zero_scale": 0
+  }
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "crps": 0.08674192887912219,
+    "mase": 2.6447273404798293,
+    "n": 870
+   },
+   "Finance": {
+    "crps": 0.15733141093101755,
+    "mase": 4.693667572917444,
+    "n": 5036
+   },
+   "Industry": {
+    "crps": 0.15026253582856683,
+    "mase": 3.8481704936133374,
+    "n": 2932
+   },
+   "Macro": {
+    "crps": 0.15252997710266467,
+    "mase": 4.270971647972682,
+    "n": 3052
+   },
+   "Micro": {
+    "crps": 0.12060625863367785,
+    "mase": 3.9999107101905196,
+    "n": 5138
+   },
+   "Other": {
+    "crps": 0.137181821212653,
+    "mase": 3.5311993490058526,
+    "n": 972
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "crps": 0.13836060590365876,
+    "mase": 4.412215737763016,
+    "n": 7901
+   },
+   "41-80": {
+    "crps": 0.12318952211751179,
+    "mase": 4.026288283908901,
+    "n": 2044
+   },
+   "<=20": {
+    "crps": 0.15211728053676263,
+    "mase": 3.8591608378474525,
+    "n": 7971
+   },
+   ">80": {
+    "crps": 0.07055968780093658,
+    "mase": 4.617978591092675,
+    "n": 84
+   }
+  },
+  "origin": {
+   "6": {
+    "crps": 0.1421756173403669,
+    "mase": 4.173157733873066,
+    "n": 9000
+   },
+   "7": {
+    "crps": 0.14068926896317283,
+    "mase": 4.075723492405735,
+    "n": 9000
+   }
+  }
+ },
+ "seconds": 24.6,
+ "files": "/work/fwd_35/"
+}
+```

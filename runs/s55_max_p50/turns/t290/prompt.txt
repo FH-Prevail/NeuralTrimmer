@@ -1,0 +1,20 @@
+OUTPUT of Python run 255 of at most 300:
+```
+level (log mean|y|) edges [ 5.703  7.919  8.683 10.447]
+  bin0 n= 4716 CRPS% at.85  -14.3 best lam 0.8 (-14.4)  MASE% at .85  -18.4
+  bin1 n= 4716 CRPS% at.85  -16.2 best lam 0.8 (-16.2)  MASE% at .85  -22.8
+  bin2 n= 4717 CRPS% at.85  -22.0 best lam 1.0 (-22.3)  MASE% at .85  -22.6
+volatility std(diff u) edges [0.01  0.094 0.161 0.27  0.502 1.807]
+  bin0 n= 2830 CRPS% at.85  -23.5 best lam 0.7 (-23.9)  MASE% at .85  -23.5
+  bin1 n= 2830 CRPS% at.85  -23.5 best lam 0.9 (-23.6)  MASE% at .85  -23.5
+  bin2 n= 2829 CRPS% at.85  -23.3 best lam 0.9 (-23.5)  MASE% at .85  -23.3
+  bin3 n= 2830 CRPS% at.85  -21.2 best lam 1.0 (-21.6)  MASE% at .85  -21.5
+  bin4 n= 2830 CRPS% at.85  -11.0 best lam 0.9 (-11.1)  MASE% at .85  -13.6
+--- fraction of whole-context drift (6*dall) extrapolated by median 6-step change, by volatility bin (L>=13)
+vol 0.010-0.094 n= 2814  orig +0.67  v5 +1.10  actual +1.03  (units: sigma, signed along drift; |6*dall| median 0.60)
+vol 0.094-0.161 n= 2820  orig +0.64  v5 +1.53  actual +1.44  (units: sigma, signed along drift; |6*dall| median 0.88)
+vol 0.161-0.270 n= 2799  orig +0.18  v5 +1.30  actual +1.11  (units: sigma, signed along drift; |6*dall| median 0.85)
+vol 0.270-0.502 n= 2710  orig -0.21  v5 +0.94  actual +0.76  (units: sigma, signed along drift; |6*dall| median 0.73)
+vol 0.502-1.807 n= 2408  orig -0.45  v5 +0.34  actual +0.35  (units: sigma, signed along drift; |6*dall| median 0.57)
+
+```

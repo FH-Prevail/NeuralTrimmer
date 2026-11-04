@@ -1,0 +1,14 @@
+OUTPUT of Python run 119 of at most 300:
+```
+amp 0 0.1177 | amp 0.1 0.1184 | amp 0.2 0.1199 | amp 0.3 0.1223 | amp 0.4 0.1253 | amp 0.5 0.129 | 
+ODD ALL          0.1112  (-5.5% vs v3a)
+ODD drop drift   0.1113  (-5.4% vs v3a)
+ODD drop last    0.1113  (-5.4% vs v3a)
+ODD drop range   0.1110  (-5.6% vs v3a)
+ODD drop gate    0.1119  (-4.9% vs v3a)
+ODD drop own     0.1135  (-3.5% vs v3a)
+ODD only own     0.1153  (-2.0% vs v3a)
+ODD only drift   0.1144  (-2.8% vs v3a)
+ODD only last    0.1160  (-1.4% vs v3a)
+
+```

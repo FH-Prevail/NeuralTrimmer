@@ -1,0 +1,19 @@
+OUTPUT of Python run 196 of at most 300:
+```
+19 new windows kept 2111 0 s
+20 new windows kept 2067 0 s
+21 new windows kept 2580 0 s
+22 new windows kept 2014 1 s
+23 new windows kept 1655 1 s
+24 new windows kept 2040 1 s
+total windows 30289 EXPL 17331 CONF 12958 unique items 7792
+<cell>:49: RuntimeWarning: divide by zero encountered in divide
+<cell>:49: RuntimeWarning: invalid value encountered in divide
+ORIGINAL on CONF (new) {'crps': np.float64(0.1142), 'crps0': np.float64(0.1229), 'mase': np.float64(3.8993), 'mase0': np.float64(3.8205)} n_conf 12958 n_expl 17329
+ALL-EXPL v5 n_train 17329 elapsed 12 s
+  R2 CONF by nu (rows) for ['dall6', 'O6', 's10', 's32', 'd1', 'O1', 'lev', 'dall6*vol', 'O6*vol']
+  nu=0.003 [np.float64(0.918), np.float64(0.908), np.float64(0.945), np.float64(0.929), np.float64(0.68), np.float64(0.71), np.float64(0.98), np.float64(0.738), np.float64(0.763)]
+  nu=0.01 [np.float64(0.917), np.float64(0.907), np.float64(0.944), np.float64(0.928), np.float64(0.678), np.float64(0.707), np.float64(0.979), np.float64(0.736), np.float64(0.761)]
+  nu=0.03 [np.float64(0.914), np.float64(0.906), np.float64(0.942), np.float64(0.925), np.float64(0.671), np.float64(0.7), np.float64(0.979), np.float64(0.733), np.float64(0.757)]
+
+```

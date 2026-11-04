@@ -1,0 +1,71 @@
+OUTPUT of Python run 112 of at most 300:
+```
+/work/best_0 ['stacked_xf.19.ff1.weight.npy'] {'stacked_xf.19.ff1.weight.npy': 2.3870432376861572}
+/work/best_1 ['stacked_xf.19.ff0.weight.npy', 'stacked_xf.19.ff1.weight.npy'] {'stacked_xf.19.ff0.weight.npy': 0.3937538266181946, 'stacked_xf.19.ff1.weight.npy': 3.879023790359497}
+/work/fwd_5 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+/work/fwd_6 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+/work/fwd_10 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+summary.json {
+ "type": "forecast",
+ "windows": 18000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.19.ff0.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.1385,
+   "mase": 3.91571,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -2.82751,
+   "median_bias_in_scale_units_median": -2.02261,
+   "coverage_10_90": 0.52877,
+   "mean_width_10_90_in_scale_units": 5.78884,
+   "forecast_slope_over_recent_slope_median": 0.23879,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.71174,
+   "windows_with_zero_scale": 0
+  },
+  "edited": {
+   "crps": 0.11766,
+   "mase": 3.30412,
+   "n": 18000,
+   "median_bias_in_scale_units_mean": -1.43203,
+   "median_bias_in_scale_units_median": -0.75532,
+   "coverage_10_90": 0.60318,
+   "mean_width_10_90_in_scale_units": 5.80161,
+   "forecast_slope_over_recent_slope_median": 0.7788,
+   "actual_slope_over_recent_slope_median": 0.98611,
+   "share_median_below_actual": 0.58238,
+   "windows_with_zero_scale": 0
+  }
+ },
+ "paired_edited_minus_original": {
+  "n": 18000,
+  "crps_ref": 0.138498,
+  "crps_new": 0.117663,
+  "crps_diff": -0.020835,
+  "crps_diff_se": 0.0006,
+  "crps_rel_change_pct": -15.043423,
+  "mase_ref": 3.91571,
+  "mase_new": 3.304119,
+  "mase_diff": -0.611592,
+  "mase_diff_se": 0.012034,
+  "mase_rel_change_pct": -15.618917,
+  "series_better_crps": 11877,
+  "series_worse_crps": 6123
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "n": 870,
+    "crps_ref": 0.08
+5515
+# Notes (TimesFM 2.5 yearly repair)
+- split: md5(item_id)%1000 <500 -> EXPL, >=500 -> CONF (keep CONF untouched until confirmation)
+- fwd_1: original on 18000 windows (9000 items x origins 6,7): CRPS 
+1793799859.6152253 1793798294.7566793 1793799913.8037653
+1793799859.5465167 1793798294.7610605
+
+```

@@ -1,0 +1,11 @@
+OUTPUT of Python run 103 of at most 300:
+```
+rms_new/rms_nat: mean 1.024, 90% quantile 1.061
+h=1  with new-rms: realized/designed slope 0.78 (corr 0.965)
+h=3  with new-rms: realized/designed slope 0.85 (corr 0.982)
+h=6  with new-rms: realized/designed slope 0.88 (corr 0.980)
+h=1  exact resid_20 change projected on delta_nat: realized/designed slope 0.82 (corr 0.967)
+h=3  exact resid_20 change projected on delta_nat: realized/designed slope 0.88 (corr 0.984)
+h=6  exact resid_20 change projected on delta_nat: realized/designed slope 0.92 (corr 0.981)
+
+```

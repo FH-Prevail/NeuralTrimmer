@@ -1,0 +1,18 @@
+OUTPUT of Python run 190 of at most 300:
+```
+valid 17820 of 17822
+origin-0 length bin shares {'13-20': np.float64(0.306), '21-32': np.float64(0.317), '33-40': np.float64(0.204), '41-48': np.float64(0.062), '49-60': np.float64(0.096), '61-80': np.float64(0.005), '81+': np.float64(0.009)}
+ORIGINAL on CONF {'crps': np.float64(0.1069), 'crps0': np.float64(0.1241), 'mase': np.float64(4.4058), 'mase0': np.float64(3.9414)}
+v3b-1 decode-sim CONF (% vs orig) {'crps': np.float64(-8.37), 'crps0': np.float64(-14.85), 'mase': np.float64(-4.0), 'mase0': np.float64(-14.34)}
+v3b-1 decode-sim EXPL (in-sample for some) {'crps': np.float64(-11.92), 'crps0': np.float64(-14.5), 'mase': np.float64(-10.46), 'mase0': np.float64(-15.87)}
+overlap n 4544 actual CRPS orig 0.1303 edited 0.1085 (-16.76%) | sim edited 0.1107 (-15.04%)
+<cell>:37: RuntimeWarning: divide by zero encountered in divide
+<cell>:37: RuntimeWarning: invalid value encountered in divide
+odd15 unweighted 15 feats  CONF %vs orig {'crps': np.float64(-11.4), 'crps0': np.float64(-16.4), 'mase': np.float64(-11.03), 'mase0': np.float64(-17.59)}
+old24 unweighted 24 feats  CONF %vs orig {'crps': np.float64(-11.93), 'crps0': np.float64(-16.57), 'mase': np.float64(-11.97), 'mase0': np.float64(-17.77)}
+old24+new6 unweighted 30 feats  CONF %vs orig {'crps': np.float64(-12.41), 'crps0': np.float64(-16.74), 'mase': np.float64(-12.32), 'mase0': np.float64(-17.99)}
+old24+new6 sd-weighted 30 feats  CONF %vs orig {'crps': np.float64(-13.37), 'crps0': np.float64(-17.3), 'mase': np.float64(-13.22), 'mase0': np.float64(-17.83)}
+(array([ 0.92327935, -0.00606216,  0.39590466, ..., -0.25362263,
+        0.72048997, -0.07763665], shape=(17822,)), HuberRegressor(fit_intercept=False, max_iter=1000))
+
+```

@@ -1,0 +1,14 @@
+OUTPUT of Python run 117 of at most 300:
+```
+/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/lib/_function_base_impl.py:3037: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[:, None]
+/home/mine/projects/NeuralTrimmer/.venv/lib64/python3.12/site-packages/numpy/lib/_function_base_impl.py:3038: RuntimeWarning: invalid value encountered in divide
+  c /= stddev[None, :]
+(18000, 28) 1
+GBM lam=0: CRPS 0.1177
+GBM lam=0.5: CRPS 0.111
+GBM lam=1.0: CRPS 0.1095
+CONF only lam 0 0.1195
+CONF only lam 1.0 0.1127
+
+```

@@ -1,0 +1,9 @@
+OUTPUT of Python run 267 of at most 300:
+```
+stored lam 0.85 nu 0.03 K 0.7461263157894737 rms_ref 0.715
+rho_x / beta_unscaled[:1280] ratio (median, min, max): 0.85
+lam 1.0  max|ff0 diff| vs installed 1.3411045107769581e-08  max|ff1 diff| 1.0891217527841945e-07  ff1 scale 2.3870072923600674
+installed rows equal & opposite: True  norm row 2.1440057139864463  norm rho_x 2.1440057120322713  ratio 1.0000000009114598
+installed ff1 col984 / (f*omega) ratio: 0.9999999997227604
+
+```

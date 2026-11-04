@@ -1,0 +1,9 @@
+OUTPUT of Python run 31 of at most 300:
+```
+torch.Size([1280, 1280]) torch.Size([1280, 1280]) torch.Size([1280, 1280])
+||u_T|| = 0.0781   ||w_eff|| = 0.0583   cos(u_T, w_eff) = 0.322
+corr(skip-path slope readout, T) on ok windows: 0.837 ; regression slope of T on it: 1.047
+corr(hidden-path readout, T): 0.584 ; corr(skip+hidden, T): 0.888
+sd of skip part 0.1099, hidden part 0.0487, T 0.1374
+
+```

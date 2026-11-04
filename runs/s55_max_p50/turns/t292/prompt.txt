@@ -1,0 +1,10 @@
+OUTPUT of Python run 257 of at most 300:
+```
+origin n | mean MASE: naive SES Theta drift | ratios to naive: SES Theta drift | median-of-ratio Theta/naive
+6 14737 [4.832 4.836 4.057 3.482] [1.001 0.84  0.721] 0.823
+7 14242 [4.631 4.64  3.867 3.306] [1.002 0.835 0.714] 0.816
+9 12050 [4.832 4.835 4.031 3.444] [1.001 0.834 0.713] 0.816
+12 10890 [4.677 4.683 3.864 3.267] [1.001 0.826 0.698] 0.805
+published M4 yearly test (memory): Theta/Naive1 = 3.382/3.974 = 0.851 ; SES ~ 3.98/3.97 ; Comb 0.825
+
+```

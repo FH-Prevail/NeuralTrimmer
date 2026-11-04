@@ -1,0 +1,15 @@
+OUTPUT of Python run 133 of at most 300:
+```
+singular values [172.83  22.87   8.84   3.94   1.86   1.21]
+profiles (rows = components):
+[[-0.1   -0.204 -0.323 -0.439 -0.532 -0.607]
+ [-0.329 -0.475 -0.488 -0.291  0.127  0.572]
+ [-0.766 -0.288  0.259  0.334  0.202 -0.333]]
+rank 1: EXPL 0.1111  CONF 0.1106
+rank 2: EXPL 0.1101  CONF 0.1095
+rank 3: EXPL 0.1100  CONF 0.1093
+rank 4: EXPL 0.1100  CONF 0.1093
+rank 6: EXPL 0.1100  CONF 0.1093
+fixed prof rank1: .1117/.1116 ; free per-h: .1100/.1093
+
+```

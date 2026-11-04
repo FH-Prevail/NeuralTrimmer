@@ -1,0 +1,11 @@
+OUTPUT of Python run 69 of at most 300:
+```
+osl          all-L (train,heldout): (np.float64(0.917), np.float64(0.887))   L<=32: (np.float64(0.933), np.float64(0.9))   L>32: (np.float64(0.992), np.float64(0.974))
+d3           all-L (train,heldout): (np.float64(0.885), np.float64(0.838))   L<=32: (np.float64(0.906), np.float64(0.878))   L>32: (np.float64(0.892), np.float64(0.515))
+d1           all-L (train,heldout): (np.float64(0.707), np.float64(0.625))   L<=32: (np.float64(0.756), np.float64(0.659))   L>32: (np.float64(0.668), np.float64(0.368))
+dall         all-L (train,heldout): (np.float64(0.91), np.float64(0.868))   L<=32: (np.float64(0.926), np.float64(0.88))   L>32: (np.float64(0.985), np.float64(0.972))
+osl+0.6*d3   all-L (train,heldout): (np.float64(0.937), np.float64(0.911))   L<=32: (np.float64(0.949), np.float64(0.929))   L>32: (np.float64(0.948), np.float64(0.787))
+osl+0.4*d3   all-L (train,heldout): (np.float64(0.941), np.float64(0.915))   L<=32: (np.float64(0.951), np.float64(0.929))   L>32: (np.float64(0.963), np.float64(0.855))
+n EXPL fit/val with L>32: 279 325
+
+```

@@ -1,0 +1,26 @@
+OUTPUT of Python run 265 of at most 300:
+```
+--- by linearity R2 of the context (real windows, L>=13)
+R2 in [0.995,1.01)                 n=   87 CRPS  -21.7%  MASE  -17.4% | chg6 along drift (sigma): orig +0.67 edit +1.29 actual +0.99 | 6*dall 1.00
+R2 in [0.98,0.995)                 n= 1533 CRPS  -21.0%  MASE  -22.8% | chg6 along drift (sigma): orig +0.65 edit +1.08 actual +1.05 | 6*dall 0.61
+R2 in [0.95,0.98)                  n= 2375 CRPS  -22.7%  MASE  -21.5% | chg6 along drift (sigma): orig +0.61 edit +1.26 actual +1.15 | 6*dall 0.66
+R2 in [0.9,0.95)                   n= 2664 CRPS  -25.1%  MASE  -25.7% | chg6 along drift (sigma): orig +0.43 edit +1.43 actual +1.37 | 6*dall 0.88
+R2 in [0.7,0.9)                    n= 3689 CRPS  -20.8%  MASE  -22.7% | chg6 along drift (sigma): orig -0.02 edit +1.17 actual +0.98 | 6*dall 0.80
+R2 in [-1,0.7)                     n= 3801 CRPS  -13.6%  MASE  -16.2% | chg6 along drift (sigma): orig -0.28 edit +0.31 actual +0.32 | 6*dall 0.43
+--- very smooth (vol small)
+vol in [0,0.03)                    n=   41 CRPS  +11.8%  MASE  +19.4% | chg6 along drift (sigma): orig +0.52 edit +0.59 actual +0.49 | 6*dall 0.44
+vol in [0.03,0.06)                 n= 1197 CRPS  -21.7%  MASE  -21.2% | chg6 along drift (sigma): orig +0.63 edit +1.00 actual +0.93 | 6*dall 0.59
+vol in [0.06,0.1)                  n= 1858 CRPS  -21.5%  MASE  -22.3% | chg6 along drift (sigma): orig +0.70 edit +1.24 actual +1.16 | 6*dall 0.63
+--- by category x smooth (vol<0.1)
+Demographic vol<0.1                n=   83 CRPS  +18.0%  MASE  +13.3% | chg6 along drift (sigma): orig +0.40 edit +0.81 actual +0.69 | 6*dall 0.57
+Finance vol<0.1                    n=  599 CRPS  -19.2%  MASE  -18.7% | chg6 along drift (sigma): orig +0.65 edit +1.21 actual +1.09 | 6*dall 0.64
+Industry vol<0.1                   n=  243 CRPS  -11.0%  MASE  -13.1% | chg6 along drift (sigma): orig +0.52 edit +1.17 actual +0.93 | 6*dall 0.61
+Macro vol<0.1                      n=  413 CRPS  -21.9%  MASE  -18.5% | chg6 along drift (sigma): orig +0.61 edit +1.17 actual +0.94 | 6*dall 0.61
+Micro vol<0.1                      n= 1716 CRPS  -25.2%  MASE  -26.1% | chg6 along drift (sigma): orig +0.70 edit +1.09 actual +1.07 | 6*dall 0.60
+Other vol<0.1                      n=   42 CRPS   -9.3%  MASE   -9.3% | chg6 along drift (sigma): orig +0.61 edit +1.34 actual +0.95 | 6*dall 0.85
+--- longest contexts
+L in [61,100)                      n=   94 CRPS   +0.6%  MASE  -16.2% | chg6 along drift (sigma): orig +0.10 edit +0.24 actual +0.21 | 6*dall 0.24
+L in [101,150)                     n=   20 CRPS   +8.0%  MASE  -11.1% | chg6 along drift (sigma): orig +0.02 edit +0.12 actual +0.18 | 6*dall 0.15
+L in [151,400)                     n=   56 CRPS  -13.3%  MASE  -18.6% | chg6 along drift (sigma): orig +0.02 edit +0.11 actual +0.19 | 6*dall 0.06
+
+```

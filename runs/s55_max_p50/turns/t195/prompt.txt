@@ -1,0 +1,12 @@
+OUTPUT of Python run 176 of at most 300:
+```
+origin | naive MASE | full-drift MASE (ratio) | half-OLS-slope (theta-like) MASE (ratio) | n
+ 6 | 4.832 | 3.482 (0.721) | 4.055 (0.839) | 14737
+ 7 | 4.631 | 3.306 (0.714) | 3.861 (0.834) | 14242
+ 8 | 4.819 | 3.423 (0.710) | 4.017 (0.834) | 12745
+ 9 | 4.832 | 3.444 (0.713) | 4.029 (0.834) | 12050
+10 | 4.660 | 3.297 (0.707) | 3.865 (0.829) | 11679
+12 | 4.677 | 3.267 (0.698) | 3.862 (0.826) | 10890
+published M4 yearly test: Naive 3.974, Theta 3.375 (ratio .849), Damped ~3.43?, ES-RNN 2.980, N-BEATS ~2.9
+
+```

@@ -1,0 +1,15 @@
+OUTPUT of Python run 151 of at most 300:
+```
+expl_blocks items 4096 flag says CONF for 0 of those
+check ql vs file 2.9103830456733704e-11 [ 993.15293104 1293.06917318 1345.35015734] [ 993.15293104 1293.06917318 1345.35015734]
+overall crps {'orig': np.float64(0.1385), 'v3a': np.float64(0.11766), 'v3b1': np.float64(0.11497), 'v3c': np.float64(0.17113)} mase {'orig': np.float64(3.9157), 'v3a': np.float64(3.3041), 'v3b1': np.float64(3.2144), 'v3c': np.float64(4.9773)}
+CONF 9034 crps {'orig': np.float64(0.14053), 'v3a': np.float64(0.11951), 'v3b1': np.float64(0.11759), 'v3c': np.float64(0.17313)} mase {'orig': np.float64(3.932), 'v3a': np.float64(3.305), 'v3b1': np.float64(3.24), 'v3c': np.float64(4.989)}
+    rel vs orig: crps {'v3a': np.float64(-14.96), 'v3b1': np.float64(-16.32), 'v3c': np.float64(23.2)} mase {'v3a': np.float64(-15.95), 'v3b1': np.float64(-17.61), 'v3c': np.float64(26.86)}
+EXPL 8966 crps {'orig': np.float64(0.13643), 'v3a': np.float64(0.11579), 'v3b1': np.float64(0.1123), 'v3c': np.float64(0.1691)} mase {'orig': np.float64(3.899), 'v3a': np.float64(3.303), 'v3b1': np.float64(3.189), 'v3c': np.float64(4.966)}
+    rel vs orig: crps {'v3a': np.float64(-15.13), 'v3b1': np.float64(-17.69), 'v3c': np.float64(23.94)} mase {'v3a': np.float64(-15.28), 'v3b1': np.float64(-18.22), 'v3c': np.float64(27.36)}
+CONF ctx>=13 7082 crps {'orig': np.float64(0.13379), 'v3a': np.float64(0.11574), 'v3b1': np.float64(0.11282), 'v3c': np.float64(0.17127)} mase {'orig': np.float64(3.844), 'v3a': np.float64(3.268), 'v3b1': np.float64(3.169), 'v3c': np.float64(5.101)}
+    rel vs orig: crps {'v3a': np.float64(-13.49), 'v3b1': np.float64(-15.67), 'v3c': np.float64(28.01)} mase {'v3a': np.float64(-14.99), 'v3b1': np.float64(-17.57), 'v3c': np.float64(32.7)}
+ALL ctx>=13 14149 crps {'orig': np.float64(0.1305), 'v3a': np.float64(0.11246), 'v3b1': np.float64(0.10872), 'v3c': np.float64(0.16809)} mase {'orig': np.float64(3.809), 'v3a': np.float64(3.252), 'v3b1': np.float64(3.124), 'v3c': np.float64(5.075)}
+    rel vs orig: crps {'v3a': np.float64(-13.82), 'v3b1': np.float64(-16.69), 'v3c': np.float64(28.8)} mase {'v3a': np.float64(-14.63), 'v3b1': np.float64(-17.99), 'v3c': np.float64(33.23)}
+
+```

@@ -1,0 +1,12 @@
+OUTPUT of Python run 181 of at most 300:
+```
+['best_0', 'best_1', 'best_2', 'best_3', 'beta_C6.npy', 'cal_req.json', 'edited', 'expl_blocks.json', 'failed_v3c', 'fwd_1', 'fwd_10', 'fwd_11', 'fwd_12', 'fwd_13', 'fwd_14', 'fwd_15', 'fwd_16', 'fwd_17', 'fwd_18', 'fwd_2', 'fwd_3', 'fwd_4', 'fwd_5', 'fwd_6', 'fwd_7', 'fwd_8', 'fwd_9', 'ingredients_v1.npz', 'ingredients_v2.npz', 'ingredients_v3.npz', 'ingredients_v3b1.npz', 'long_req.json', 'notes.md', 'probe1_series.json', 'probe6.npz']
+edited: ['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+15 ['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+16 ['forecast_edited.npz', 'summary.json']
+17 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+{'item_id': 'list4076', 'origin': 'list4076', 'category': 'list4076', 'context_length': 'list4076'}
+18 ['attn_out_19.npy', 'forecast_q.npy', 'meta.json', 'mlp_19.npy', 'resid_19.npy', 'resid_20.npy', 'summary.json', 'y.npy']
+{'item_id': 'list4072', 'origin': 'list4072', 'category': 'list4072', 'context_length': 'list4072'}
+
+```

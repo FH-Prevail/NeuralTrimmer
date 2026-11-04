@@ -1,0 +1,12 @@
+OUTPUT of Python run 94 of at most 300:
+```
+changed ff0 rows [316 984] changed ff1 cols [316 984]
+ff0 row 316 vs -row 984: max|r_a+r_b|=0
+corr(ff0 row,rho_c)=-1.0000, ratio=-1, |rho_c|=0.126, |row|=0.126
+corr(ff1 col,delta_nat)=-0.9066, ratio=-0.507, |col|=26.8, |dnat|=48, rms_ref=0.7152
+post_ff_ln scale: mean 0.493, min 0.121, max 3.03, #|s|<0.05: 0
+ff1 col a * s19 vs dnat*k: corr -1.0000
+rho_c . xbar = -5.551e-17 ; rho_c rms-normalised typical s: see below
+natural MLP19 output rms: mean 0.741, cv 0.33, quantiles [0.418 0.574 0.715 0.867 1.163]
+
+```

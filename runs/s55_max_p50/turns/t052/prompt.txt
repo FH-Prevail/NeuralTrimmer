@@ -1,0 +1,15 @@
+OUTPUT of Python run 48 of at most 300:
+```
+h  | model: [const, coef on h*ns, coef on last_norm], R2 | actual: same
+1 (array([ 0.069, -0.312, -0.006]), np.float64(0.022)) (array([0.118, 0.677, 0.02 ]), np.float64(0.03))
+3 (array([ 0.115, -0.18 ,  0.024]), np.float64(0.012)) (array([ 0.513,  0.936, -0.013]), np.float64(0.045))
+6 (array([ 0.168, -0.152,  0.082]), np.float64(0.014)) (array([0.882, 0.81 , 0.052]), np.float64(0.063))
+--- by L bucket, h=6
+(0, 13) 2370 model (array([ 0.127,  0.196, -0.476]), np.float64(0.087)) actual (array([1.755, 0.345, 0.394]), np.float64(0.035))
+(14, 20) 1691 model (array([ 0.067,  0.253, -0.153]), np.float64(0.01)) actual (array([ 0.785, -0.228,  0.786]), np.float64(0.073))
+(21, 32) 2263 model (array([ 0.08 ,  0.562, -0.114]), np.float64(0.032)) actual (array([0.88 , 0.159, 0.358]), np.float64(0.05))
+(33, 64) 2742 model (array([ 0.075,  0.628, -0.033]), np.float64(0.068)) actual (array([0.219, 0.59 , 0.269]), np.float64(0.111))
+(65, 300) 82 model (array([-0.067,  2.791, -0.215]), np.float64(0.249)) actual (array([ 0.112,  4.181, -0.499]), np.float64(0.134))
+corr(last_norm, ns)= 0.5986828909939813  mean last_norm 1.259  ns mean 0.127
+
+```

@@ -1,0 +1,23 @@
+OUTPUT of Python run 260 of at most 300:
+```
+shift h=6 (sigma): quantiles 1,5,25,50,75,95,99, max abs: [-1.63 -0.57  0.32  0.76  1.24  2.08  2.66] 3.75
+total CRPS-num (orig, L>=13): 510219175.67692566  sum of positive diffs: 0.13431952480457002  sum of negative diffs: -0.32754368339446666
+worst windows: item origin L  dCRPSnum/tot  shift6  chg_y6(sigma from last)  vol  dall  |y|mean
+14575 6 44 +0.0019 +3.61 -6.04 0.643 +0.134 3033 Industry
+14575 7 43 +0.0006 +2.56 -5.91 0.893 +0.130 11883 Industry
+2261 6 23 +0.0006 +1.67 -1.16 0.339 +0.102 10858 Macro
+10258 6 31 +0.0005 +2.15 -0.14 0.331 +0.123 18792 Micro
+12732 6 23 +0.0004 +1.84 -1.17 0.145 +0.148 12092 Industry
+12638 6 23 +0.0004 +1.48 -0.92 0.450 +0.081 5842 Industry
+1135 7 33 +0.0004 +1.82 -1.08 0.200 +0.092 11050 Macro
+12638 7 22 +0.0004 +1.63 -1.09 0.456 +0.100 6683 Industry
+212 7 48 +0.0004 +1.73 -2.53 0.363 +0.062 5707 Macro
+212 6 49 +0.0004 +1.52 -2.61 0.348 +0.063 3840 Macro
+18410 7 22 +0.0004 +1.57 -1.67 0.278 +0.137 9017 Finance
+10263 7 30 +0.0004 +1.18 +0.41 0.680 +0.020 4429 Micro
+windows with |shift6|>3 sigma: n 24  share of positive dCRPS from them 0.01475082876223555  their net dCRPS/tot -0.0009944377555531287
+share of windows where edit moved median toward the actual (sign of shift == sign of needed move): 0.7764506325535373
+HOLD paired CRPS diff -0.02318 (se 0.00164) rel -17.60% ; z=-14.1
+HOLD paired MASE diff -0.7694 (se 0.0351) rel -19.93% ; better/worse windows 2324/1286
+
+```

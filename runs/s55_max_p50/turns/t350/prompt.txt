@@ -1,0 +1,8 @@
+OUTPUT of Python run 297 of at most 300:
+```
+stacked_xf.19.ff0.weight (1280, 1280) torch.float32 finite: True same shape as original: True rel Frobenius change: 0.0521 max |delta|: 0.5021
+stacked_xf.19.ff1.weight (1280, 1280) torch.float32 finite: True same shape as original: True rel Frobenius change: 0.2004 max |delta|: 2.3870
+ff0 rows changed: [316, 984]
+notes written
+
+```

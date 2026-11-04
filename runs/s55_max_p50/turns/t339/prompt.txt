@@ -1,0 +1,10 @@
+OUTPUT of Python run 292 of at most 300:
+```
+== gate30 ablation (fwd_44)
+  slope of C6 on 6-step trend drift: clean 0.114  noisy -0.466 | orig clean 0.881 noisy -0.258 | delta clean -0.767 noisy -0.208 | predicted delta (-0.676, -0.170)
+  dn[0.3,0.5) n=1623: -0.52->-0.59 | dn[0.5,0.7) n=1781: -0.24->-0.46 | dn[0.7,0.9) n=2252: 0.14->-0.29 | dn[0.9,0.98) n=1588: 0.58->-0.09 | dn[0.98,1.01) n=3488: 0.93->0.15
+CRPS orig 0.13850  gate10 0.15645 (+13.0%)  gate30 0.16451 (+18.8%)
+saved edit stacked_xf.19.ff1.weight: 12800 of 1638400 entries changed, relative change 0.06501
+edited now: ['stacked_xf.19.ff1.weight']  (control ctrl10b installed; predicted removal clean .114 noisy .109)
+
+```

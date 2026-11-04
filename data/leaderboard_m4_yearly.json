@@ -1,0 +1,49 @@
+{
+ "source": "github.com/SalesforceAIResearch/gift-eval results/*/all_results.csv, row m4_yearly/A/short (cloned 2026-11-04)",
+ "models": {
+  "TimesFM-2.5": {
+   "crps": 0.1271109279152729,
+   "mase": 3.5746010048672225
+  },
+  "TimesFM-3": {
+   "crps": 0.11366355208302,
+   "mase": 3.146280804058362
+  },
+  "Chronos-2": {
+   "crps": 0.111543749102192,
+   "mase": 3.2361825352858733
+  },
+  "TiRex": {
+   "crps": 0.11602893484346,
+   "mase": 3.36403414140292
+  },
+  "Moirai2": {
+   "crps": 0.1158229857683181,
+   "mase": 3.3204338550567627
+  },
+  "Toto_Open_Base_1.0": {
+   "crps": 0.1216313197,
+   "mase": 3.39694196
+  },
+  "Auto_ETS": {
+   "crps": 0.111,
+   "mase": 3.08
+  },
+  "Auto_Theta": {
+   "crps": 0.115,
+   "mase": 3.11
+  },
+  "Auto_Arima": {
+   "crps": 0.13,
+   "mase": 3.71
+  },
+  "Seasonal_Naive": {
+   "crps": 0.1371456574098349,
+   "mase": 3.965954931783283
+  },
+  "Naive": {
+   "crps": 0.1371456574098349,
+   "mase": 3.965954931783283
+  }
+ }
+}

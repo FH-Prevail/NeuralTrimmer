@@ -1,0 +1,8 @@
+OUTPUT of Python run 272 of at most 300:
+```
+[x-only (pair neurons)] allL13: CRPS -15.25% MASE -16.09% (len-mix: -12.24/-13.57) | HOLD: CRPS -14.58% MASE -15.55% (len-mix: -12.27/-12.76) | shift6 vs v5: slope 0.93 corr 0.93; mean|shift6| 0.93 (v5 0.91)
+saved edit stacked_xf.19.ff0.weight: 0 of 1638400 entries changed, relative change 0
+saved edit stacked_xf.19.ff1.weight: 1635839 of 1638400 entries changed, relative change 0.1764
+installed h-only variant (ff0 unchanged vs original): 0.0
+
+```

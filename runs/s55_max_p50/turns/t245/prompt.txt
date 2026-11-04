@@ -1,0 +1,29 @@
+OUTPUT of Python run 216 of at most 300:
+```
+--- calibration: bins of applied shift at h=6 (CONF, origin 6/7) ---
+bin | n | mean applied | mean needed(median-based) | ratio(mean) | median needed | mean needed after-clip
+[-10,-6) n=  32 applied  -7.29 needed  -3.56 ratio  0.49 med_needed  -2.87
+[-6,-3) n= 205 applied  -4.21 needed  -1.94 ratio  0.46 med_needed  -2.51
+[-3,-1) n= 412 applied  -1.82 needed   0.42 ratio -0.23 med_needed  -1.04
+[-1,1) n=1422 applied   0.12 needed   1.87 ratio 15.68 med_needed   0.63
+[1,3) n=2113 applied   2.05 needed   3.57 ratio  1.74 med_needed   2.67
+[3,6) n=3305 applied   4.38 needed   5.89 ratio  1.34 med_needed   4.69
+[6,10) n=1314 applied   7.44 needed   9.53 ratio  1.28 med_needed   7.63
+[10,14) n= 196 applied  11.39 needed  12.74 ratio  1.12 med_needed  10.42
+[14,30) n=  31 applied  16.40 needed  19.81 ratio  1.21 med_needed  14.89
+--- per-horizon optimal lambda (CONF) via CRPS on that horizon ---
+h 1 crps by lam [0.0503 0.0501 0.0502 0.0506 0.0512 0.0522]  argmin lam 0.8
+h 2 crps by lam [0.0805 0.0793 0.0789 0.0792 0.0804 0.0823]  argmin lam 1.0
+h 3 crps by lam [0.1106 0.108  0.1069 0.1074 0.1094 0.1128]  argmin lam 1.0
+h 4 crps by lam [0.1366 0.1327 0.1313 0.1325 0.136  0.1418]  argmin lam 1.0
+h 5 crps by lam [0.1603 0.1556 0.1543 0.1564 0.1617 0.1699]  argmin lam 1.0
+h 6 crps by lam [0.1785 0.1737 0.1733 0.1772 0.1849 0.1961]  argmin lam 1.0
+--- oracle clipping of the h-profile shift (scale units, applied as clip of the shift at h=6 scaled) ---
+edited CONF crps 0.11581
+clip 6 frac windows clipped 0.1798 CONF crps 0.11599 mase 3.1974  (edited mase 3.1645 )
+clip 8 frac windows clipped 0.0724 CONF crps 0.11556 mase 3.1738  (edited mase 3.1645 )
+clip 10 frac windows clipped 0.0262 CONF crps 0.11551 mase 3.1663  (edited mase 3.1645 )
+clip 12 frac windows clipped 0.0095 CONF crps 0.11558 mase 3.1647  (edited mase 3.1645 )
+clip 15 frac windows clipped 0.0022 CONF crps 0.11569 mase 3.1644  (edited mase 3.1645 )
+
+```

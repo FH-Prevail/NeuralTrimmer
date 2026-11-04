@@ -1,0 +1,11 @@
+OUTPUT of Python run 108 of at most 300:
+```
+CONF: orig 0.1405  v2 0.1266  v3a 0.1195
+pooled   post-hoc linear corr on v3a: CONF 0.1208 (1.1%)
+vol q5   post-hoc linear corr on v3a: CONF 0.1202 (0.6%)
+L bins   post-hoc linear corr on v3a: CONF 0.1205 (0.9%)
+dn q5    post-hoc linear corr on v3a: CONF 0.1203 (0.7%)
+v3a: share median below actual 0.582 ; by sign(dall): up-trend 0.573, down-trend 0.641
+mean residual (sigma) h=6: up-trend windows 0.24, down-trend windows 0.49
+
+```

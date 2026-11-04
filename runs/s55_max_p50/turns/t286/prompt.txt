@@ -1,0 +1,24 @@
+OUTPUT of Python run 251 of at most 300:
+```
+['forecast_edited.npz', 'forecast_original.npz', 'summary.json']
+item_id (18000,) <U5
+origin (18000,) int64
+category (18000,) <U11
+context_length (18000,) int64
+y (18000, 6) float64
+q (18000, 6, 9) float32
+ql_sum (18000,) float64
+abs_y (18000,) float64
+mase (18000,) float64
+None
+<class 'pandas.DataFrame'> (40182, 8)
+  item  origin   L  src  expl item_s   m   hold
+0   51       6  28    8  True     51  16  False
+1   58       6  75    8  True     58  89  False
+2   59       6  26    8  True     59  34  False
+{'Q': (40182, 6, 9), 'Y': (40182, 6)}
+ctxstats (40182, 4) float64
+rmso (40182, 2)
+X6 (40182, 2, 2560) float32
+
+```

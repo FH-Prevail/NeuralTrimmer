@@ -1,0 +1,26 @@
+=== 18:38:50 uv run python -m neuraltrimmer.collateral --run runs/ft_full_lr1e-5 --chunk 64
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 325.28it/s]
+m4_quarterly/Q/short         n= 24000 orig CRPS 0.07607 MASE 1.2050 | leaderboard 0.07607 / 1.2050 | edit CRPS -3.52% (se 0.34) MASE -5.58%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 335.97it/s]
+m4_monthly/M/short           n= 48000 orig CRPS 0.09403 MASE 0.9462 | leaderboard 0.09403 / 0.9462 | edit CRPS -1.41% (se 0.09) MASE -1.46%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 445.74it/s]
+m4_weekly/W/short            n=   359 orig CRPS 0.03673 MASE 2.0020 | leaderboard 0.03673 / 2.0020 | edit CRPS +2.33% (se 0.60) MASE +0.96%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 422.90it/s]
+m4_hourly/H/short            n=   414 orig CRPS 0.02360 MASE 0.7336 | leaderboard 0.02360 / 0.7336 | edit CRPS +3.34% (se 2.38) MASE +0.36%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 607.28it/s]
+hospital/M/short             n=   767 orig CRPS 0.05070 MASE 0.7590 | leaderboard 0.05070 / 0.7590 | edit CRPS +1.21% (se 0.73) MASE +0.16%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 626.11it/s]
+covid_deaths/D/short         n=   266 orig CRPS 0.03521 MASE 36.9065 | leaderboard 0.03521 / 36.9065 | edit CRPS +13.75% (se 5.94) MASE +1.10%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 411.97it/s]
+us_births/M/short            n=     2 orig CRPS 0.01259 MASE 0.6083 | leaderboard 0.01259 / 0.6083 | edit CRPS -0.50% (se 0.25) MASE -1.55%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 399.80it/s]
+us_births/W/short            n=    14 orig CRPS 0.01276 MASE 1.0866 | leaderboard 0.01276 / 1.0866 | edit CRPS +1.85% (se 2.35) MASE +0.95%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 395.07it/s]
+saugeen/M/short              n=     7 orig CRPS 0.29800 MASE 0.7144 | leaderboard 0.29800 / 0.7144 | edit CRPS +1.95% (se 1.20) MASE +1.20%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 372.03it/s]
+saugeen/W/short              n=    20 orig CRPS 0.37806 MASE 1.2478 | leaderboard 0.37806 / 1.2478 | edit CRPS +0.19% (se 1.62) MASE +0.12%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 377.60it/s]
+hierarchical_sales/W/short   n=   472 orig CRPS 0.34776 MASE 0.7191 | leaderboard 0.34776 / 0.7191 | edit CRPS +2.11% (se 0.35) MASE +0.23%
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 401.59it/s]
+written runs/ft_full_lr1e-5/eval/collateral.json
+=== 18:48:43 exit 0

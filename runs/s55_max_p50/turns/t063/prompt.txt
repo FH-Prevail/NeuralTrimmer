@@ -1,0 +1,22 @@
+OUTPUT of Python run 58 of at most 300:
+```
+backed up old edit; edited() before drop: ['stacked_xf.19.ff1.weight']
+edited() after drop: []
+EXPL windows fit/val: 1040 1042
+--- slope decode from x19 (all L)
+0.001 0.978 0.751
+0.01 0.975 0.819
+0.1 0.96 0.884
+1.0 0.917 0.887
+--- readouts of C_h from resid_20 (point-forecast change), held-out R2 per horizon (lam 1e-1)
+1 0.805 0.617
+2 0.877 0.752
+3 0.901 0.802
+4 0.915 0.834
+5 0.918 0.833
+6 0.919 0.834
+rms(y19): quantiles 10/50/90: [0.471 0.715 1.042]
+corr(log rms_y, |osl|): -0.332  corr(log rms_y, log L): 0.429
+least important neurons: [ 984  316   15  825 1087  943  851   81] [0.0016 0.0026 0.0031 0.004  0.0042 0.0042 0.0045 0.0049]  median imp 0.4564
+
+```

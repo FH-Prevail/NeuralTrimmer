@@ -1,0 +1,18 @@
+OUTPUT of Python run 172 of at most 300:
+```
+CONF & ctx>=13  (CRPS, MASE) | EXPL & ctx>=13
+orig        : CONF (0.13379, 3.844) | EXPL (0.12720, 3.775)
+v3a         : CONF (0.11574, 3.268) | EXPL (0.10918, 3.237)
+mix .25 (b) : CONF (0.11397, 3.215) | EXPL (0.10707, 3.169)
+mix .5      : CONF (0.11287, 3.180) | EXPL (0.10558, 3.119)
+mix .75 (b) : CONF (0.11248, 3.164) | EXPL (0.10475, 3.089)
+v3b1        : CONF (0.11282, 3.169) | EXPL (0.10460, 3.079)
+origin 6 CRPS(orig, v3a, mix.5, v3b1): [np.float64(0.13225), np.float64(0.11389), np.float64(0.11036), np.float64(0.10956)]
+origin 7 CRPS(orig, v3a, mix.5, v3b1): [np.float64(0.12864), np.float64(0.11094), np.float64(0.10804), np.float64(0.10782)]
+ctx bins (CONF): CRPS rel orig for v3a / mix.5 / v3b1
+  13-20:  [np.float64(-15.7), np.float64(-17.4), np.float64(-18.0)]
+  21-32:  [np.float64(-16.1), np.float64(-18.5), np.float64(-19.0)]
+  33-48:  [np.float64(-9.3), np.float64(-11.3), np.float64(-10.2)]
+  49-999:  [np.float64(0.6), np.float64(-2.1), np.float64(-1.6)]
+
+```

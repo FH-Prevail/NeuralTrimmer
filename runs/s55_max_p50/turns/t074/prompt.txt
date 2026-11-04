@@ -1,0 +1,14 @@
+OUTPUT of Python run 67 of at most 300:
+```
+===== ORIGINAL base  half A base [0.1393 3.8794]  half B base [0.1336 3.9186]
+top-4 on half A by CRPS (CRPS, c_osl, c_d3, MASE): [(np.float64(0.1212), np.float64(0.5), np.float64(0.3), np.float64(3.3435)), (np.float64(0.1218), np.float64(0.75), np.float64(0.15), np.float64(3.3695)), (np.float64(0.1218), np.float64(0.5), np.float64(0.15), np.float64(3.3577)), (np.float64(0.1225), np.float64(0.25), np.float64(0.3), np.float64(3.367))]
+   -> half B at A-best: [0.1154 3.3381]
+   osl only best c on A: 0.75  half B: [0.1175 3.39  ]
+   d3 only best c on A: 0.5  half B: [0.1207 3.4514]
+===== EDITED v2 base  half A base [0.125  3.4525]  half B base [0.1197 3.4724]
+top-4 on half A by CRPS (CRPS, c_osl, c_d3, MASE): [(np.float64(0.1201), np.float64(0.25), np.float64(0.15), np.float64(3.3251)), (np.float64(0.1205), np.float64(0.0), np.float64(0.3), np.float64(3.3218)), (np.float64(0.121), np.float64(0.0), np.float64(0.15), np.float64(3.3415)), (np.float64(0.1215), np.float64(0.25), np.float64(0.3), np.float64(3.3713))]
+   -> half B at A-best: [0.1148 3.317 ]
+   osl only best c on A: 0.25  half B: [0.1166 3.3663]
+   d3 only best c on A: 0.25  half B: [0.1153 3.3261]
+
+```

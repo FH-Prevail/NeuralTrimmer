@@ -1,0 +1,20 @@
+OUTPUT of Python run 80 of at most 300:
+```
+global spread scale s -> CRPS (EXPL | CONF)
+0.8 0.1248 0.1291
+1.0 0.1223 0.1266
+1.2 0.1207 0.125
+1.4 0.1198 0.1241
+1.6 0.1195 0.1238
+1.8 0.1197 0.124
+2.0 0.1203 0.1247
+2.5 0.1236 0.128
+coverage by h (edited): [0.73  0.642 0.578 0.557 0.516 0.51 ]
+mean width by h (sigma units): [1.13 1.39 1.59 1.81 1.93 2.09]
+volbin 0 vol range 0.010-0.107 cov h1..6 [0.71 0.73 0.7  0.74 0.67 0.66] best s 1 gain 0.0%
+volbin 1 vol range 0.107-0.193 cov h1..6 [0.7  0.6  0.53 0.52 0.46 0.46] best s 1.6 gain -2.7%
+volbin 2 vol range 0.193-0.342 cov h1..6 [0.75 0.62 0.56 0.53 0.49 0.49] best s 1.6 gain -2.7%
+volbin 3 vol range 0.342-0.613 cov h1..6 [0.78 0.65 0.57 0.53 0.5  0.5 ] best s 1.6 gain -3.0%
+volbin 4 vol range 0.613-1.881 cov h1..6 [0.72 0.6  0.52 0.48 0.46 0.44] best s 1.6 gain -2.5%
+
+```

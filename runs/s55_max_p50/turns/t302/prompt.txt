@@ -1,0 +1,9 @@
+OUTPUT of Python run 266 of at most 300:
+```
+{'rho_x': ((1280,), dtype('float64')), 'beta_full': ((1280,), dtype('float64')), 'lam': ((), dtype('float64')), 'nu': ((), dtype('float64')), 'K': ((), dtype('float64')), 'rms_ref': ((), dtype('float64')), 'beta_unscaled': ((2560,), dtype('float32'))}
+{'rho_d': (1280,), 'rho_O': (1280,), 'omega_unit': (1280,), 'dnat': (1280,), 'rms_ref': (), 'gam': (6,)}
+beta_v5_unscaled (2560,) 0.41307517886161804
+edited vs original: ff0 changed rows [316 984]  ff1 changed cols (count) 1280  ff1 rows changed 1280
+ff0 row 984 vs -row 316 equal: False  norm 4.46874787835432
+
+```

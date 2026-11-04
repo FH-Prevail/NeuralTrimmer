@@ -1,0 +1,6 @@
+OUTPUT of Python run 231 of at most 300:
+```
+n 2815 curv6 ~ linear in last 12 u: coef [ 0.857  0.514  0.171 -0.171 -0.514 -0.857 -0.857 -0.514 -0.171  0.171
+  0.514  0.857] icpt 0.0 resid max 0.0
+
+```

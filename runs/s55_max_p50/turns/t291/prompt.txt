@@ -1,0 +1,14 @@
+OUTPUT of Python run 256 of at most 300:
+```
+origin  n  naiveMASE  driftMASE  median(actual6/drift6)
+6 14737 4.832 3.482 1.42
+7 14242 4.631 3.306 1.437
+8 12745 4.819 3.423 1.532
+9 12050 4.832 3.444 1.522
+10 11679 4.66 3.297 1.432
+11 11384 4.656 3.245 1.374
+12 10890 4.677 3.267 1.346
+13 10749 4.916 3.423 1.492
+(published M4 yearly test, from memory: Naive1 MASE ~3.97, Theta ~3.37, Damped ~3.38, Holt ~3.77, ES-RNN ~2.98)
+
+```

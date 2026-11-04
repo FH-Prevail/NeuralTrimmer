@@ -1,0 +1,16 @@
+OUTPUT of Python run 159 of at most 300:
+```
+tnames: [np.str_('dall6'), np.str_('s5'), np.str_('s10'), np.str_('s32'), np.str_('curv6'), np.str_('d1'), np.str_('d2'), np.str_('d3'), np.str_('last5'), np.str_('lev'), np.str_('mnmx'), np.str_('fu'), np.str_('O6'), np.str_('O3'), np.str_('O1'), np.str_('dall6*vol'), np.str_('O6*vol'), np.str_('s10*vol'), np.str_('dall6*lnLc'), np.str_('O6*lnLc'), np.str_('s10*lnLc'), np.str_('dall6*mad'), np.str_('O6*mad'), np.str_('s10*mad')]
+coef: [-0.087 -0.006  0.355  1.245 -0.301  0.64   0.455  0.284 -0.332  0.256
+ -1.573  1.363 -1.163  0.347  0.987  1.084  0.709 -1.967  1.386 -0.443
+  0.008  0.251 -1.408  2.803]
+convert: 0.9565217391304347  rms_ref: 0.7151606172920969  gam: [0.82 0.85 0.88 0.9  0.91 0.92]
+(np.float64(1.5463592153135353), np.float64(0.9255281689649223), np.float64(53.623165237851374), np.float64(47.95087555304823), np.float64(1.4834314549005698), np.float64(1.9923336961592342))
+ff0 rows: ||r984||=4.177 ||r316||=4.290 cos(r984,-r316)=-0.0086 ; cos(r984, rho_x)=0.3774
+ff1 cols: ||c984||=10.796 ||c316||=10.467 cos(c984,-c316)=0.8603 ; cos(c984, omega_unit)=0.9540 ; cos(c984,dnat)=0.8736
+left singular vecs of dW vs omega_unit / dnat: [0.994, 0.006, -0.105] [0.902, -0.024, -0.09]
+right singular vecs vs beta_full (hidden space): [0.542, 0.014, -0.84]  vs e984-e316: [np.float64(0.84), np.float64(0.008), np.float64(0.542)]
+beta_full on pair neurons: b984=0.0000 b316=0.0000 ; ||beta||=0.926 ; rms(|beta|)=0.0259
+39 lines in notes
+
+```

@@ -1,0 +1,7 @@
+OUTPUT of Python run 93 of at most 300:
+```
+per-vol-bin (c,alpha) tuned on EXPL: {0: (2.6, 0.4), 1: (2.6, 0.4), 2: (1.4, 0.8), 3: (0.8, 1.0), 4: (0.6, 1.0)} -> CONF CRPS 0.1175
+global (c=1.4,a=.75): CONF 0.1190 ; global best on EXPL grid: (np.float64(0.11406991843244076), 1.8, 0.6)
+smooth gate alpha=a0+a1*zlogvol (c,a0,a1)= (1.8, 0.7, 0.0)  EXPL 0.1146 CONF 0.1191
+
+```

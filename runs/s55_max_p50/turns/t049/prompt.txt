@@ -1,0 +1,201 @@
+OUTPUT of Python run 45 of at most 300:
+```
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Normalization layers for TimesFM."""
+
+import torch
+from torch import nn
+
+
+class RMSNorm(nn.Module):
+  """RMS normalization."""
+
+  def __init__(
+      self,
+      num_features: int,
+      *,
+      epsilon: float = 1e-6,
+  ):
+    super().__init__()
+    self.scale = nn.Parameter(torch.zeros(num_features))
+    self.num_features = num_features
+    self.epsilon = epsilon
+
+  def forward(self, inputs: torch.Tensor) -> torch.Tensor:
+    var = torch.mean(torch.square(inputs), dim=-1, keepdim=True)
+    normed_inputs = inputs * torch.rsqrt(var + self.epsilon)
+    normed_inputs = normed_inputs * self.scale
+    return normed_inputs
+
+=======util
+# Copyright 2025 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""PyTorch utility functions for TimesFM layers."""
+
+import dataclasses
+import torch
+
+_TOLERANCE = 1e-6
+
+
+@dataclasses.dataclass(frozen=False)
+class DecodeCache:
+  """Cache for decoding."""
+
+  next_index: torch.Tensor
+  num_masked: torch.Tensor
+  key: torch.Tensor
+  value: torch.Tensor
+
+
+def update_running_stats(
+    n: torch.Tensor,
+    mu: torch.Tensor,
+    sigma: torch.Tensor,
+    x: torch.Tensor,
+    mask: torch.Tensor,
+) -> tuple[
+    tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+    tuple[torch.Tensor, torch.Tensor, torch.Tensor],
+]:
+  """Updates the running stats."""
+  is_legit = torch.logical_not(mask)
+  inc_n = torch.sum(is_legit.to(x.dtype), dim=-1)
+
+  inc_mu_numerator = torch.sum(x * is_legit, dim=-1)
+  inc_n_safe = torch.where(inc_n == 0, 1.0, inc_n)
+  inc_mu = inc_mu_numerator / inc_n_safe
+  inc_mu = torch.where(inc_n == 0, 0.0, inc_mu)
+
+  inc_var_numerator = torch.sum(
+      ((x - inc_mu.unsqueeze(-1)) ** 2) * is_legit, dim=-1
+  )
+  inc_var = inc_var_numerator / inc_n_safe
+  inc_var = torch.where(inc_n == 0, 0.0, inc_var)
+  inc_sigma = torch.sqrt(inc_var)
+
+  new_n = n + inc_n
+  new_n_safe = torch.where(new_n == 0, 1.0, new_n)
+
+  new_mu = (n * mu + inc_mu * inc_n) / new_n_safe
+  new_mu = torch.where(new_n == 0, 0.0, new_mu)
+
+  term1 = n * sigma.pow(2)
+  term2 = inc_n * inc_sigma.pow(2)
+  term3 = n * (mu - new_mu).pow(2)
+  term4 = inc_n * (inc_mu - new_mu).pow(2)
+
+  new_var = (term1 + term2 + term3 + term4) / new_n_safe
+  new_var = torch.where(new_n == 0, 0.0, new_var)
+  new_sigma = torch.sqrt(torch.clamp(new_var, min=0.0))
+
+  return (w := (new_n, new_mu, new_sigma), w)
+
+
+def revin(
+    x: torch.Tensor,
+    mu: torch.Tensor,
+    sigma: torch.Tensor,
+    reverse: bool = False,
+):
+  """Reversible instance normalization."""
+  if len(mu.shape) == len(x.shape) - 1:
+    mu = mu[..., None]
+    sigma = sigma[..., None]
+  elif len(mu.shape) == len(x.shape) - 2:
+    mu = mu[..., None, None]
+    sigma = sigma[..., None, None]
+
+  if reverse:
+    return x * sigma + mu
+  else:
+    return (x - mu) / torch.where(sigma < _TOLERANCE, 1.0, sigma)
+
+=======grep torch
+33:revin = util.revin
+41:  def __init__(self):
+79:  def load_checkpoint(self, path: str, **kwargs):
+86:  def forward(
+89:    masks: torch.Tensor,
+92:    tokenizer_inputs = torch.cat([inputs, masks.to(inputs.dtype)], dim=-1)
+102:        output_embeddings, masks[..., -1], decode_caches[i]
+115:  def decode(self, horizon: int, inputs, masks):
+126:      patched_masks = torch.reshape(masks, (batch_size, -1, self.p))
+128:      # running stats
+135:        (n, mu, sigma), _ = util.update_running_stats(
+136:          n, mu, sigma, patched_inputs[:, i], patched_masks[:, i]
+147:          num_masked=torch.zeros(batch_size, dtype=torch.int32, device=inputs.device),
+166:      normed_inputs = revin(patched_inputs, context_mu, context_sigma, reverse=False)
+167:      normed_inputs = torch.where(patched_masks, 0.0, normed_inputs)
+169:        normed_inputs, patched_masks, decode_caches
+172:        revin(normed_outputs, context_mu, context_sigma, reverse=True),
+176:        revin(normed_quantile_spread, context_mu, context_sigma, reverse=True),
+188:        new_mask = torch.zeros_like(new_patched_input, dtype=torch.bool)
+193:          (n, mu, sigma), _ = util.update_running_stats(
+194:            n, mu, sigma, new_patched_input[:, i], new_mask[:, i]
+202:        new_normed_input = revin(new_patched_input, new_mu, new_sigma, reverse=False)
+204:          new_normed_input, new_mask, decode_caches
+208:          revin(new_normed_output, new_mu, new_sigma, reverse=True),
+221:  def forecast_naive(
+240:      mask = torch.zeros_like(input_t, dtype=torch.bool)
+241:      len_front_mask = self.p - (len(each_input) % self.p)
+242:      if len_front_mask < self.p:
+244:          [torch.zeros(len_front_mask, dtype=torch.float32), input_t], dim=0
+246:        mask = torch.cat([torch.ones(len_front_mask, dtype=torch.bool), mask], dim=0)
+248:      mask = mask[None, ...]
+249:      t_pf, _, t_ar = self.decode(horizon, input_t, mask)
+276:  def __init__(
+287:  def load_checkpoint(self, path: str, **kwargs):
+305:  def _from_pretrained(
+366:  def _save_pretrained(self, save_directory: Union[str, Path]):
+377:  def compile(self, forecast_config: configs.ForecastConfig, **kwargs) -> None:
+421:    def _compiled_decode(horizon, inputs, masks):
+430:      masks = torch.from_numpy(np.array(masks)).to(self.model.device).to(torch.bool)
+433:      if fc.infer_is_positive:
+441:        inputs = revin(inputs, mu, sigma, reverse=False)
+446:        forecast_config.max_horizon, inputs, masks
+453:      def flip_quantile_fn(x):
+454:        return torch.cat([x[..., :1], torch.flip(x[..., 1:], dims=(-1,))], dim=-1)
+456:      if fc.force_flip_invariance:
+457:        flipped_pf_outputs, flipped_quantile_spreads, flipped_ar_outputs = (
+458:          self.model.decode(forecast_config.max_horizon, -inputs, masks)
+460:        flipped_quantile_spreads = flip_quantile_fn(flipped_quantile_spreads)
+461:        flipped_pf_outputs = flip_quantile_fn(flipped_pf_outputs)
+462:        to_cat = [flipped_pf_outputs[:, -1, ...]]
+463:        if flipped_ar_outputs is not None:
+464:          flipped_ar_outputs = flip_quantile_fn(
+465:            flipped_ar_outputs.reshape(batch_size, -1, self.model.q)
+467:          to_cat.append(flipped_ar_outputs)
+468:        flipped_full_forecast = torch.cat(to_cat, dim=1)
+469:        quantile_spreads = (quantile_spreads - flipped_quantile_spreads) / 2
+470:        pf_outputs = (pf_outputs - flipped_pf_outputs) / 2
+471:        full_forecast = (full_forecast - flipped_full_forecast) / 2
+503:        full_forecast = revin(full_forecast, mu, sigma, reverse=True)
+
+
+```

@@ -1,0 +1,14 @@
+OUTPUT of Python run 82 of at most 300:
+```
+baseline CONF v2 0.1266
+volbin CONF CRPS 0.1217 (-3.9% vs v2)
+dnbin CONF CRPS 0.1231 (-2.8% vs v2)
+vol x dn CONF CRPS 0.1226 (-3.2% vs v2)
+volbin 0 h=3 {'ols32': np.float64(0.76), 'dall': np.float64(-0.46), 'dl': np.float64(0.0), 'd3': np.float64(0.32), 'd6': np.float64(0.47), 'd12': np.float64(-0.11), 'lev': np.float64(-0.0), 'lev5': np.float64(-0.28)}
+        h=6 {'ols32': np.float64(3.55), 'dall': np.float64(-4.01), 'dl': np.float64(-0.12), 'd3': np.float64(3.53), 'd6': np.float64(0.11), 'd12': np.float64(0.56), 'lev': np.float64(0.01), 'lev5': np.float64(-1.16)}
+volbin 2 h=3 {'ols32': np.float64(-1.09), 'dall': np.float64(1.55), 'dl': np.float64(-0.11), 'd3': np.float64(0.54), 'd6': np.float64(-0.5), 'd12': np.float64(-0.23), 'lev': np.float64(0.28), 'lev5': np.float64(-0.09)}
+        h=6 {'ols32': np.float64(-3.14), 'dall': np.float64(5.71), 'dl': np.float64(-0.18), 'd3': np.float64(2.07), 'd6': np.float64(0.92), 'd12': np.float64(-2.76), 'lev': np.float64(0.49), 'lev5': np.float64(-0.96)}
+volbin 4 h=3 {'ols32': np.float64(-0.33), 'dall': np.float64(4.5), 'dl': np.float64(-0.06), 'd3': np.float64(0.05), 'd6': np.float64(-1.07), 'd12': np.float64(-1.47), 'lev': np.float64(0.38), 'lev5': np.float64(0.5)}
+        h=6 {'ols32': np.float64(-1.1), 'dall': np.float64(6.06), 'dl': np.float64(-0.06), 'd3': np.float64(-0.14), 'd6': np.float64(-1.33), 'd12': np.float64(-2.17), 'lev': np.float64(0.64), 'lev5': np.float64(0.67)}
+
+```

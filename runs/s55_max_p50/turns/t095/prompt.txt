@@ -1,0 +1,12 @@
+OUTPUT of Python run 87 of at most 300:
+```
+fwd_2 windows 4096 EXPL 2082 L>32 1170 corr(dall, O6)=-0.09
+dall*6               from odd  part: CV R2 0.855 (alpha 10)
+ols32*6              from odd  part: CV R2 0.878 (alpha 10)
+O6 (own change)      from odd  part: CV R2 0.815 (alpha 100)
+T6 (actual change)   from odd  part: CV R2 0.051 (alpha 1000)
+needed T6-O6         from odd  part: CV R2 0.089 (alpha 100)
+vol                  from even part: CV R2 0.913 (alpha 10)
+log vol              from even part: CV R2 0.943 (alpha 10)
+
+```

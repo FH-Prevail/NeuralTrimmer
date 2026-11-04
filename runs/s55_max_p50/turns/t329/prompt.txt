@@ -1,0 +1,22 @@
+OUTPUT of Python run 285 of at most 300:
+```
+validity (ALL L>=13, early windows): lam | real CRPS% | emulated-from-.7 CRPS% | real MASE% | emul MASE%
+  .5 |  -18.67 |  -17.86 |  -19.89 |  -19.04
+  .7 |  -19.87 |  -19.87 |  -21.79 |  -21.79
+ .85 |  -19.32 |  -19.33 |  -21.65 |  -21.83
+ 1.2 |  -15.54 |  -11.64 |  -18.37 |  -15.71
+<cell>:41: RuntimeWarning: invalid value encountered in subtract
+<cell>:42: RuntimeWarning: invalid value encountered in subtract
+origin 6 ALL L>=13      n=14737 CRPS -20.02% (se 0.55) MASE -22.68% (se 0.34)
+origin 6 HOLD L>=13     n= 3620 CRPS -18.58% (se 1.02) MASE -20.91% (se 0.71)
+origin 6 nonHOLD L>=13  n=11117 CRPS -20.50% (se 0.65) MASE -23.26% (se 0.39)
+<cell>:54: RuntimeWarning: divide by zero encountered in divide
+HOLD c: [np.float64(0.4), np.float64(0.5), np.float64(0.6), np.float64(0.7), np.float64(0.8), np.float64(0.9), np.float64(1.0), np.float64(1.1), np.float64(1.2), np.float64(1.3), np.float64(1.4), np.float64(1.5), np.float64(1.6)]
+  CRPS% [-11.83, -13.92, -15.63, -16.95, -17.88, -18.43, -18.58, -18.34, -17.73, -16.76, -15.43, -13.76, -11.77]  best c 1.0
+  MASE% [-12.35, -14.67, -16.66, -18.27, -19.51, -20.39, -20.91, -21.04, -20.79, -20.17, -19.24, -17.99, -16.45]  best c 1.1
+ALL c: [np.float64(0.4), np.float64(0.5), np.float64(0.6), np.float64(0.7), np.float64(0.8), np.float64(0.9), np.float64(1.0), np.float64(1.1), np.float64(1.2), np.float64(1.3), np.float64(1.4), np.float64(1.5), np.float64(1.6)]
+  CRPS% [-12.27, -14.5, -16.37, -17.86, -18.97, -19.69, -20.02, -19.97, -19.54, -18.74, -17.57, -16.05, -14.19]  best c 1.0
+  MASE% [-13.1, -15.62, -17.8, -19.59, -21.0, -22.03, -22.68, -22.95, -22.81, -22.29, -21.41, -20.19, -18.64]  best c 1.1
+notes appended
+
+```

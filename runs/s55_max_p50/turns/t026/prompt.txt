@@ -1,0 +1,26 @@
+OUTPUT of Python run 23 of at most 300:
+```
+--- by zl: n | share of model CRPS-loss | MASE model / naive / drift10 | CRPS-loss ratio drift-recentred(spread x1.5)/model
+zl -9..0       n= 1977 share= 0.11  MASE   2.09   2.07   2.59   crps ratio  1.18
+zl 0..1        n= 1711 share= 0.12  MASE   2.95   2.67   2.70   crps ratio  0.92
+zl 1..1.5      n= 2210 share= 0.15  MASE   3.65   3.65   2.99   crps ratio  0.81
+zl 1.5..2      n= 4653 share= 0.26  MASE   3.57   5.10   2.89   crps ratio  0.78
+zl 2..2.5      n= 2927 share= 0.24  MASE   4.69   7.09   3.73   crps ratio  0.76
+zl 2.5..3      n=  562 share= 0.08  MASE   6.83   7.60   5.03   crps ratio  0.69
+zl 3..9        n=  157 share= 0.04  MASE   9.88   8.15   6.72   crps ratio  1.03
+--- by smoothness R2lin: n | share of model CRPS-loss | MASE model / naive / drift10 | CRPS-loss ratio drift-recentred(spread x1.5)/model
+R2 -1..0.5     n= 2503 share= 0.22  MASE   2.90   2.55   2.73   crps ratio  0.97
+R2 0.5..0.8    n= 2380 share= 0.24  MASE   4.24   3.82   3.54   crps ratio  0.83
+R2 0.8..0.9    n= 2499 share= 0.21  MASE   4.73   5.60   3.86   crps ratio  0.78
+R2 0.9..0.95   n= 2675 share= 0.18  MASE   4.23   5.89   3.48   crps ratio  0.79
+R2 0.95..1.01  n= 4140 share= 0.15  MASE   3.01   5.20   2.51   crps ratio  0.83
+--- by ctx length: n | share of model CRPS-loss | MASE model / naive / drift10 | CRPS-loss ratio drift-recentred(spread x1.5)/model
+N 13..16       n= 2839 share= 0.18  MASE   3.68   3.83   2.94   crps ratio  0.80
+N 17..20       n= 1316 share= 0.11  MASE   3.69   4.12   3.11   crps ratio  0.81
+N 21..26       n= 3316 share= 0.30  MASE   4.59   5.69   3.57   crps ratio  0.78
+N 27..32       n= 1195 share= 0.09  MASE   3.65   4.32   3.16   crps ratio  0.85
+N 33..40       n= 3352 share= 0.18  MASE   3.26   5.13   2.74   crps ratio  0.84
+N 41..64       n= 2003 share= 0.13  MASE   3.23   4.18   3.14   crps ratio  1.06
+N 65..300      n=  176 share= 0.01  MASE   3.75   4.82   6.20   crps ratio  1.35
+
+```

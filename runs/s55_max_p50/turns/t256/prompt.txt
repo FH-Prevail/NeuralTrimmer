@@ -1,0 +1,13 @@
+OUTPUT of Python run 222 of at most 300:
+```
+pass 27 windows 3982 new kept 2069
+pass 28 windows 3986 new kept 2320
+pass 29 windows 3408 new kept 1774
+pass 30 windows 3408 new kept 1774
+pass 31 windows 3696 new kept 1956
+X6 (40182, 2, 2560) W6 40182 Q6 (40182, 6, 9)
+by origin: {6: 12888, 7: 12393, 8: 6258, 9: 6014}  expl frac 0.538  hold frac 0.227
+ctx-length hist of W6: [11472 14739 10217  1230  1296  1228]
+1054
+
+```

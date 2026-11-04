@@ -1,0 +1,9 @@
+OUTPUT of Python run 271 of at most 300:
+```
+Traceback (most recent call last):
+  File "<cell>", line 1, in <module>
+  File "<cell>", line 15, in eval_variant
+  File "<cell>", line 8, in weights_for
+ValueError: operands could not be broadcast together with shapes (42,6,9) (11,) 
+
+```

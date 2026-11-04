@@ -1,0 +1,22 @@
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),
+/home/mine/projects/NeuralTrimmer/neuraltrimmer/server.py:130: RuntimeWarning: Mean of empty slice
+  "median_bias_in_scale_units_median": float(np.nanmedian(np.nanmean((med - y) / s, axis=1))),

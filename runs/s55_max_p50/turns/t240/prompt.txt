@@ -1,0 +1,9 @@
+OUTPUT of Python run 212 of at most 300:
+```
+std of decoded s on CONF: v4b(mix) 0.750  v4a(E2) 0.706 ; corr 0.976
+saved edit stacked_xf.19.ff0.weight: 2560 of 1638400 entries changed, relative change 0.05006
+saved edit stacked_xf.19.ff1.weight: 1638392 of 1638400 entries changed, relative change 0.1682
+['stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight']
+1175
+
+```

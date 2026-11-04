@@ -1,0 +1,7 @@
+OUTPUT of Python run 8 of at most 300:
+```
+{'item_id': ((18000,), dtype('<U5')), 'origin': ((18000,), dtype('int64')), 'category': ((18000,), dtype('<U11')), 'context_length': ((18000,), dtype('int64')), 'y': ((18000, 6), dtype('float64')), 'q': ((18000, 6, 9), dtype('float32')), 'ql_sum': ((18000,), dtype('float64')), 'abs_y': ((18000,), dtype('float64')), 'mase': ((18000,), dtype('float64'))}
+['forecast_original.npz', 'summary.json']
+no meta
+
+```

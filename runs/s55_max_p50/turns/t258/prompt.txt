@@ -1,0 +1,8 @@
+OUTPUT of Python run 224 of at most 300:
+```
+<class 'dict'>
+0.003 <class 'torch.Tensor'> torch.Size([2560, 30])
+0.01 <class 'torch.Tensor'> torch.Size([2560, 30])
+0.03 <class 'torch.Tensor'> torch.Size([2560, 30])
+
+```

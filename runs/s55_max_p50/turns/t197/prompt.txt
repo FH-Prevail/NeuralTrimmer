@@ -1,0 +1,11 @@
+OUTPUT of Python run 178 of at most 300:
+```
+median realized shift profile ratio s_h/s_6 (|s6|>.3): [0.152 0.315 0.489 0.677 0.838 1.   ]
+Huber coefficients b_h of residual (Z-E) on realized shift s6: [0.018 0.069 0.129 0.167 0.207 0.195]   (profile adj: s_h*(1) + b_h*s6)
+CONF CRPS/MASE: v3b1 (0.11282, 3.169) -> with per-h profile correction (0.11448, 3.197)
+convexity pi2 coefficient 0.1 -> CONF (0.11284, 3.167)
+convexity pi2 coefficient 0.2 -> CONF (0.11312, 3.173)
+convexity pi2 coefficient 0.3 -> CONF (0.11365, 3.186)
+convexity pi2 coefficient 0.5 -> CONF (0.11547, 3.238)
+
+```

@@ -1,0 +1,10 @@
+OUTPUT of Python run 223 of at most 300:
+```
+['stacked_xf.19.attn.key_ln.scale', 'stacked_xf.19.attn.out.weight', 'stacked_xf.19.attn.per_dim_scale.per_dim_scale', 'stacked_xf.19.attn.qkv_proj.weight', 'stacked_xf.19.attn.query_ln.scale', 'stacked_xf.19.ff0.weight', 'stacked_xf.19.ff1.weight', 'stacked_xf.19.post_attn_ln.scale', 'stacked_xf.19.post_ff_ln.scale', 'stacked_xf.19.pre_attn_ln.scale', 'stacked_xf.19.pre_ff_ln.scale']
+beta shape ()
+mult,conv,alpha,nu 0.95 0.854 0.5 0.1
+Traceback (most recent call last):
+  File "<cell>", line 8, in <module>
+IndexError: too many indices for array: array is 0-dimensional, but 1 were indexed
+
+```

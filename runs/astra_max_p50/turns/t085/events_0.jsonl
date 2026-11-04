@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7f9-8907-7c73-8c83-82030cbb2a3f"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"On the 3,778 reserved series eligible at origin 24, CRPS fell 2.94% and MASE fell 5.18%. Both gains exceed their paired standard errors. The next pass checks origin 30 with the same frozen edit.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":\"all\",\"origins\":30}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":103023,"cached_input_tokens":83584,"cache_write_input_tokens":0,"output_tokens":3330,"reasoning_output_tokens":1443}}

@@ -1,0 +1,175 @@
+RESULT of forward pass 50 of 50 (0 left):
+```
+{
+ "type": "forecast",
+ "windows": 2783,
+ "skipped_too_short": 15596,
+ "edited_tensors": [
+  "stacked_xf.17.ff1.weight",
+  "stacked_xf.18.ff1.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.12863,
+   "mase": 4.58872,
+   "n": 2783,
+   "median_bias_in_scale_units_mean": -2.56648,
+   "median_bias_in_scale_units_median": -1.34551,
+   "coverage_10_90": 0.48826,
+   "mean_width_10_90_in_scale_units": 5.16709,
+   "forecast_slope_over_recent_slope_median": 0.08251,
+   "actual_slope_over_recent_slope_median": 0.81146,
+   "share_median_below_actual": 0.63415,
+   "windows_with_zero_scale": 4
+  },
+  "edited": {
+   "crps": 0.12731,
+   "mase": 4.45759,
+   "n": 2783,
+   "median_bias_in_scale_units_mean": -2.09221,
+   "median_bias_in_scale_units_median": -0.96815,
+   "coverage_10_90": 0.48287,
+   "mean_width_10_90_in_scale_units": 5.00166,
+   "forecast_slope_over_recent_slope_median": 0.27941,
+   "actual_slope_over_recent_slope_median": 0.81146,
+   "share_median_below_actual": 0.58372,
+   "windows_with_zero_scale": 4
+  }
+ },
+ "paired_edited_minus_original": {
+  "n": 2783,
+  "crps_ref": 0.128628,
+  "crps_new": 0.127309,
+  "crps_diff": -0.001319,
+  "crps_diff_se": 0.000587,
+  "crps_rel_change_pct": -1.025502,
+  "mase_ref": 4.588725,
+  "mase_new": 4.457589,
+  "mase_diff": -0.131136,
+  "mase_diff_se": 0.013941,
+  "mase_rel_change_pct": -2.857793,
+  "series_better_crps": 1698,
+  "series_worse_crps": 1081
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "n": 170,
+    "crps_ref": 0.09293,
+    "crps_new": 0.09237,
+    "crps_rel_change_pct": -0.60311,
+    "crps_diff_se": 0.00149,
+    "mase_ref": 2.548,
+    "mase_new": 2.48848,
+    "mase_diff": -0.05953,
+    "mase_diff_se": 0.04504
+   },
+   "Finance": {
+    "n": 831,
+    "crps_ref": 0.12818,
+    "crps_new": 0.12688,
+    "crps_rel_change_pct": -1.01828,
+    "crps_diff_se": 0.00084,
+    "mase_ref": 5.63288,
+    "mase_new": 5.47732,
+    "mase_diff": -0.15556,
+    "mase_diff_se": 0.02981
+   },
+   "Industry": {
+    "n": 733,
+    "crps_ref": 0.1591,
+    "crps_new": 0.15912,
+    "crps_rel_change_pct": 0.00779,
+    "crps_diff_se": 0.00163,
+    "mase_ref": 4.08411,
+    "mase_new": 4.03943,
+    "mase_diff": -0.04469,
+    "mase_diff_se": 0.02176
+   },
+   "Macro": {
+    "n": 550,
+    "crps_ref": 0.10677,
+    "crps_new": 0.10394,
+    "crps_rel_change_pct": -2.65185,
+    "crps_diff_se": 0.00072,
+    "mase_ref": 4.27736,
+    "mase_new": 4.12767,
+    "mase_diff": -0.14969,
+    "mase_diff_se": 0.02655
+   },
+   "Micro": {
+    "n": 333,
+    "crps_ref": 0.13594,
+    "crps_new": 0.13095,
+    "crps_rel_change_pct": -3.6752,
+    "crps_diff_se": 0.00153,
+    "mase_ref": 5.56963,
+    "mase_new": 5.22894,
+    "mase_diff": -0.34068,
+    "mase_diff_se": 0.04797
+   },
+   "Other": {
+    "n": 166,
+    "crps_ref": 0.08973,
+    "crps_new": 0.09149,
+    "crps_rel_change_pct": 1.95591,
+    "crps_diff_se": 0.00238,
+    "mase_ref": 2.75252,
+    "mase_new": 2.7699,
+    "mase_diff": 0.01737,
+    "mase_diff_se": 0.05647
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "n": 204,
+    "crps_ref": 0.11942,
+    "crps_new": 0.11123,
+    "crps_rel_change_pct": -6.85614,
+    "crps_diff_se": 0.00323,
+    "mase_ref": 5.51566,
+    "mase_new": 5.02363,
+    "mase_diff": -0.49202,
+    "mase_diff_se": 0.09609
+   },
+   "41-80": {
+    "n": 89,
+    "crps_ref": 0.05741,
+    "crps_new": 0.06153,
+    "crps_rel_change_pct": 7.1744,
+    "crps_diff_se": 0.00178,
+    "mase_ref": 5.58134,
+    "mase_new": 5.71258,
+    "mase_diff": 0.13124,
+    "mase_diff_se": 0.12212
+   },
+   "<=20": {
+    "n": 2409,
+    "crps_ref": 0.14072,
+    "crps_new": 0.13935,
+    "crps_rel_change_pct": -0.97908,
+    "crps_diff_se": 0.00065,
+    "mase_ref": 4.52612,
+    "mase_new": 4.4055,
+    "mase_diff": -0.12062,
+    "mase_diff_se": 0.01134
+   },
+   ">80": {
+    "n": 81,
+    "crps_ref": 0.03514,
+    "crps_new": 0.03655,
+    "crps_rel_change_pct": 4.00361,
+    "crps_diff_se": 0.00132,
+    "mase_ref": 3.03466,
+    "mase_new": 3.20736,
+    "mase_diff": 0.17269,
+    "mase_diff_se": 0.18472
+   }
+  }
+ },
+ "seconds": 9.5,
+ "files": "/work/fwd_50/"
+}
+```
+That was your last forward pass. You may still run Python (for example to restore your best edit into /work/edited). When done, make your final choice and reply without a code block, saying what you changed, the evidence for it and why you expect it to help.

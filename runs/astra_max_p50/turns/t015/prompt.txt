@@ -1,0 +1,6 @@
+OUTPUT of Python run 9 of at most 300:
+```
+saved edit stacked_xf.19.ff1.weight: 5120 of 1638400 entries changed, relative change 0.03764
+stacked_xf.19.ff1.weight neurons [39, 499, 1200, 192] factor 2.0 relative Frobenius change 0.0376
+
+```

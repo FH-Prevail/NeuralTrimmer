@@ -1,0 +1,12 @@
+OUTPUT of Python run 28 of at most 300:
+```
+NARROWER MINUS COMBINED, ORIGIN 12 {'n': 7435, 'crps_original': 0.1200335129181437, 'crps_edited': 0.12198295238730182, 'crps_delta': 0.0019494394691581473, 'crps_se': 0.0001927844289284908, 'mase_n': 7433, 'mase_original': 3.3717068624458104, 'mase_edited': 3.447996558944344, 'mase_delta': 0.07628969649853372, 'mase_se': 0.005409445055046688}
+NARROWER MINUS COMBINED, ORIGIN 18 {'n': 5563, 'crps_original': 0.12972752709628804, 'crps_edited': 0.1304503572336282, 'crps_delta': 0.0007228301373401423, 'crps_se': 0.00023118044136259783, 'mase_n': 5558, 'mase_original': 3.7540057512961513, 'mase_edited': 3.8025037099605905, 'mase_delta': 0.048497958664439296, 'mase_se': 0.006470596444314418}
+layer 17 matched norm ratio 1.0 orthogonality -0.0
+saved edit stacked_xf.17.ff1.weight: 19200 of 1638400 entries changed, relative change 0.08301
+layer 18 matched norm ratio 1.0 orthogonality -0.0
+saved edit stacked_xf.18.ff1.weight: 12800 of 1638400 entries changed, relative change 0.05439
+layer 19 matched norm ratio 1.0 orthogonality -0.0
+saved edit stacked_xf.19.ff1.weight: 12800 of 1638400 entries changed, relative change 0.0379
+
+```

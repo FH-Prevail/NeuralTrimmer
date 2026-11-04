@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7d5-8159-7a41-93e3-653afb11cda6"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I’ll measure this stronger dose on the same exploration windows. The confirmation series remain untouched.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":{\"sample\":9000,\"seed\":20261104},\"origins\":6}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":622376,"cached_input_tokens":589568,"cache_write_input_tokens":0,"output_tokens":13110,"reasoning_output_tokens":4240}}

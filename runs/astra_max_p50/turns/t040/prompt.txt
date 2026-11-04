@@ -1,0 +1,26 @@
+RESULT of forward pass 23 of 50 (27 left):
+```
+{
+ "type": "internals",
+ "model": "original",
+ "windows": 12,
+ "saved": {
+  "resid_16": "resid_16.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_16": "attn_out_16.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_16": "mlp_16.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_17": "resid_17.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_17": "attn_out_17.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_17": "mlp_17.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_18": "resid_18.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_18": "attn_out_18.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_18": "mlp_18.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_19": "resid_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "attn_out_19": "attn_out_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "mlp_19": "mlp_19.npy (n, 2 [x, -x], 1280) at the last patch",
+  "resid_20": "resid_20.npy (n, 2 [x, -x], 1280) at the last patch"
+ },
+ "also": "meta.json (ids, origins, lengths), forecast_q.npy (n, 6, 9), y.npy (targets)",
+ "seconds": 0.4,
+ "files": "/work/fwd_23/"
+}
+```

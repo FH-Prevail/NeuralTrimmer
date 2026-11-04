@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7d5-8159-7a41-93e3-653afb11cda6"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"Most annual histories occupy only one patch, so attention often has no earlier token to consult. I’ll start by checking whether the large errors come from trend extrapolation, reactions to recent changes, or uncertainty estimates. For repeatable tool requests, I’ll use a fixed sample of 9,000 exploration series and reserve its complement for confirmation; neither set has been evaluated yet.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"original\",\"items\":{\"sample\":9000,\"seed\":20261104},\"origins\":6}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":37988,"cached_input_tokens":26240,"cache_write_input_tokens":0,"output_tokens":1259,"reasoning_output_tokens":668}}

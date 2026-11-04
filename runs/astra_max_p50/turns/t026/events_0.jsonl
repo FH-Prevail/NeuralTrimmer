@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7d5-8159-7a41-93e3-653afb11cda6"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"At strength four, CRPS improves 4.12% and MASE 4.85%. The main history-length groups benefit, though the small group above 80 observations shows some regression. I’ll inspect the edited activations to verify that the intended trend representation changed, then test one larger dose.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"internals\",\"model\":\"edited\",\"items\":{\"sample\":4096,\"seed\":20261104},\"origins\":6,\"capture\":{\"resid\":[17,18,19,20],\"mlp\":[17,18,19],\"attn_out\":[17,18,19]},\"positions\":\"last\"}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":979780,"cached_input_tokens":938880,"cache_write_input_tokens":0,"output_tokens":16856,"reasoning_output_tokens":5721}}

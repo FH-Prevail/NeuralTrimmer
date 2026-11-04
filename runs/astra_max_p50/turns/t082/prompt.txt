@@ -1,0 +1,45 @@
+OUTPUT of Python run 34 of at most 300:
+```
+CURRENT EDITS: ['stacked_xf.17.ff1.weight', 'stacked_xf.18.ff1.weight', 'stacked_xf.19.ff1.weight']
+MANIFEST:
+candidate combined8/8
+selected_before_confirmation True
+forward_passes_used 44
+exploration_ids length = 9000 first entries = ['0', '1', '100', '10001', '10004']
+confirmation_ids length = 9379 first entries = ['10', '10000', '10003', '10007', '10009']
+confirmation_origins length = 6 first entries = [6, 12, 18, 24, 30]
+groups {'17': [1, 244, 286, 412, 454, 706, 736, 740, 754, 850, 925, 1078, 1116, 1121, 897], '18': [160, 241, 412, 479, 662, 721, 859, 1113, 1263, 792], '19': [39, 192, 199, 499, 861, 1200, 1201, 166, 572, 635]}
+tensors {'stacked_xf.17.ff1.weight': {'sha256': '621735d7036aa0c704ac4e734fa7809455c6007aa9214bc7cd575d5ff4dfe906', 'changed_entries': 19200, 'relative_frobenius_change': 0.08301141113042831, 'columns': [1, 244, 286, 412, 454, 706, 736, 740, 754, 850, 897, 925, 1078, 1116, 1121]}, 'stacked_xf.18.ff1.weight': {'sha256': '71f6bb8399b2a7b79ff5b03917eb7c705b7d3bd224a0f9514bc2909c06647af4', 'changed_entries': 12800, 'relative_frobenius_change': 0.05438897758722305, 'columns': [160, 241, 412, 479, 662, 721, 792, 859, 1113, 1263]}, 'stacked_xf.19.ff1.weight': {'sha256': '8910b61a15c1463a5faf95a45b90d0f86c3b69cc1372a9783ad0c1c94a368127', 'changed_entries': 12800, 'relative_frobenius_change': 0.037895213812589645, 'columns': [39, 166, 192, 199, 499, 572, 635, 861, 1200, 1201]}}
+
+TOP-LEVEL FILES:
+['notes.md', 'synthetic_neuron_attribution.csv', 'stress_probe.json', 'repair_directions.npz', 'frozen_manifest.json', 'confirmation_breakdown_45.json', 'confirmation_results.json']
+
+EDIT AND VALIDATION NOTES:
+on, replaced the unused hash split with the fixed tool sample items={sample:9000,seed:20261104}; every other series is reserved for confirmation.
+Pass 5, four-neuron layer19 ablation, exploration n=9000: CRPS -0.000788 (SE .000059), -0.558%; MASE -0.029252 (SE .001289), -0.734%. 41?80 context subgroup regresses slightly. Saved candidate_l19_ablation. Next prespecified dose tests: factor 2 (stronger suppression), then factor -2 (reversed contributions), compared with original factor 1 and ablation factor 0.
+Pass 7, layer19 selected columns x2: CRPS +0.001304 (SE .000063), +0.923%; MASE +0.042771 (SE .001577), +1.074%. Opposite intervention reverses benefit, consistent with causal suppression.
+Next mechanism refinement: choose neurons in layers17?19 with emerging-trend attribution < -.08, |clean-trend attribution| < .15 and max absolute control attribution < .05, using synthetic activations only. Remove only each selected outgoing column's projection onto postnorm-scaled recorded trend direction; all orthogonal weight components preserved. No output-head or tokenizer edits.
+Selected groups: {"17": [1, 244, 286, 412, 454, 706, 736, 740, 754, 850, 925, 1078, 1116, 1121], "18": [160, 241, 412, 479, 662, 721, 859, 1113, 1263], "19": [39, 192, 199, 499, 861, 1200, 1201]}
+Pass11 projection strength1, 30 neurons in layers17?19: CRPS -0.001691 (SE .000058), -1.197%; MASE -0.055941 (SE .001424), -1.404%. All history-length and category aggregate scores improve. Saved candidate_direction_1. Next fixed strength4 tests stronger causal response.
+Pass14 same 4096 exploration internals: correlation of final residual trend-direction change with median forecast change/history SD = 0.9455.
+All categories and <=80-length groups improve; >80 has CRPS +4.22%, MASE +.362 (SE .211), n49. Saved candidate_direction_8.
+Next causal decomposition: each of layers17,18,19 alone at strength8, using identical probe and exploration windows. No further dose increases.
+Pass18 layer17 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.13795696762556486, "crps_delta": -0.0032956715909733536, "crps_se": 0.00014098185475064308, "crps_pct": -2.333175230744636, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass20 layer18 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.1396414383072901, "crps_delta": -0.0016112009092481283, "crps_se": 0.00011370330233838263, "crps_pct": -1.140651897327158, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass22 layer19 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.1349969619059977, "crps_delta": -0.006255677310540525, "crps_se": 0.0002283563405950288, "crps_pct": -4.428715346656754, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Prespecified additional-noise circuit test: neurons {17:[897],18:[792],19:[166,572,635]}, isolated strengths 1,4,8. Same recovered projection direction, original weights otherwise. Confirmation series remain untouched.
+Candidate combination: emerging-trend strength8 plus additional noise-circuit strength8, 35 neurons total in layers17?19.
+Next tests: combined synthetic response, exploration origin6, and exploration origins12 and18. Then directional placebo and reversed-direction causal controls. No further dose increases planned. All 9379 confirmation IDs remain unused.
+Pass31 combined strength8/8: {"n": 9000, "crps_ref": 0.141253, "crps_new": 0.131231, "crps_diff": -0.010021, "crps_diff_se": 0.00043, "crps_rel_change_pct": -7.094652, "mase_ref": 3.983734, "mase_new": 3.639354, "mase_diff": -0.344379, "mase_diff_se": 0.010414, "mase_rel_change_pct": -8.644636, "series_better_crps": 6257, "series_worse_crps": 2742}
+Pass32 combined strength8/8: {"n": 7435, "crps_ref": 0.126688, "crps_new": 0.120034, "crps_diff": -0.006655, "crps_diff_se": 0.000432, "crps_rel_change_pct": -5.253012, "mase_ref": 3.613107, "mase_new": 3.371707, "mase_diff": -0.2414, "mase_diff_se": 0.010742, "mase_rel_change_pct": -6.681223, "series_better_crps": 4961, "series_worse_crps": 2472}
+Pass33 combined strength8/8: {"n": 5563, "crps_ref": 0.134016, "crps_new": 0.129728, "crps_diff": -0.004288, "crps_diff_se": 0.000494, "crps_rel_change_pct": -3.199659, "mase_ref": 3.936096, "mase_new": 3.754006, "mase_diff": -0.18209, "mase_diff_se": 0.012138, "mase_rel_change_pct": -4.626155, "series_better_crps": 3694, "series_worse_crps": 1864}
+Incremental combined minus emerging-trend-only at origin6: {"n": 9000, "crps_original": 0.13207844392710985, "crps_edited": 0.13123125641763916, "crps_delta": -0.0008471875094706925, "crps_se": 5.826524663792232e-05, "mase_n": 8999, "mase_original": 3.6762534283027626, "mase_edited": 3.639354299532426, "mase_delta": -0.03689912877033633, "mase_se": 0.0019770567762651243}
+Pass30 combined synthetic effects:
+Candidate choice before confirmation: prefer full35-neuron combined8/8 over narrower23-neuron alternative, because both CRPS and MASE are better at all three exploration origins. Step overshoot and sharp-dip response remain documented limitations. Next controls use fixed random orthogonal and reversed edits; neither is a candidate.
+Orthogonal-direction control: same35 neurons and per-column edit norms as combined8/8; outgoing direction orthogonal to postnorm-scaled trend vector; fixed RNG20261105.
+Reversed-direction control: original minus the full combined8/8 weight delta, same35 neurons. Predicted stronger trend suppression and worse CRPS/MASE.
+Pass42 reversed-direction control: {"n": 9000, "crps_ref": 0.141253, "crps_new": 0.159979, "crps_diff": 0.018726, "crps_diff_se": 0.00048, "crps_rel_change_pct": 13.257081, "mase_ref": 3.983734, "mase_new": 4.604853, "mase_diff": 0.62112, "mase_diff_se": 0.012187, "mase_rel_change_pct": 15.591399, "series_better_crps": 2082, "series_worse_crps": 6917}
+Restored candidate_combined_8 after both negative controls. Remaining work: patch-boundary/long-history stress probe, exploration origin24, then freeze before held-out confirmation at origins6,12,18,24,30,36. No further score-guided weight changes planned.
+FROZEN after pass44: candidate_combined_8, 35 neurons, 44800 changed entries across three ff1 tensors. Exact hashes and series split in frozen_manifest.json. Confirmation origins6,12,18,24,30,36. No further candidate adjustments from confirmation data.
+
+```

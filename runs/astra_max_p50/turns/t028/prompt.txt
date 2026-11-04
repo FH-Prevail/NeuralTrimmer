@@ -1,0 +1,28 @@
+OUTPUT of Python run 13 of at most 300:
+```
+       pattern  original_mean  edited_mean   shift  original_slope  edited_slope  width_change
+      linear32      35.445301    35.462299  0.0170          1.0035        1.0081       -0.0677
+       onset32       8.141200    10.862400  2.7212         -0.4119       -0.1570        0.4687
+       onset16       9.426700    11.100000  1.6734          0.0721        0.2394        0.0629
+accelerating24     409.632507   418.953796  9.3213         21.3949       21.9163       -0.7719
+   trend_stops      24.159300    24.173300  0.0140         -0.0040       -0.0042        0.0025
+          step      20.158501    20.165501  0.0070          0.0213        0.0200       -0.0135
+         noise      10.222700    10.233200  0.0105         -0.1029       -0.1022       -0.0021
+  fall_onset32      92.858803    90.137604 -2.7212          0.4120        0.1570        0.4687
+
+RESIDUAL/FORECAST CHANGE CORRELATION: 0.9455
+                 representation_change  forecast_change_in_history_sd
+pattern                                                              
+flat recent                     0.6489                         0.0229
+noisy trend                     1.1100                         0.0375
+persistent fall                -0.9892                        -0.0321
+persistent rise                 3.2123                         0.0967
+reversal                        0.5106                         0.0182
+saved edit stacked_xf.17.ff1.weight: 17920 of 1638400 entries changed, relative change 0.08258
+stacked_xf.17.ff1.weight direction removal 8.0 neurons 14 relative change 0.0826
+saved edit stacked_xf.18.ff1.weight: 11520 of 1638400 entries changed, relative change 0.05433
+stacked_xf.18.ff1.weight direction removal 8.0 neurons 9 relative change 0.0543
+saved edit stacked_xf.19.ff1.weight: 8960 of 1638400 entries changed, relative change 0.03539
+stacked_xf.19.ff1.weight direction removal 8.0 neurons 7 relative change 0.0354
+
+```

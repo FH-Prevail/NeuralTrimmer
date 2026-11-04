@@ -1,0 +1,75 @@
+OUTPUT of Python run 31 of at most 300:
+```
+       pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+        onset8       4.588130       0.91055        -0.36898      -0.27502      -0.01750
+       onset16       9.426680       3.13256         0.07207       0.38621      -0.59590
+onset33_repeat      10.458120       2.72835         0.15701       0.35854      -0.24423
+       onset33      10.458120       2.72835         0.15701       0.35854      -0.24423
+       onset64      10.699260       2.25187         0.35909       0.45744      -0.55094
+       onset96      10.921220       2.13390         0.42982       0.61485      -0.62349
+        step96      19.455730       1.73437        -0.32537      -0.23400       0.13661
+       clean96      99.585358      -0.25991         0.99989       0.98608      -0.12008
+     impulse32      10.927950       0.43480        -0.32915      -0.32661       0.00747
+  dip32_offset     104.149742      -0.57207        -1.61095      -2.14453      -0.12461
+
+FROZEN TENSORS {
+  "stacked_xf.17.ff1.weight": {
+    "sha256": "621735d7036aa0c704ac4e734fa7809455c6007aa9214bc7cd575d5ff4dfe906",
+    "changed_entries": 19200,
+    "relative_frobenius_change": 0.08301141113042831,
+    "columns": [
+      1,
+      244,
+      286,
+      412,
+      454,
+      706,
+      736,
+      740,
+      754,
+      850,
+      897,
+      925,
+      1078,
+      1116,
+      1121
+    ]
+  },
+  "stacked_xf.18.ff1.weight": {
+    "sha256": "71f6bb8399b2a7b79ff5b03917eb7c705b7d3bd224a0f9514bc2909c06647af4",
+    "changed_entries": 12800,
+    "relative_frobenius_change": 0.05438897758722305,
+    "columns": [
+      160,
+      241,
+      412,
+      479,
+      662,
+      721,
+      792,
+      859,
+      1113,
+      1263
+    ]
+  },
+  "stacked_xf.19.ff1.weight": {
+    "sha256": "8910b61a15c1463a5faf95a45b90d0f86c3b69cc1372a9783ad0c1c94a368127",
+    "changed_entries": 12800,
+    "relative_frobenius_change": 0.037895213812589645,
+    "columns": [
+      39,
+      166,
+      192,
+      199,
+      499,
+      572,
+      635,
+      861,
+      1200,
+      1201
+    ]
+  }
+}
+RESERVED CONFIRMATION SERIES 9379
+
+```

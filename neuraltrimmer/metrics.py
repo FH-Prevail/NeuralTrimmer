@@ -4,6 +4,8 @@ CRPS here is GIFT-Eval's "mean_weighted_sum_quantile_loss": for each quantile le
     sum_{series,t} 2*|(y - f_q) * (1{y <= f_q} - q)|  /  sum_{series,t} |y|
 averaged over q = 0.1 ... 0.9.  MASE is the mean over series and steps of |y - median| / seasonal_error,
 with seasonal_error = mean |x_t - x_{t-m}| over the input history (m = 1 for yearly data).
+WAPE is GIFT-Eval's "ND[0.5]": sum |y - median| / sum |y| over all series and steps, i.e. the q = 0.5 term of the
+CRPS sum (point accuracy only, series weighted by size).
 """
 from __future__ import annotations
 
@@ -45,6 +47,7 @@ def summarize(ps: dict[str, np.ndarray]) -> dict[str, float]:
     return {
         "crps": float(ps["ql_sum"].sum() / ps["abs_y"].sum()),
         "mase": float(np.mean(ps["mase"][ok])),
+        "wape": float(ps["ae_sum"].sum() / ps["abs_y"].sum()),
         "n": int(len(ps["ql_sum"])),
     }
 
@@ -75,6 +78,10 @@ def paired(ps_new: dict, ps_ref: dict) -> dict[str, float]:
         "mase_diff": float(dm.mean()),
         "mase_diff_se": float(dm.std(ddof=1) / np.sqrt(ok.sum())) if ok.sum() > 1 else float("nan"),
         "mase_rel_change_pct": float(100 * dm.mean() / mase_ref),
+        "wape_ref": float(ps_ref["ae_sum"].sum() / s),
+        "wape_new": float(ps_new["ae_sum"].sum() / s),
+        "wape_diff_se": float(np.sqrt(n) * (ps_new["ae_sum"] - ps_ref["ae_sum"]).std(ddof=1) / s) if n > 1 else float("nan"),
+        "wape_rel_change_pct": float(100 * (ps_new["ae_sum"].sum() / ps_ref["ae_sum"].sum() - 1)),
         "series_better_crps": int((d < 0).sum()),
         "series_worse_crps": int((d > 0).sum()),
     }

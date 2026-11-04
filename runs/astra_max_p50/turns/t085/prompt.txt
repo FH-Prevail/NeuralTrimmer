@@ -1,0 +1,6 @@
+OUTPUT of Python run 36 of at most 300:
+```
+SE CONSISTENCY: {'previous': 0.0004007685090995311, 'fixed_denominator': 0.0004093091241064436, 'ratio_influence': 0.0004007685090995311}
+RESERVED-SERIES RESULT {"pass": 48, "origin": 24, "n": 3778, "crps_original": 0.12153561116948963, "crps_edited": 0.11796520918505454, "crps_delta": -0.003570401984435094, "crps_se": 0.0005971468805566792, "crps_ratio_se": 0.0005958491295761726, "crps_pct": -2.9377414159344024, "mase_n": 3776, "mase_original": 3.188182153275663, "mase_edited": 3.023033254448455, "mase_delta": -0.1651488988272075, "mase_se": 0.014056907021722196, "crps_better": 2376, "crps_worse": 1400, "mase_pct": -5.18003335090271}
+
+```

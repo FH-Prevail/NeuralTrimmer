@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7e7-3d31-7b91-93b8-62840da033df"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The frozen repair improves emerging-trend extrapolation across the tested context lengths, while the level-step and sharp-dip limitations remain.\n\nI’ll now run the nearest six-year backtest on all practice series, then extract the untouched 9,379-series confirmation set for the primary result.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":\"all\",\"origins\":6}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":1738882,"cached_input_tokens":1680128,"cache_write_input_tokens":0,"output_tokens":22936,"reasoning_output_tokens":8142}}

@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7e7-3d31-7b91-93b8-62840da033df"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The reserved-series result confirms the repair: CRPS improves by 6.31% and MASE by 7.85%, about 22 and 30 paired standard errors respectively. Both scores improve in every category, and 69.4% of series have lower CRPS.\n\nI’ll now check the prespecified earlier origins, keeping the weights fixed.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":\"all\",\"origins\":12}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":1899016,"cached_input_tokens":1837440,"cache_write_input_tokens":0,"output_tokens":24381,"reasoning_output_tokens":8613}}

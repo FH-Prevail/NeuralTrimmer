@@ -1,0 +1,41 @@
+OUTPUT of Python run 38 of at most 300:
+```
+ORIGIN-6 RESERVED-SERIES BREAKDOWN:
+      group    n  crps_pct  crps_delta  crps_se   mase_pct  mase_delta  mase_se
+Demographic  463 -3.461969   -0.002832 0.000655  -3.438742   -0.082217 0.026168
+    Finance 2655 -6.646833   -0.009823 0.000830  -7.605750   -0.324716 0.020865
+   Industry 1473 -4.059431   -0.005998 0.001047  -5.580798   -0.206560 0.022853
+      Macro 1620 -4.922560   -0.007348 0.000919  -6.133424   -0.244337 0.022592
+      Micro 2704 -9.015410   -0.010764 0.000707 -11.393560   -0.439353 0.019438
+      Other  464 -4.975343   -0.007469 0.001590  -4.413214   -0.160328 0.051204
+ length<=20 4106 -4.503670   -0.007275 0.000407  -5.300668   -0.208642 0.007953
+length21-40 4116 -8.927143   -0.011316 0.000727 -11.156930   -0.445196 0.017565
+length41-80 1105 -4.064438   -0.004357 0.001113  -4.931715   -0.161759 0.044323
+  length>80   52  1.546783    0.000827 0.002154   2.070741    0.099571 0.321690
+
+CAUSAL TESTS ON EXPLORATION SERIES:
+ pass                         intervention    n  crps_pct  crps_delta  crps_se  mase_pct  mase_delta  mase_se
+   11       30-neuron direction strength 1 9000 -1.197260   -0.001691 0.000055 -1.404224   -0.055941 0.001424
+   13       30-neuron direction strength 4 9000 -4.122215   -0.005823 0.000213 -4.845440   -0.193029 0.005273
+   16       30-neuron direction strength 8 9000 -6.494884   -0.009174 0.000392 -7.718391   -0.307480 0.009479
+   31               35-neuron final repair 9000 -7.094652   -0.010021 0.000418 -8.644636   -0.344379 0.010414
+   40 Matched orthogonal-direction control 9000  1.771387    0.002502 0.000103  1.557893    0.062062 0.002328
+   42            Reversed repair direction 9000 13.257081    0.018726 0.000442 15.591399    0.621120 0.012187
+
+DIRECTION ARTIFACT FIELDS: [('residual_direction', (1280,)), ('layer_17', (1280,)), ('layer_18', (1280,)), ('layer_19', (1280,))]
+
+DIRECTION CONSTRUCTION NOTES:
+Next mechanism refinement: choose neurons in layers17?19 with emerging-trend attribution < -.08, |clean-trend attribution| < .15 and max absolute control attribution < .05, using synthetic activations only. Remove only each selected outgoing column's projection onto postnorm-scaled recorded trend direction; all orthogonal weight components preserved. No output-head or tokenizer edits.
+Selected groups: {"17": [1, 244, 286, 412, 454, 706, 736, 740, 754, 850, 925, 1078, 1116, 1121], "18": [160, 241, 412, 479, 662, 721, 859, 1113, 1263], "19": [39, 192, 199, 499, 861, 1200, 1201]}
+Pass11 projection strength1, 30 neurons in layers17?19: CRPS -0.001691 (SE .000058), -1.197%; MASE -0.055941 (SE .001424), -1.404%. All history-length and category aggregate scores improve. Saved candidate_direction_1. Next fixed strength4 tests stronger causal response.
+Pass10 synthetic projection strength1:
+       pattern  original_mean  edited_mean   shift  original_slope  edited_slope  width_change
+      linear32      35.445301    35.450001  0.0047          1.0035        1.0047       -0.0166
+       onset32       8.141200     8.732600  0.5914         -0.4119       -0.3770        0.2003
+       onset16       9.426700     9.843300  0.4166          0.0721        0.1127        0.0786
+accelerating24     409.632507   411.978485  2.3461         21.3949       21.5138       -0.1602
+   trend_stops      24.159300 
+
+FINAL WEIGHT HASHES: all match the pre-confirmation freeze.
+
+```

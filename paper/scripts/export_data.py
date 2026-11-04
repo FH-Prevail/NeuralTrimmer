@@ -33,7 +33,19 @@ PASS_LABELS = {
         44: ("knockout", "zero 30 gate neurons (original weights)"),
         45: ("knockout", "zero 10 control neurons (original weights)"),
     },
-    "astra": {},   # filled in after the run
+    "astra": {
+        5: ("candidate", "zero 4 layer-19 neurons"), 9: ("candidate", "4 layer-19 neurons x(-2)"),
+        11: ("candidate", "30 neurons L17-19, strength 1"), 13: ("candidate", "strength 4"),
+        16: ("candidate", "strength 8"), 31: ("candidate", "35 neurons, strength 8 (final)"),
+        37: ("candidate", "narrower 23 neurons"), 7: ("dose", "4 layer-19 neurons x2"),
+        18: ("ablation", "layer 17 only"), 20: ("ablation", "layer 18 only"), 22: ("ablation", "layer 19 only"),
+        25: ("ablation", "noise neurons only, strength 1"), 27: ("ablation", "noise neurons only, strength 4"),
+        29: ("ablation", "noise neurons only, strength 8"),
+        40: ("control", "orthogonal direction, norm-matched"), 42: ("control", "reversed direction"),
+        45: ("confirmation", "all series, origin 6; reserved subset scored offline"), 46: ("confirmation", "all series, origin 12; reserved subset scored offline"),
+        47: ("confirmation", "all series, origin 18; reserved subset scored offline"), 48: ("confirmation", "all series, origin 24; reserved subset scored offline"),
+        49: ("confirmation", "all series, origin 30; reserved subset scored offline"), 50: ("confirmation", "all series, origin 36; reserved subset scored offline"),
+    },
 }
 
 
@@ -69,7 +81,7 @@ def sealed_tables():
     pd.DataFrame(cats).to_csv(DATA / "sealed_by_category.csv", index=False)
 
     lb = _load(ROOT / "data/leaderboard_m4_yearly.json")
-    board = [{"model": m, "crps": v["crps"], "mase": v["mase"], "source": "GIFT-Eval leaderboard"}
+    board = [{"model": m, "crps": v["crps"], "mase": v["mase"], "wape": v.get("wape"), "source": "GIFT-Eval leaderboard"}
              for m, v in lb["models"].items()]
     for r in rows[1:]:
         board.append({"model": f"TimesFM 2.5 + {r['label']}", "crps": r["crps"], "mase": r["mase"], "source": "this paper"})

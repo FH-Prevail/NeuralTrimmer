@@ -1,0 +1,21 @@
+OUTPUT of Python run 24 of at most 300:
+```
+     pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+     clean16      39.424610       0.26337         0.92340       0.94426      -0.29019
+     noisy16      38.901669       0.57684         0.66654       0.68238      -0.49414
+     clean32      35.445320       0.34662         1.00353       1.02991      -0.36348
+     noisy32      36.143879       0.80090         0.68413       0.73877      -0.29624
+flat_noise16      10.315380       0.01511        -0.28534      -0.28514      -0.01295
+     onset32       8.141200       4.75803        -0.41195       0.12520      -0.36137
+fall_onset32      91.858803      -4.75802         0.41195      -0.12520      -0.36137
+ trend_stops      24.159260      -0.00061        -0.00404      -0.00391      -0.01413
+        step      20.277889       1.50113         0.03410       0.09345      -0.38909
+    last_dip       4.149720      -0.56003        -1.61095      -2.13424      -0.43308
+
+INCREMENTAL COMBINED MINUS EMERGING-TREND ONLY {"n": 9000, "crps_original": 0.13207844392710985, "crps_edited": 0.13123125641763916, "crps_delta": -0.0008471875094706925, "crps_se": 5.826524663792232e-05, "mase_n": 8999, "mase_original": 3.6762534283027626, "mase_edited": 3.639354299532426, "mase_delta": -0.03689912877033633, "mase_se": 0.0019770567762651243}
+layer 17 min abs post_ff scale 0.45716866850852966
+layer 18 min abs post_ff scale 0.5357656478881836
+layer 19 min abs post_ff scale 0.12059034407138824
+Recovered residual-direction absolute cosines: [1.0, 1.0]
+
+```

@@ -1,0 +1,8 @@
+=== 20:17:11 uv run python -m neuraltrimmer.evaluate --run runs/astra_max_p50
+original : CRPS 0.12711  MASE 3.5746   (leaderboard TimesFM-2.5: CRPS 0.12711  MASE 3.5746)
+edited   : CRPS 0.12235  MASE 3.5038
+change   : CRPS -3.74% (diff -0.00476 +- 0.00035)   MASE -1.98% (diff -0.0708 +- 0.0094)
+  practice n=18379  CRPS -3.75%  MASE -2.04%
+  unseen   n= 4595  CRPS -3.72%  MASE -1.73%
+written runs/astra_max_p50/eval/sealed.json
+=== 20:18:12 exit 0

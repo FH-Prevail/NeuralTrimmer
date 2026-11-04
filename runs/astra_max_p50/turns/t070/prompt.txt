@@ -1,0 +1,18 @@
+OUTPUT of Python run 29 of at most 300:
+```
+     pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+     clean16      39.424610      -0.05268         0.92340       0.90872      -0.56373
+     noisy16      38.901669      -0.10538         0.66654       0.60206      -0.60804
+     clean32      35.445320      -0.05586         1.00353       0.99348       0.02965
+     noisy32      36.143879      -0.14198         0.68413       0.67657      -0.55992
+flat_noise16      10.315380       0.00104        -0.28534      -0.28549       0.00057
+     onset32       8.141200       0.40562        -0.41195      -0.21866      -0.09738
+fall_onset32      91.858803      -0.40562         0.41195       0.21866      -0.09738
+ trend_stops      24.159260       0.03168        -0.00404      -0.00411      -0.00128
+        step      20.277889      -0.05382         0.03410       0.03968       0.07739
+    last_dip       4.149720       0.26787        -1.61095      -1.66390       0.38139
+saved edit stacked_xf.17.ff1.weight: 19200 of 1638400 entries changed, relative change 0.08301
+saved edit stacked_xf.18.ff1.weight: 12800 of 1638400 entries changed, relative change 0.05439
+saved edit stacked_xf.19.ff1.weight: 12800 of 1638400 entries changed, relative change 0.0379
+
+```

@@ -1,0 +1,82 @@
+RESULT of forward pass 1 of 50 (49 left):
+```
+{
+ "type": "forecast",
+ "windows": 9000,
+ "skipped_too_short": 0,
+ "edited_tensors": [],
+ "models": {
+  "original": {
+   "crps": 0.14125,
+   "mase": 3.98373,
+   "n": 9000,
+   "median_bias_in_scale_units_mean": -2.93625,
+   "median_bias_in_scale_units_median": -2.17837,
+   "coverage_10_90": 0.52093,
+   "mean_width_10_90_in_scale_units": 5.84326,
+   "forecast_slope_over_recent_slope_median": 0.25385,
+   "actual_slope_over_recent_slope_median": 1.04333,
+   "share_median_below_actual": 0.73169,
+   "windows_with_zero_scale": 1
+  }
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "crps": 0.08178532743049499,
+    "mase": 2.502843907306647,
+    "n": 416
+   },
+   "Finance": {
+    "crps": 0.15304571113626192,
+    "mase": 4.4827660723798335,
+    "n": 2550
+   },
+   "Industry": {
+    "crps": 0.16026530479501716,
+    "mase": 3.7707256160976663,
+    "n": 1479
+   },
+   "Macro": {
+    "crps": 0.14883734705215926,
+    "mase": 3.978612153979198,
+    "n": 1515
+   },
+   "Micro": {
+    "crps": 0.11821454500620104,
+    "mase": 3.893538082269865,
+    "n": 2542
+   },
+   "Other": {
+    "crps": 0.15235829786989136,
+    "mase": 3.7776419630445472,
+    "n": 497
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "crps": 0.13133675227494848,
+    "mase": 4.1084794149149095,
+    "n": 3958
+   },
+   "41-80": {
+    "crps": 0.11970986236191997,
+    "mase": 3.3922030278446758,
+    "n": 1010
+   },
+   "<=20": {
+    "crps": 0.16085304734913583,
+    "mase": 4.000964626769627,
+    "n": 3983
+   },
+   ">80": {
+    "crps": 0.06636903207513009,
+    "mase": 4.69980931592607,
+    "n": 49
+   }
+  }
+ },
+ "seconds": 12.6,
+ "files": "/work/fwd_1/"
+}
+```

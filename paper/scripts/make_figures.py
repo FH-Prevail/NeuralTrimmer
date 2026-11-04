@@ -38,7 +38,8 @@ EDITORS = [k for k, *_ in METHODS[1:]]
 AGENT_SHORT = {   # labels of the Sonnet agent's candidate edits on the trajectory plot
     "v1: neuron pair, min-norm write": "v1", "v2: natural write direction": "v2",
     "v3a: feedback law (input features)": "v3a", "v3b-1: + hidden-state readout": "v3b",
-    "v3c: 6 pairs (failed)": "v3c", "v4b: label-informed ridge": "v4b", "v5: strength 0.7 (final)": "final"}
+    "v3c: 6 pairs (failed)": "v3c", "v4b: label-informed ridge": "v4b", "v5: strength 0.7 (final)": "final",
+    "35 neurons, strength 8 (final)": "final"}
 
 
 def save(fig, name):
@@ -92,7 +93,6 @@ def panel_trajectory(ax):
     ax.set_xlabel("forward pass (budget 50)")
     ax.set_ylabel("CRPS change (%)")
     ax.set_title("(a) tested edits on practice windows")
-    ax.legend(loc="upper right")
 
 
 def panel_origins(ax, w, fc):
@@ -107,7 +107,6 @@ def panel_origins(ax, w, fc):
     ax.set_xlabel("window ends $k$ years before the series end")
     ax.set_ylabel("CRPS change (%)")
     ax.set_title("(b) submitted edits by forecast window")
-    ax.legend(loc="best", fontsize=6.3)
 
 
 def fig_practice(w, fc):
@@ -115,9 +114,14 @@ def fig_practice(w, fc):
     fig, axes = plt.subplots(1, 2 if have_raw else 1, figsize=(TW, 2.05) if have_raw else (TW * 0.55, 2.05))
     axes = np.atleast_1d(axes)
     panel_trajectory(axes[0])
+    keys = ["sonnet", "astra"]
     if have_raw:
         panel_origins(axes[1], w, fc)
-    fig.tight_layout(w_pad=1.2)
+        keys = present(EDITORS, fc)
+    handles = [plt.Line2D([], [], color=COLOR[k], marker="o", ms=3, lw=1.2, label=SHORT[k]) for k in keys]
+    handles.append(plt.Line2D([], [], color=INK, lw=0.9, ls=(0, (4, 2)), label="agent edit on the sealed test"))
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), bbox_to_anchor=(0.5, -0.06), fontsize=6.3)
+    fig.tight_layout(w_pad=1.2, rect=(0, 0.05, 1, 1))
     save(fig, "fig_practice")
 
 
@@ -208,6 +212,9 @@ def fig_behaviour(w, fc):
         f = ((med - last[:, None]) / steps).mean(1)
         stats[k] = (np.nanmedian(np.where(has, f / rs, np.nan)), ((y >= q[..., 0]) & (y <= q[..., 8])).mean(),
                     (med < y).mean())
+    pd.DataFrame([{"method": k, "trend_carried": v[0], "coverage_10_90": v[1], "share_median_below_actual": v[2],
+                   "actual_trend_carried": actual} for k, v in stats.items()]).to_csv(DATA / "behaviour_sealed.csv",
+                                                                                     index=False)
     fig = plt.figure(figsize=(TW, 3.7))
     gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.05], hspace=0.7, wspace=0.32)
     titles = [f"(a) trend carried forward\n(dashed: actual, {actual:.2f})", "(b) 10-90 % coverage\n(dashed: nominal, 0.80)",
@@ -330,8 +337,12 @@ def tables_from_raw(w, fc):
         for p in parts:
             ps = series_metrics(w, fc[k][p], p)
             s = metrics.summarize(ps)
+            pr = metrics.paired(ps, ref[p])
             rows.append({"method": k, "windows": p, "n": s["n"], "crps": s["crps"], "mase": s["mase"],
-                         "crps_change_pct": crps_change(ps, ref[p])})
+                         "wape": s["wape"], "crps_change_pct": crps_change(ps, ref[p]),
+                         "crps_se_pct": 100 * pr["crps_diff_se"] / pr["crps_ref"],
+                         "mase_change_pct": pr["mase_rel_change_pct"], "wape_change_pct": pr["wape_rel_change_pct"],
+                         "wape_se_pct": 100 * pr["wape_diff_se"] / pr["wape_ref"]})
     pd.DataFrame(rows).to_csv(DATA / "raw_metrics_by_origin.csv", index=False)
 
 

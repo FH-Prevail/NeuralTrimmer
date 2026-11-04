@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7e7-3d31-7b91-93b8-62840da033df"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The narrower edit reduces the step overshoot from 1.50 to 0.58 units and reverses the adverse mean shift on the dip example. It also weakens the desired onset correction. I’ll compare both earlier periods to see whether that loss of useful correction is consistent.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":{\"sample\":9000,\"seed\":20261104},\"origins\":[12,18]}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":991468,"cached_input_tokens":945920,"cache_write_input_tokens":0,"output_tokens":15421,"reasoning_output_tokens":5434}}

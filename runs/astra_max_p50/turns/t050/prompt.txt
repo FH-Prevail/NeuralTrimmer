@@ -1,0 +1,19 @@
+OUTPUT of Python run 22 of at most 300:
+```
+     pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+     clean16      39.424610       0.11846         0.92340       0.92885      -0.09591
+     noisy16      38.901669       0.15117         0.66654       0.66639      -0.00524
+     clean32      35.445320       0.16842         1.00353       1.01256      -0.11358
+     noisy32      36.143879       0.24264         0.68413       0.69636      -0.13994
+flat_noise16      10.315380      -0.00419        -0.28534      -0.28543       0.00016
+     onset32       8.141200      -0.02455        -0.41195      -0.41103      -0.00518
+fall_onset32      91.858803       0.02455         0.41195       0.41103      -0.00518
+ trend_stops      24.159260      -0.01522        -0.00404      -0.00396      -0.01037
+        step      20.277889      -0.02071         0.03410       0.03409      -0.00479
+    last_dip       4.149720       0.02301        -1.61095      -1.61929       0.00630
+saved edit stacked_xf.17.ff1.weight: 1280 of 1638400 entries changed, relative change 0.008453
+saved edit stacked_xf.18.ff1.weight: 1280 of 1638400 entries changed, relative change 0.002485
+saved edit stacked_xf.19.ff1.weight: 3840 of 1638400 entries changed, relative change 0.01355
+active strengths 0.0 8 tensors ['stacked_xf.17.ff1.weight', 'stacked_xf.18.ff1.weight', 'stacked_xf.19.ff1.weight']
+
+```

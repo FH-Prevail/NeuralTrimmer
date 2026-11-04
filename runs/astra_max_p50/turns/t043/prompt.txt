@@ -1,0 +1,225 @@
+OUTPUT of Python run 19 of at most 300:
+```
+SPLIT 9000 9379
+PASS 5 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1404645 MASE 3.9837336 3.9544816 delta -0.0292519 SE 0.0012885
+PASS 9 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1402279 MASE 3.9837336 3.9349265 delta -0.048807 SE 0.0036113
+PASS 11 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1395615 MASE 3.9837336 3.927793 delta -0.0559405 SE 0.0014241
+PASS 13 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1354299 MASE 3.9837336 3.7907041 delta -0.1930294 SE 0.005273
+PASS 16 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1320784 MASE 3.9837336 3.6762534 delta -0.3074801 SE 0.0094789
+PASS 18 valid 8999 excluded ['12140'] CRPS 0.1412526 0.137957 MASE 3.9837336 3.861928 delta -0.1218055 SE 0.0036054
+PASS 20 valid 8999 excluded ['12140'] CRPS 0.1412526 0.1396414 MASE 3.9837336 3.9326779 delta -0.0510557 SE 0.0027703
+PASS 22 valid 8999 excluded ['12140'] CRPS 0.1412526 0.134997 MASE 3.9837336 3.7854327 delta -0.1983008 SE 0.0056603
+
+PASS 16 SUMMARY {
+ "type": "forecast",
+ "windows": 9000,
+ "skipped_too_short": 0,
+ "edited_tensors": [
+  "stacked_xf.17.ff1.weight",
+  "stacked_xf.18.ff1.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.14125,
+   "mase": 3.98373,
+   "n": 9000,
+   "median_bias_in_scale_units_mean": -2.93625,
+   "median_bias_in_scale_units_median": -2.17837,
+   "coverage_10_90": 0.52093,
+   "mean_width_10_90_in_scale_units": 5.84326,
+   "forecast_slope_over_recent_slope_median": 0.25385,
+   "actual_slope_over_recent_slope_median": 1.04333,
+   "share_median_below_actual": 0.73169,
+   "windows_with_zero_scale": 1
+  },
+  "edited": {
+   "crps": 0.13208,
+   "mase": 3.67625,
+   "n": 9000,
+   "median_bias_in_scale_units_mean": -2.26297,
+   "median_bias_in_scale_units_median": -1.59104,
+   "coverage_10_90": 0.53739,
+   "mean_width_10_90_in_scale_units": 5.68211,
+   "forecast_slope_over_recent_slope_median": 0.44407,
+   "actual_slope_over_recent_slope_median": 1.04333,
+   "share_median_below_actual": 0.66204,
+   "windows_with_zero_scale": 1
+  }
+ },
+ "paired_edited_minus_original": {
+  "n": 9000,
+  "crps_ref": 0.141253,
+  "crps_new": 0.132078,
+  "crps_diff": -0.009174,
+  "crps_diff_se": 0.000403,
+  "crps_rel_change_pct": -6.494884,
+  "mase_ref": 3.983734,
+  "mase_new": 3.676253,
+  "mase_diff": -0.30748,
+  "mase_diff_se": 0.009479,
+  "mase_rel_change_pct": -7.718391,
+  "series_better_crps": 6206,
+  "series_worse_crps": 2793
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "n": 416,
+    "crps_ref": 0.08179,
+    "crps_new": 0.07887,
+    "crps_rel_change_pct": -3.56627,
+    "crps_diff_se": 0.00089,
+    "mase_ref": 2.50284,
+    "mase_new": 2.42549,
+    "mase_diff": -0.07735,
+    "mase_diff_se": 0.02491
+   },
+   "Finance": {
+    "n": 2550,
+    "crps_ref": 0.15305,
+    "crps_new": 0.14259,
+    "crps_rel_change_pct": -6.83202,
+    "crps_diff_se": 0.00073,
+    "mase_ref": 4.48277,
+    "mase_new": 4.13948,
+    "mase_diff": -0.34329,
+    "mase_diff_se": 0.02006
+   },
+   "Industry": {
+    "n": 1479,
+    "crps_ref": 0.16027,
+    "crps_new": 0.15351,
+    "crps_rel_change_pct": -4.21365,
+    "crps_diff_se": 0.00118,
+    "mase_ref": 3.77073,
+    "mase_new": 3.58252,
+    "mase_diff": -0.1882,
+    "mase_diff_se": 0.02103
+   },
+   "Macro": {
+    "n": 1515,
+    "crps_ref": 0.14884,
+    "crps_new": 0.14053,
+    "crps_rel_change_pct": -5.58102,
+    "crps_diff_se": 0.00105,
+    "mase_ref": 3.97861,
+    "mase_new": 3.68772,
+    "mase_diff": -0.2909,
+    "mase_diff_se": 0.02172
+   },
+   "Micro": {
+    "n": 2542,
+    "crps_ref": 0.11821,
+    "crps_new": 0.10735,
+    "crps_rel_change_pct": -9.19372,
+    "crps_diff_se": 0.00071,
+    "mase_ref": 3.89354,
+    "mase_new": 3.48368,
+    "mase_diff": -0.40986,
+    "mase_diff_se": 0.01814
+   },
+   "Other": {
+    "n": 497,
+    "crps_ref": 0.15236,
+    "crps_new": 0.14429,
+    "crps_rel_change_pct": -5.29314,
+    "crps_diff_se": 0.00147,
+    "mase_ref": 3.77764,
+    "mase_new": 3.57684,
+    "mase_diff": -0.20081,
+    "mase_diff_se": 0.03482
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "n": 3958,
+    "crps_ref": 0.13134,
+    "crps_new": 0.11922,
+    "crps_rel_change_pct": -9.22707,
+    "crps_diff_se": 0.00066,
+    "mase_ref": 4.10848,
+    "mase_new": 3.66073,
+    "mase_diff": -0.44775,
+    "mase_diff_se": 0.0168
+   },
+   "41-80": {
+    "n": 1010,
+    "crps_ref": 0.11971,
+    "crps_new": 0.11376,
+    "crps_rel_change_pct": -4.9743,
+    "crps_diff_se": 0.0016,
+    "mase_ref": 3.3922,
+    "mase_new": 3.15907,
+    "mase_diff": -0.23314,
+    "mase_diff_se": 0.04098
+   },
+   "<=20": {
+    "n": 3983,
+    "crps_ref": 0.16085,
+    "crps_new": 0.15377,
+    "crps_rel_change_pct": -4.40239,
+    "crps_diff_se": 0.00042,
+    "mase_ref": 4.00096,
+    "mase_new": 3.8058,
+    "mase_diff": -0.19516,
+    "mase_diff_se": 0.00748
+   },
+   ">80": {
+    "n": 49,
+    "crps_ref": 0.06637,
+    "crps_new": 0.06917,
+    "crps_rel_change_pct": 4.22096,
+    "crps_diff_se": 0.00125,
+    "mase_ref": 4.69981,
+    "mase_new": 5.06216,
+    "mase_diff": 0.36235,
+    "mase_d
+... [5769 characters cut] ...
+6', '3657', '3665', '3669', '3683', '3684', '3706', '3708', '3711', '3713', '3718', '3723', '3730', '3732', '3746', '3748', '3752', '3756', '3758', '3764', '3786', '3794', '3798', '3803', '3815', '3821', '3824', '3828', '3831', '3836', '3839', '3851', '3858', '3865', '3866', '3870', '3876', '3879', '3883', '3888', '3898', '3901', '3911', '3920', '3929', '3931', '3938', '3939', '3947', '3950', '3953', '395
+resid_19.npy (4096, 2, 1280) float32
+resid_20.npy (4096, 2, 1280) float32
+mlp_19.npy (4096, 2, 1280) float32
+attn_out_19.npy (4096, 2, 1280) float32
+forecast_q.npy (4096, 6, 9) float32
+
+META 23 {'item_id': ['custom_0', 'custom_1', 'custom_2', 'custom_3', 'custom_4', 'custom_5', 'custom_6', 'custom_7', 'custom_8', 'custom_9', 'custom_10', 'custom_11'], 'origin': [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 'category': ['custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom', 'custom'], 'context_length': [32, 32, 32, 32, 16, 16, 24, 32, 32, 32, 32, 32]}
+resid_19.npy (12, 2, 1280) float32
+resid_20.npy (12, 2, 1280) float32
+mlp_19.npy (12, 2, 1280) float32
+attn_out_19.npy (12, 2, 1280) float32
+forecast_q.npy (12, 6, 9) float32
+
+NOTE TAIL
+01    20.159599  0.0011          0.0213        0.0209       -0.0036
+         noise      10.222700    10.225300  0.0026         -0.1029       -0.1027       -0.0005
+  fall_onset32      92.858803    92.267403 -0.5914          0.4120        0.3770        0.2003
+Pass13 projection strength4: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.13542990130735458, "crps_delta": -0.0058227379091836395, "crps_se": 0.00021256296368810378, "crps_pct": -4.1222153026517745, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass14 same 4096 exploration internals: correlation of final residual trend-direction change with median forecast change/history SD = 0.9455.
+                 representation_change  forecast_change_in_history_sd
+pattern                                                              
+flat recent                     0.6489                         0.0229
+noisy trend                     1.1100                         0.0375
+persistent fall                -0.9892                        -0.0321
+persistent rise                 3.2123                         0.0967
+reversal                        0.5106                         0.0182
+Pass16 projection strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.13207844392710985, "crps_delta": -0.009174195289428366, "crps_se": 0.00039219546414608357, "crps_pct": -6.494884159555037, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+All categories and <=80-length groups improve; >80 has CRPS +4.22%, MASE +.362 (SE .211), n49. Saved candidate_direction_8.
+Pass15 synthetic strength8:
+       pattern  original_mean  edited_mean   shift  original_slope  edited_slope  width_change
+      linear32      35.445301    35.474899  0.0296          1.0035        1.0124       -0.1386
+       onset32       8.141200    12.840000  4.6988         -0.4119        0.1168       -0.3325
+       onset16       9.426700    12.391100  2.9645          0.0721        0.3754       -0.5401
+accelerating24     409.632507   427.730011 18.0975         21.3949       22.4554       -1.9870
+   trend_stops      24.159300    24.182899  0.0236         -0.0040       -0.0043        0.0055
+          step      20.158501    20.179399  0.0209          0.0213        0.0188       -0.0258
+         noise      10.222700    10.243800  0.0211         -0.1029       -0.1015       -0.0044
+  fall_onset32      92.858803    88.160004 -4.6988          0.4120       -0.1168       -0.3325
+Next causal decomposition: each of layers17,18,19 alone at strength8, using identical probe and exploration windows. No further dose increases.
+Pass18 layer17 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.13795696762556486, "crps_delta": -0.0032956715909733536, "crps_se": 0.00014098185475064308, "crps_pct": -2.333175230744636, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass20 layer18 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.1396414383072901, "crps_delta": -0.0016112009092481283, "crps_se": 0.00011370330233838263, "crps_pct": -1.140651897327158, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass22 layer19 only, direction strength8: {"n": 9000, "crps_original": 0.14125263921653822, "crps_edited": 0.1349969619059977, "crps_delta": -0.006255677310540525, "crps_se": 0.0002283563405950288, "crps_pct": -4.428715346656754, "mase_original": NaN, "mase_edited": NaN, "mase_delta": NaN, "mase_se": NaN, "mase_pct": NaN}
+Pass23 synthetic noisy-trend/control internals collected; additional circuit selection uses synthetic context contrasts only, excluding existing neurons.
+
+
+```

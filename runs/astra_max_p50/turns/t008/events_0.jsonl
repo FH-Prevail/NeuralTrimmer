@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7d5-8159-7a41-93e3-653afb11cda6"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"The emerging trend builds a positive trend representation through layer 16, then the last three MLPs strongly suppress it. Those same layers reinforce an established linear trend. Accelerating practice series also have the largest errors, so I’ll inspect these late-layer neurons on 4,096 exploration series.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"internals\",\"model\":\"original\",\"items\":{\"sample\":4096,\"seed\":20261104},\"origins\":6,\"capture\":{\"resid\":[16,17,18,19,20],\"mlp\":[16,17,18,19],\"attn_out\":[16,17,18,19],\"heads\":true},\"positions\":\"last\"}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":183966,"cached_input_tokens":160640,"cache_write_input_tokens":0,"output_tokens":7812,"reasoning_output_tokens":2831}}

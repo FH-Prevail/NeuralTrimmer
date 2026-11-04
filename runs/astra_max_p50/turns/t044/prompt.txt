@@ -1,0 +1,14 @@
+OUTPUT of Python run 20 of at most 300:
+```
+layer 17 projection recovery relative error 0.0
+layer 18 projection recovery relative error 0.0
+layer 19 projection recovery relative error 1e-06
+saved edit stacked_xf.17.ff1.weight: 1280 of 1638400 entries changed, relative change 0.001057
+saved edit stacked_xf.18.ff1.weight: 1280 of 1638400 entries changed, relative change 0.0003107
+saved edit stacked_xf.19.ff1.weight: 3840 of 1638400 entries changed, relative change 0.001693
+active strengths 0.0 1 tensors ['stacked_xf.17.ff1.weight', 'stacked_xf.18.ff1.weight', 'stacked_xf.19.ff1.weight']
+layer 17 changed columns [897] tensor norm change % 0.1057
+layer 18 changed columns [792] tensor norm change % 0.0311
+layer 19 changed columns [166, 572, 635] tensor norm change % 0.1693
+
+```

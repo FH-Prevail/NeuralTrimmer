@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7e7-3d31-7b91-93b8-62840da033df"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"I’ll complete the reversed-direction test on the same exploration windows. This provides a direct sign check on the proposed causal mechanism.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":{\"sample\":9000,\"seed\":20261104},\"origins\":6}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":1374848,"cached_input_tokens":1323136,"cache_write_input_tokens":0,"output_tokens":18196,"reasoning_output_tokens":5940}}

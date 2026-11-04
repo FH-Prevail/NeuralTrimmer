@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"01a1a7f9-8907-7c73-8c83-82030cbb2a3f"}
+{"type":"item.completed","item":{"id":"item_0","type":"error","message":"Code Mode is unavailable because code-mode host is disabled. Code mode will fail closed; enable `features.code_mode_host` and install `codex-code-mode-host`."}}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"All three tensors match the frozen hashes. The next pass tests six-year forecasts starting 24 observations before each series ends; I’ll report the paired results for the reserved series only.\n"}}
+{"type":"item.completed","item":{"id":"item_2","type":"agent_message","text":"```forward\n{\"type\":\"forecast\",\"model\":\"both\",\"items\":\"all\",\"origins\":24}\n```\n"}}
+{"type":"turn.completed","usage":{"input_tokens":56200,"cached_input_tokens":39168,"cache_write_input_tokens":0,"output_tokens":1633,"reasoning_output_tokens":775}}

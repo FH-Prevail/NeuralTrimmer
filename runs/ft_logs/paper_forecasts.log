@@ -1,0 +1,7 @@
+=== 20:28:04 uv run python paper/scripts/forecasts.py --chunk 256
+original  TimesFM 2.5 (original)                124.2s
+sonnet    NeuralTrimmer: Claude Sonnet 5.5      123.7s
+astra     NeuralTrimmer: GPT-6 Astra            124.1s
+lora      LoRA fine-tuning (r = 16)             127.6s
+full      Full fine-tuning                      127.3s
+=== 20:38:36 exit 0

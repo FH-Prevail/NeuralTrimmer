@@ -15,11 +15,13 @@ The time series counterpart of Experiment 8 of "Sparks of Weight Space Programmi
 |---|---|---|
 | TimesFM 2.5 | 0.1271 | 3.575 |
 | + edit by Claude Sonnet 5.5 (2 neurons, one MLP) | 0.1130 | 3.199 |
+| + edit by GPT-6 Astra (35 neurons, layers 17-19) | 0.1224 | 3.504 |
 | + LoRA r=16 | 0.1057 | 3.004 |
 | + full fine-tuning | 0.1072 | 3.035 |
 | AutoETS (GIFT-Eval leaderboard) | 0.1110 | 3.080 |
 
-The agent's edit also makes other frequencies worse (M4 Monthly +13 % CRPS, M4 Hourly +92 %); fine-tuning barely does.
+Side effects on 11 other GIFT-Eval datasets (worse by more than two standard errors): Sonnet's edit 8 (M4 Monthly
++13 % CRPS, M4 Hourly +92 %), LoRA 7 (small), full fine-tuning 3, Astra's edit none. WAPE is in `paper/`.
 Full numbers, figures and the paper draft: [`paper/`](paper/) (`paper/main.pdf`).
 
 ## Layout
@@ -29,7 +31,7 @@ Full numbers, figures and the paper draft: [`paper/`](paper/) (`paper/main.pdf`)
 | `neuraltrimmer/` | data split, metrics, model wrapper, edit rules, forward-pass server, sandboxed kernel, agent harness, sealed evaluation, side-effect panel, fine-tuning baselines |
 | `prompts/task_v1.md` | the task given to the agents |
 | `model_view/` | what the agents see in `/model` (architecture notes, model source) |
-| `runs/<run>/` | one agent or fine-tuning run: `turns/t###/` (every prompt and answer), `tool_calls.jsonl` (every Python run and forward pass with output), `work/notes.md` (the agent's notebook), `work/edited/` (the submitted edit), `eval/` (sealed and side-effect scores) |
+| `runs/<run>/` | `s55_max_p50` (Sonnet 5.5), `astra_max_p50` (GPT-6 Astra), `ft_*` (fine-tuning); each run: `turns/t###/` (every prompt and answer), `tool_calls.jsonl` (every Python run and forward pass with output), `work/notes.md` (the agent's notebook), `work/edited/` (the submitted edit), `eval/` (sealed and side-effect scores) |
 | `paper/` | paper draft, figures, data tables and the scripts that produce them |
 | `CLAUDE.md` | working notes: decisions, verified numbers, status |
 

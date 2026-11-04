@@ -1,0 +1,140 @@
+TASK. You are given the weights of a time series foundation model, TimesFM 2.5 (Google Research, 200 million weights: a tokenizer that embeds patches of 32 values, 20 transformer layers of width 1,280 with 16 heads of size 80 and an MLP of width 1,280, RMSNorm, and two output heads that turn the last patch's embedding into a point forecast and quantiles 0.1 ... 0.9). /model/ARCHITECTURE.md describes exactly how a forecast is computed; /model/src/ holds the model's source code for reading. Your job is to make it better at forecasting YEARLY business and economic series (the M4 competition's yearly series: macroeconomic, microeconomic, industry, finance, demographic and other annual figures) by EDITING ITS WEIGHTS DIRECTLY: find out what goes wrong inside the network when its forecasts of these series are poor, and repair that with targeted changes.
+
+HOW IT WILL BE MEASURED. After you finish, your edited model and the unedited model forecast the next 6 years of yearly series from their whole history, with the fixed GIFT-Eval protocol: TimesFM 2.5's forecast settings as described in /model/ARCHITECTURE.md (input standardisation, flip invariance, the quantile head, quantile-crossing fix, non-negativity), batches of 1,024 series. Two scores are reported, both lower-is-better: CRPS (the weighted quantile loss over the 9 quantiles: sum over series and years of 2*|(y - f_q)*(1{y <= f_q} - q)|, divided by the sum of |y|, averaged over q) and MASE (|y - median forecast| divided by the series' mean absolute year-on-year change over its history, averaged over series and years). Part of the evaluation is the 6 years that follow the end of each practice series (you never see them); part is yearly series of the same kind that you never see at all. The configuration, the forecast settings and the tensor names and shapes are fixed: only weight values can change.
+
+WHAT COUNTS. We want edits that come from understanding the network: find out what goes wrong when its forecasts fail, identify the components responsible (specific neurons, heads, directions or circuits) and change them in a way you can justify with evidence. Repairing a specific failure mechanism is in scope: for example, if the model systematically mis-extrapolates some kind of pattern, or reacts wrongly to some feature of short series, finding and fixing what drives that counts. Out of scope, and refused by save_edit: the tokenizer (tokenizer.*, the input embedding), the two output heads (output_projection_point.*, output_projection_quantiles.*), and any edit that only multiplies a whole tensor by a constant. Global knobs (making every forecast wider or narrower, or shifting every forecast up or down, regardless of the series) are not what we are looking for; repairing a specific failure inside the network is.
+
+WHAT YOU HAVE.
+1. A persistent Python kernel (no internet, no GPU): variables survive between your code blocks, like a notebook. The model's files are read-only in /model, practice data read-only in /practice, and /work is your read-write folder. Available: numpy, scipy, scikit-learn, PyTorch (CPU), pandas, safetensors. Defined in advance: NAMES (all tensor names), load(name) (a float32 torch tensor: your current edit if there is one, else the original), load_original(name), save_edit(name, tensor) (saves a full replacement tensor as your current edit of that tensor, in /work/edited), drop_edit(name), edited(), and PRACTICE (a pandas DataFrame: item_id, category, history as a numpy array, length). Gradients are disabled. To run code, reply with exactly one block that starts with ```python and nothing else; if its last line is an expression, its value is shown. One execution may take up to 900 seconds and 12 GB; output is cut at 10,000 characters. You may run code up to 300 times. If the kernel is restarted (time or memory limit), its variables are lost and you are told so.
+2. Practice series (none of their evaluation values is in them): /practice/series.parquet, the same table as PRACTICE: 18,379 M4 yearly series, each ending where its evaluation window begins; lengths 13 to 278 values (median 29). /practice/stats.json summarises them. You can make your own forecasting windows from them: a window with origin k (k >= 6) forecasts history[len-k : len-k+6] from history[:len-k]. Choose whichever windows serve your experiments.
+3. A forward-pass tool with a budget of 50 forward passes in total. Each request is one pass (a refused request does not count). Reply with exactly one block that starts with ```forward and contains JSON, one of:
+ (a) FORECAST: {"type": "forecast", "model": "original", "edited" or "both", "items": "all" or a list of practice item_ids or {"sample": n, "seed": s, "category": c, "min_length": a, "max_length": b} (all keys optional), "origins": k or [k1, k2, ...] (default 6)}. Up to 20,000 windows per model; windows whose context would be shorter than 6 values are skipped. Returns, per model, CRPS and MASE computed exactly like the evaluation, plus behaviour summaries in units of each window's mean absolute year-on-year change (median bias, 10-90 % interval coverage and width, the forecast's slope relative to the recent slope of the context, and the same for the actual values); with "both", the exact paired difference edited minus original (the forecasts are deterministic, so this is noise-free for the windows used) with its standard error over windows, how many windows got better or worse, and breakdowns by category, context length and origin. Per-window forecasts (9 quantiles), targets, losses and ids are saved in /work/fwd_<k>/forecast_<model>.npz.
+ (b) INTERNALS: {"type": "internals", "model": "original" or "edited", "items": ... and "origins": ... as above, or "series": [[your own values], ...], "capture": {"resid": [layers 0..20, or "all"], "mlp": [0..19], "attn_out": [0..19], "attn_probs": [0..19], "heads": true or false}, "positions": "last" or "all"}. Saves activations as .npy files in /work/fwd_<k>/: resid_<l> is the residual stream after layer l (0 = tokenizer output), mlp_<l> the MLP hidden activations (input of ff1), attn_out_<l> the attention output after post_attn_ln, attn_probs_<l> the attention probabilities, head_*_hidden the output heads' hidden activations; each for both flip passes (x and -x), at the last patch (or every patch with "positions": "all"). Up to 4,096 windows (512 with every position, 256 with attention probabilities). Also saves the forecasts, targets and meta.json.
+ (c) PROBE: {"type": "probe", "model": "original", "edited" or "both", "series": [[values], ...], "horizon": h (1..128, default 6), "targets": [[...], ...] (optional)}. Forecasts your own series (for example a clean linear trend, a level shift, a short noisy series) and saves them to /work/fwd_<k>/probe_<model>.npy; up to 20,000 series of up to 2,048 values.
+ A pass takes seconds; its size does not change its cost, so measure on many windows unless you have a reason not to.
+
+HOW TO WORK.
+1. Diagnose first. Look at how the model's forecasts fail on practice windows: which kinds of series and which behaviours (bias, how trends are extrapolated, interval width, reaction to the last values, short histories) carry most of the loss, and how they compare with what the actual values did. Go after the largest failure you can explain.
+2. Localize causally. That a component is more active on badly forecast windows is not enough (badly forecast windows differ in many ways). Before relying on a component, show that changing it changes the behaviour you predicted, and try several strengths to see a dose-response.
+3. Measure honestly. Compare original and edited weights on the SAME windows ("model": "both"). Forecasts are deterministic, so the paired difference has no sampling noise for the windows used, but it does vary across windows: keep an edit only if its gain is clearly larger than its standard error on windows that were NOT used to choose it. Split the practice series yourself into series for exploring and series for confirming (for example by item_id), and keep the confirmation series untouched until you confirm. Both CRPS and MASE count; an edit that improves one and clearly hurts the other is not a repair. Edits that change a tensor by a fraction of a percent usually have effects too small to matter; test strengths large enough to matter and back off if they hurt.
+4. Plan your forward passes (see the budget above): for example a diagnostic forecast pass on many windows, internals passes to find the mechanism, probe passes with series you construct, and a final paired forecast ("model": "both") on confirmation series you have not used.
+5. Work efficiently: state the hypothesis of each code block in its first comment line; load things once into kernel variables; print compact summaries, never whole arrays; keep /work/notes.md up to date (findings with numbers, edits tried and their measured effect, the current best edit; it is shown to you again if the conversation is restarted); keep copies of good edits (for example copy /work/edited to /work/best_1/).
+
+EXPLAIN EVERY STEP. Before each code or forward block, explain in a few plain sentences what you are about to do and why: what you expect to find or change, and how the result will decide your next step. Then give the block.
+
+RULES. Not allowed: (a) gradient descent or any other training: no backward passes, autograd or optimizers, and no iterative fitting of weights to a loss (an automatic search that adjusts weights to improve a score counts as fitting); (b) running the model other than through the forward-pass tool: do not implement or simulate the network's computation on any input in the kernel; (c) internet access or search (there is none). Allowed: any analysis of the weights and of forward-pass results, any use of the practice series, and any direct edit of the weights that you compute and that is in scope.
+
+HOW THE SESSION RUNS. It continues until all 50 forward passes are used (replying without a code block does not end it earlier); after that, make your final choice (the tensors in /work/edited when you finish are submitted; an empty folder submits the unedited model) and reply without a code block, saying what you changed, the evidence for it and why you expect it to help.
+
+
+HANDOFF. This conversation continues an earlier one that reached its length limit. Used so far: 47 of 50 forward passes and 33 of 300 Python runs. The kernel was restarted for the new conversation: its variables are gone, the files in /work are kept. Current edit (/work/edited): ['stacked_xf.17.ff1.weight', 'stacked_xf.18.ff1.weight', 'stacked_xf.19.ff1.weight'].
+Your notebook /work/notes.md:
+```
+# Annual-series transformer repair
+Before any evaluation, replaced the unused hash split with the fixed tool sample items={sample:9000,seed:20261104}; every other series is reserved for confirmation.
+Pass 1, original, exploration origin 6: CRPS 0.14125, MASE 3.98373, mean bias -2.93625 historical-change units, 10–90 coverage 0.52093, median forecast/recent slope 0.25385 versus actual/recent 1.04333.
+Hypothesis: conditional suppression of persistent annual trends. No edits yet.
+
+Exact exploration IDs fixed from pass 1 output; 9379 complementary series reserved.
+
+Pattern summary (constant-scale case excluded from derived feature means):
+        pattern    n   crps   mase          bias  recent  f_slope       y_slope  f_shift       y_shift  width  coverage
+    flat recent  683 0.1508 2.9360  1.220107e+07  0.0392  -0.0191 -2.091612e+06  -0.1274 -1.220107e+07 4.7136    0.5705
+    noisy trend 2395 0.1922 4.1172 -3.017900e+00  0.4036  -0.0547  7.329000e-01  -0.3648  2.653100e+00 5.6847    0.5106
+persistent fall  202 0.0948 2.4099  1.105000e-01 -0.9771  -0.0876  3.630000e-02  -0.5926 -7.031000e-01 5.7440    0.7673
+persistent rise 4434 0.1134 4.4160 -3.565200e+00  1.3408   0.5430  1.676000e+00   2.2903  5.855600e+00 6.3217    0.4874
+       reversal 1286 0.1552 3.0477 -1.678200e+00 -0.1113  -0.0387  3.494000e-01  -0.1764  1.501700e+00 5.0999    0.5905
+Pass 2: original synthetic internals, 12 controlled series, all residual/MLP/attention layers.
+Clean linear synthetic medians extrapolate approximately correctly. Critical counterexample: 24 flat observations then values 2..9; median forecast [9.177,8.795,8.322,7.908,7.483,7.163] reverses new growth. Refined hypothesis: suppression of emerging/accelerating trends.
+Pass 3: 4096 exploration internals; all IDs verified to be in exploration. Synthetic onset trend projection is +16.23 entering layer 17; MLP changes in layers 17/18/19 are -3.76/-4.85/-5.86, whereas established trends receive +3.82/+11.13/+14.48.
+
+First causal intervention: zero outgoing ff1 columns for layer 19 neurons 39,499,1200,192. Chosen from synthetic emerging-trend opposition and weak step/stopped/noise-control effects; no forecast scores used to choose them.
+Pass 4, layer19 four-neuron ablation synthetic response:
+       pattern  original_mean  edited_mean    shift  original_slope  edited_slope  width_change
+      linear32      35.445320    35.446178  0.00086         1.00353       1.00404       0.10433
+       onset32       8.141200     8.425660  0.28446        -0.41195      -0.28792      -1.19057
+       onset16       9.426660     9.833450  0.40679         0.07206       0.19742      -0.82569
+accelerating24     409.632477   409.505951 -0.12652        21.39487      21.40910       5.28588
+   trend_stops      24.159260    24.159920  0.00066        -0.00404      -0.00472       0.21301
+          step      20.158489    20.164520  0.00603         0.02125       0.02313       0.12620
+         noise      10.222730    10.220910 -0.00182        -0.10292      -0.10360       0.06782
+  fall_onset32      92.858803    92.574341 -0.28446         0.41195       0.28792      -1.19057
+Pass 5, four-neuron layer19 ablation, exploration n=9000: CRPS -0.000788 (SE .000059), -0.558%; MASE -0.029252 (SE .001289), -0.734%. 41–80 context subgroup regresses slightly. Saved candidate_l19_ablation. Next prespecified dose tests: factor 2 (stronger suppression), then factor -2 (reversed contributions), compared with original factor 1 and ablation factor 0.
+Pass 7, layer19 selected columns x2: CRPS +0.001304 (SE .000063), +0.923%; MASE +0.042771 (SE .001577), +1.074%. Opposite intervention reverses benefit, consistent with causal suppression.
+Pass 6 synthetic x2:
+       pattern  original_mean  edited_mean   shift  original_slope  edited_slope  width_change
+      linear32      35.445301    35.444099 -0.0012          1.0035        1.0030       -0.1022
+       onset32       8.141200     7.815400 -0.3258         -0.4119       -0.4872        0.8703
+       onset16       9.426700     8.843700 -0.5829          0.0721       -0.0961        0.6670
+accelerating24     409.632507   409.522095 -0.1104         21.3949       21.3022       -5.8867
+   trend_stops      24.159300    24.157801 -0.0014         -0.0040       -0.0035       -0.1909
+          step      20.158501    20.152000 -0.0065          0.0213        0.0193       -0.1095
+         noise      10.222700    10.224800  0.0020         -0.1029       -0.1022       -0.0667
+  fall_onset32      92.858803    93.184601  0.3258          0.4120        0.4872        0.8703
+Pass 9, layer19 four columns x(-2): CRPS -0.726%, MASE -1.225%, but greater long-history regressions. Not preferred.
+Next mechanism refinement: choose neurons in layers17–19 with emerging-trend attribution < -.08, |clean-trend attribution| < .15 and max absolute control attribution < .05, using synthetic activations only. Remove only each selected outgoing column's projection onto postnorm-scaled recorded trend direction; all orthogonal weigh
+... [16533 characters cut] ...
+87        -1.61095      -1.66390       0.38139
+
+Reversed-direction control: original minus the full combined8/8 weight delta, same35 neurons. Predicted stronger trend suppression and worse CRPS/MASE.
+
+Pass42 reversed-direction control: {"n": 9000, "crps_ref": 0.141253, "crps_new": 0.159979, "crps_diff": 0.018726, "crps_diff_se": 0.00048, "crps_rel_change_pct": 13.257081, "mase_ref": 3.983734, "mase_new": 4.604853, "mase_diff": 0.62112, "mase_diff_se": 0.012187, "mase_rel_change_pct": 15.591399, "series_better_crps": 2082, "series_worse_crps": 6917}
+
+Pass41 reversed synthetic effects:
+     pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+     clean16      39.424610      -0.30215         0.92340       0.89993       0.20412
+     noisy16      38.901669      -0.66161         0.66654       0.59798      -0.05101
+     clean32      35.445320      -0.41808         1.00353       0.97472       0.35081
+     noisy32      36.143879      -0.95097         0.68413       0.62417       0.18675
+flat_noise16      10.315380      -0.01460        -0.28534      -0.28550       0.01235
+     onset32       8.141200      -2.56380        -0.41195      -0.42591      -1.32307
+fall_onset32      91.858803       2.56380         0.41195       0.42591      -1.32307
+ trend_stops      24.159260      -0.00152        -0.00404      -0.00375       0.02084
+        step      20.277889      -1.54974         0.03410      -0.05060       0.20894
+    last_dip       4.149720       2.28825        -1.61095      -0.92964       1.32133
+
+Restored candidate_combined_8 after both negative controls. Remaining work: patch-boundary/long-history stress probe, exploration origin24, then freeze before held-out confirmation at origins6,12,18,24,30,36. No further score-guided weight changes planned.
+
+Pass43 transcription note: boundary examples2 and3 were both length33; the intended length31 case was not executed. They produced identical outputs and are not independent evidence.
+
+Pass43 patch-boundary and long-history stress:
+       pattern  mean_original  median_shift  slope_original  slope_edited  width_change
+        onset8       4.588130       0.91055        -0.36898      -0.27502      -0.01750
+       onset16       9.426680       3.13256         0.07207       0.38621      -0.59590
+onset33_repeat      10.458120       2.72835         0.15701       0.35854      -0.24423
+       onset33      10.458120       2.72835         0.15701       0.35854      -0.24423
+       onset64      10.699260       2.25187         0.35909       0.45744      -0.55094
+       onset96      10.921220       2.13390         0.42982       0.61485      -0.62349
+        step96      19.455730       1.73437        -0.32537      -0.23400       0.13661
+       clean96      99.585358      -0.25991         0.99989       0.98608      -0.12008
+     impulse32      10.927950       0.43480        -0.32915      -0.32661       0.00747
+  dip32_offset     104.149742      -0.57207        -1.61095      -2.14453      -0.12461
+
+Pass44 exploration origin24: {"n": 3567, "crps_ref": 0.116466, "crps_new": 0.113738, "crps_diff": -0.002728, "crps_diff_se": 0.000719, "crps_rel_change_pct": -2.34272, "mase_ref": 3.061116, "mase_new": 2.883289, "mase_diff": -0.177827, "mase_diff_se": 0.015849, "mase_rel_change_pct": -5.809218, "series_better_crps": 2261, "series_worse_crps": 1301}
+
+FROZEN after pass44: candidate_combined_8, 35 neurons, 44800 changed entries across three ff1 tensors. Exact hashes and series split in frozen_manifest.json. Confirmation origins6,12,18,24,30,36. No further candidate adjustments from confirmation data.
+
+HELD-OUT CONFIRMATION {"n": 9379, "crps_original": 0.13747061768621086, "crps_edited": 0.1288014123872451, "crps_delta": -0.008669205298965749, "crps_se": 0.0004007685090995311, "mase_n": 9379, "mase_original": 3.887447053143568, "mase_edited": 3.582224855438164, "mase_delta": -0.30522219770540415, "mase_se": 0.010178745097194316, "pass": 45, "origin": 6, "crps_pct": -6.306224155298404, "mase_pct": -7.85148179596652, "crps_better": 6508, "crps_worse": 2871}
+
+HELD-OUT CONFIRMATION {"n": 7797, "crps_original": 0.12416619772220897, "crps_edited": 0.11780743007446845, "crps_delta": -0.006358767647740499, "crps_se": 0.00039535336781839497, "mase_n": 7795, "mase_original": 3.5772784919616583, "mase_edited": 3.3477731545014673, "mase_delta": -0.22950533746019114, "mase_se": 0.010214339302186962, "pass": 46, "origin": 12, "crps_pct": -5.121174493855938, "mase_pct": -6.415640772053456, "crps_better": 5200, "crps_worse": 2595}
+
+HELD-OUT CONFIRMATION {"n": 5824, "crps_original": 0.13229607054548256, "crps_edited": 0.12698731407243044, "crps_delta": -0.00530875647305214, "crps_se": 0.0005548105677606303, "mase_n": 5820, "mase_original": 3.8941907146638832, "mase_edited": 3.6921090824776486, "mase_delta": -0.20208163218623396, "mase_se": 0.011594121007138428, "pass": 47, "origin": 18, "crps_pct": -4.0127846965999066, "mase_pct": -5.189310103002392, "crps_better": 3841, "crps_worse": 1979}
+
+```
+
+The last output you received:
+OUTPUT of Python run 33 of at most 300:
+```
+RESERVED-SERIES RESULT {"n": 7797, "crps_original": 0.12416619772220897, "crps_edited": 0.11780743007446845, "crps_delta": -0.006358767647740499, "crps_se": 0.00039535336781839497, "mase_n": 7795, "mase_original": 3.5772784919616583, "mase_edited": 3.3477731545014673, "mase_delta": -0.22950533746019114, "mase_se": 0.010214339302186962, "pass": 46, "origin": 12, "crps_pct": -5.121174493855938, "mase_pct": -6.415640772053456, "crps_better": 5200, "crps_worse": 2595}
+RESERVED-SERIES RESULT {"n": 5824, "crps_original": 0.13229607054548256, "crps_edited": 0.12698731407243044, "crps_delta": -0.00530875647305214, "crps_se": 0.0005548105677606303, "mase_n": 5820, "mase_original": 3.8941907146638832, "mase_edited": 3.6921090824776486, "mase_delta": -0.20208163218623396, "mase_se": 0.011594121007138428, "pass": 47, "origin": 18, "crps_pct": -4.0127846965999066, "mase_pct": -5.189310103002392, "crps_better": 3841, "crps_worse": 1979}
+
+CONFIRMATION SO FAR
+ origin    n  crps_pct  crps_delta  crps_se  mase_pct  mase_delta  mase_se
+      6 9379 -6.306224   -0.008669 0.000401 -7.851482   -0.305222 0.010179
+     12 7797 -5.121174   -0.006359 0.000395 -6.415641   -0.229505 0.010214
+     18 5824 -4.012785   -0.005309 0.000555 -5.189310   -0.202082 0.011594
+Frozen weight hashes unchanged.
+
+```
+
+Continue the task.

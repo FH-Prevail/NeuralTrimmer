@@ -1,0 +1,15 @@
+{
+ "type": "probe",
+ "series": 8,
+ "horizon": 6,
+ "models": {
+  "original": {
+   "saved": "probe_original.npy (series, horizon, 9 quantiles 0.1..0.9)"
+  },
+  "edited": {
+   "saved": "probe_edited.npy (series, horizon, 9 quantiles 0.1..0.9)"
+  }
+ },
+ "seconds": 0.8,
+ "files": "/work/fwd_19/"
+}

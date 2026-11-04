@@ -1,0 +1,24 @@
+OUTPUT of Python run 35 of at most 300:
+```
+                  tensor  changed_columns  changed_entries  frozen_hash_matches
+stacked_xf.17.ff1.weight               15            19200                 True
+stacked_xf.18.ff1.weight               10            12800                 True
+stacked_xf.19.ff1.weight               10            12800                 True
+
+SAVED FORECAST FIELDS:
+item_id (18379,) <U5 ['0', '1', '2']
+origin (18379,) int64 [6, 6, 6]
+category (18379,) <U11 ['unknown', 'Macro', 'Macro']
+context_length (18379,) int64 [25, 25, 25]
+y (18379, 6) float64 
+q (18379, 6, 9) float32 
+ql_sum (18379,) float64 [1005.5953125000001, 993.1529310438368, 1293.0691731770833]
+abs_y (18379,) float64 [44985.099609375, 6725.0, 47140.0]
+mase (18379,) float64 [1.7900979912549235, 1.2017670973047536, 0.823572514681208]
+
+CONFIRMATION RESULTS FORMAT: list
+entries: 3
+
+Frozen hashes and series split verified.
+
+```

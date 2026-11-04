@@ -135,8 +135,15 @@ input; the agent only ever saw yearly data and was not asked to preserve anythin
 agent a preservation set (e.g. practice windows from other M4 frequencies) and score collateral, and forbid
 fitting readouts against future values (rule (a) tightened).
 
-Second agent run, GPT-6 Astra (`runs/astra_max_p50`, started 19:32, codex backend, max effort, same task and
-budget). Codex isolation (2026-11-04, codex-cli 0.164.0): `--ignore-user-config --ignore-rules`, web search off,
+Second agent run, GPT-6 Astra (`runs/astra_max_p50`, 19:32-20:17, 89 turns, 38 Python runs, 50 passes): 35 neurons
+in ff1 of layers 17-19 chosen from synthetic probes only, trend component of their output columns reversed x8
+(44,800 entries, rank 1 per tensor), frozen before a confirmation on 9,379 reserved practice series (its numbers
+verified exactly). **SEALED CRPS 0.12235 (-3.74 %, se 0.28), MASE 3.504 (-1.98 %), WAPE -3.8 %, unseen -3.72 %.**
+Side effects: none worse beyond 2 SE, 3 better (M4 Monthly -1.1 %, Quarterly -0.4 %, Hourly -4.6 %). Worse beyond
+2 SE out of 11: Sonnet 8, LoRA 7, full FT 3, Astra 0. On the sealed window actual values carry 0.63 of the recent
+trend (practice windows about 1.0): Sonnet overshoots (0.84), Astra matches (0.60), LoRA/full 0.77/0.80.
+WAPE (= GIFT-Eval ND[0.5]) added to metrics.py; the original reproduces the leaderboard ND 0.15287 exactly.
+Setup of that run: Codex isolation (2026-11-04, codex-cli 0.164.0): `--ignore-user-config --ignore-rules`, web search off,
 `project_doc_max_bytes=0`, 20 features disabled (see `CodexBackend.DISABLE` in harness.py). The model still sees
 `functions.exec` and `collaboration.*` tool names, but exec fails closed ("code-mode host is disabled"); tool
 attempts are logged per turn in `tool_attempts.json`.

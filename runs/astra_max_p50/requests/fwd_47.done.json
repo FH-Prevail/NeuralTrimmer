@@ -1,0 +1,171 @@
+{
+ "type": "forecast",
+ "windows": 11387,
+ "skipped_too_short": 6992,
+ "edited_tensors": [
+  "stacked_xf.17.ff1.weight",
+  "stacked_xf.18.ff1.weight",
+  "stacked_xf.19.ff1.weight"
+ ],
+ "models": {
+  "original": {
+   "crps": 0.13313,
+   "mase": 3.91466,
+   "n": 11387,
+   "median_bias_in_scale_units_mean": -2.6902,
+   "median_bias_in_scale_units_median": -1.8218,
+   "coverage_10_90": 0.52408,
+   "mean_width_10_90_in_scale_units": 5.12991,
+   "forecast_slope_over_recent_slope_median": 0.35714,
+   "actual_slope_over_recent_slope_median": 0.98199,
+   "share_median_below_actual": 0.70335,
+   "windows_with_zero_scale": 9
+  },
+  "edited": {
+   "crps": 0.12831,
+   "mase": 3.72234,
+   "n": 11387,
+   "median_bias_in_scale_units_mean": -1.94648,
+   "median_bias_in_scale_units_median": -1.10572,
+   "coverage_10_90": 0.51431,
+   "mean_width_10_90_in_scale_units": 4.9233,
+   "forecast_slope_over_recent_slope_median": 0.62937,
+   "actual_slope_over_recent_slope_median": 0.98199,
+   "share_median_below_actual": 0.60497,
+   "windows_with_zero_scale": 9
+  }
+ },
+ "paired_edited_minus_original": {
+  "n": 11387,
+  "crps_ref": 0.133128,
+  "crps_new": 0.128313,
+  "crps_diff": -0.004815,
+  "crps_diff_se": 0.000374,
+  "crps_rel_change_pct": -3.616902,
+  "mase_ref": 3.914661,
+  "mase_new": 3.722345,
+  "mase_diff": -0.192316,
+  "mase_diff_se": 0.008386,
+  "mase_rel_change_pct": -4.912711,
+  "series_better_crps": 7535,
+  "series_worse_crps": 3843
+ },
+ "breakdown": {
+  "category": {
+   "Demographic": {
+    "n": 659,
+    "crps_ref": 0.08401,
+    "crps_new": 0.08222,
+    "crps_rel_change_pct": -2.13088,
+    "crps_diff_se": 0.00087,
+    "mase_ref": 2.62816,
+    "mase_new": 2.55974,
+    "mase_diff": -0.06842,
+    "mase_diff_se": 0.02112
+   },
+   "Finance": {
+    "n": 3017,
+    "crps_ref": 0.15543,
+    "crps_new": 0.15159,
+    "crps_rel_change_pct": -2.47349,
+    "crps_diff_se": 0.00076,
+    "mase_ref": 5.10758,
+    "mase_new": 4.90902,
+    "mase_diff": -0.19857,
+    "mase_diff_se": 0.01789
+   },
+   "Industry": {
+    "n": 1940,
+    "crps_ref": 0.15042,
+    "crps_new": 0.14575,
+    "crps_rel_change_pct": -3.10625,
+    "crps_diff_se": 0.00087,
+    "mase_ref": 3.80269,
+    "mase_new": 3.64892,
+    "mase_diff": -0.15377,
+    "mase_diff_se": 0.01847
+   },
+   "Macro": {
+    "n": 1768,
+    "crps_ref": 0.12371,
+    "crps_new": 0.11928,
+    "crps_rel_change_pct": -3.57761,
+    "crps_diff_se": 0.00091,
+    "mase_ref": 3.83494,
+    "mase_new": 3.63191,
+    "mase_diff": -0.20304,
+    "mase_diff_se": 0.02065
+   },
+   "Micro": {
+    "n": 3554,
+    "crps_ref": 0.11551,
+    "crps_new": 0.10858,
+    "crps_rel_change_pct": -6.00221,
+    "crps_diff_se": 0.00072,
+    "mase_ref": 3.20411,
+    "mase_new": 2.97759,
+    "mase_diff": -0.22652,
+    "mase_diff_se": 0.0159
+   },
+   "Other": {
+    "n": 448,
+    "crps_ref": 0.12516,
+    "crps_new": 0.12105,
+    "crps_rel_change_pct": -3.28256,
+    "crps_diff_se": 0.00189,
+    "mase_ref": 4.20324,
+    "mase_new": 4.01863,
+    "mase_diff": -0.18461,
+    "mase_diff_se": 0.03049
+   }
+  },
+  "context_length": {
+   "21-40": {
+    "n": 5395,
+    "crps_ref": 0.10258,
+    "crps_new": 0.09869,
+    "crps_rel_change_pct": -3.79402,
+    "crps_diff_se": 0.00056,
+    "mase_ref": 2.70835,
+    "mase_new": 2.57264,
+    "mase_diff": -0.13572,
+    "mase_diff_se": 0.01474
+   },
+   "41-80": {
+    "n": 247,
+    "crps_ref": 0.06315,
+    "crps_new": 0.06197,
+    "crps_rel_change_pct": -1.8638,
+    "crps_diff_se": 0.00191,
+    "mase_ref": 4.64628,
+    "mase_new": 4.42137,
+    "mase_diff": -0.22491,
+    "mase_diff_se": 0.11401
+   },
+   "<=20": {
+    "n": 5651,
+    "crps_ref": 0.17783,
+    "crps_new": 0.17146,
+    "crps_rel_change_pct": -3.58411,
+    "crps_diff_se": 0.00053,
+    "mase_ref": 4.91352,
+    "mase_new": 4.66459,
+    "mase_diff": -0.24893,
+    "mase_diff_se": 0.00709
+   },
+   ">80": {
+    "n": 94,
+    "crps_ref": 0.06655,
+    "crps_new": 0.06564,
+    "crps_rel_change_pct": -1.36656,
+    "crps_diff_se": 0.00164,
+    "mase_ref": 11.18,
+    "mase_new": 11.22782,
+    "mase_diff": 0.04782,
+    "mase_diff_se": 0.20235
+   }
+  }
+ },
+ "seconds": 33.1,
+ "files": "/work/fwd_47/"
+}

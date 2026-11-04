@@ -1,0 +1,270 @@
+{
+ "methods": {
+  "original": {
+   "crps": 0.1271,
+   "mase": 3.575,
+   "wape": 0.1529,
+   "trend": 0.28
+  },
+  "sonnet": {
+   "crps": 0.113,
+   "mase": 3.199,
+   "wape": 0.1368,
+   "trend": 0.84,
+   "dcrps": -11.1,
+   "unseen": -11.4,
+   "sideWorse": 8,
+   "sideBetter": 0,
+   "side": {
+    "m4_quarterly": 6.2,
+    "m4_monthly": 13.2,
+    "m4_weekly": 58.0,
+    "m4_hourly": 91.9,
+    "hospital": 13.3,
+    "covid_deaths": 65.3,
+    "us_births/M": 54.2,
+    "us_births/W": 12.9,
+    "saugeenday/M": 0.9,
+    "saugeenday/W": 13.4,
+    "hierarchical_sales/W": 17.9
+   },
+   "sideFlag": {
+    "m4_quarterly": 1,
+    "m4_monthly": 1,
+    "m4_weekly": 1,
+    "m4_hourly": 1,
+    "hospital": 0,
+    "covid_deaths": 1,
+    "us_births/M": 1,
+    "us_births/W": 1,
+    "saugeenday/M": 0,
+    "saugeenday/W": 0,
+    "hierarchical_sales/W": 1
+   },
+   "changed": 1640958,
+   "rank": 3,
+   "layers": 1
+  },
+  "astra": {
+   "crps": 0.1224,
+   "mase": 3.504,
+   "wape": 0.1471,
+   "trend": 0.6,
+   "dcrps": -3.7,
+   "unseen": -3.7,
+   "sideWorse": 0,
+   "sideBetter": 3,
+   "side": {
+    "m4_quarterly": -0.4,
+    "m4_monthly": -1.1,
+    "m4_weekly": 0.8,
+    "m4_hourly": -4.6,
+    "hospital": -0.7,
+    "covid_deaths": 0.6,
+    "us_births/M": 0.3,
+    "us_births/W": 0.9,
+    "saugeenday/M": -0.2,
+    "saugeenday/W": -0.4,
+    "hierarchical_sales/W": 0.3
+   },
+   "sideFlag": {
+    "m4_quarterly": -1,
+    "m4_monthly": -1,
+    "m4_weekly": 0,
+    "m4_hourly": -1,
+    "hospital": 0,
+    "covid_deaths": 0,
+    "us_births/M": 0,
+    "us_births/W": 0,
+    "saugeenday/M": 0,
+    "saugeenday/W": 0,
+    "hierarchical_sales/W": 0
+   },
+   "changed": 44800,
+   "rank": 1,
+   "layers": 3
+  },
+  "lora": {
+   "crps": 0.1057,
+   "mase": 3.004,
+   "wape": 0.1316,
+   "trend": 0.77,
+   "dcrps": -16.8,
+   "unseen": -16.9,
+   "sideWorse": 7,
+   "sideBetter": 2,
+   "side": {
+    "m4_quarterly": -2.7,
+    "m4_monthly": -1.3,
+    "m4_weekly": 3.3,
+    "m4_hourly": 6.4,
+    "hospital": 3.4,
+    "covid_deaths": 19.2,
+    "us_births/M": 10.0,
+    "us_births/W": 2.2,
+    "saugeenday/M": 3.7,
+    "saugeenday/W": 0.7,
+    "hierarchical_sales/W": 3.4
+   },
+   "sideFlag": {
+    "m4_quarterly": -1,
+    "m4_monthly": -1,
+    "m4_weekly": 1,
+    "m4_hourly": 1,
+    "hospital": 1,
+    "covid_deaths": 1,
+    "us_births/M": 1,
+    "us_births/W": 0,
+    "saugeenday/M": 1,
+    "saugeenday/W": 0,
+    "hierarchical_sales/W": 1
+   },
+   "changed": 196606901,
+   "rank": 16,
+   "layers": 20
+  },
+  "full": {
+   "crps": 0.1072,
+   "mase": 3.035,
+   "wape": 0.1333,
+   "trend": 0.8,
+   "dcrps": -15.7,
+   "unseen": -15.4,
+   "sideWorse": 3,
+   "sideBetter": 2,
+   "side": {
+    "m4_quarterly": -3.5,
+    "m4_monthly": -1.4,
+    "m4_weekly": 2.3,
+    "m4_hourly": 3.3,
+    "hospital": 1.2,
+    "covid_deaths": 13.8,
+    "us_births/M": -0.5,
+    "us_births/W": 1.8,
+    "saugeenday/M": 1.9,
+    "saugeenday/W": 0.2,
+    "hierarchical_sales/W": 2.1
+   },
+   "sideFlag": {
+    "m4_quarterly": -1,
+    "m4_monthly": -1,
+    "m4_weekly": 1,
+    "m4_hourly": 0,
+    "hospital": 0,
+    "covid_deaths": 1,
+    "us_births/M": 0,
+    "us_births/W": 0,
+    "saugeenday/M": 0,
+    "saugeenday/W": 0,
+    "hierarchical_sales/W": 1
+   },
+   "changed": 196713836,
+   "rank": 1280,
+   "layers": 20
+  }
+ },
+ "leaderboard": {
+  "AutoETS": 0.111,
+  "Chronos-2": 0.1115,
+  "TimesFM 3": 0.1137
+ },
+ "agents": {
+  "sonnet": {
+   "hours": 4.4,
+   "turns": 350,
+   "passes": 50,
+   "python": 297
+  },
+  "astra": {
+   "hours": 0.7,
+   "turns": 89,
+   "passes": 50,
+   "python": 38
+  }
+ },
+ "actualTrend": 0.63,
+ "split": {
+  "series": 22974,
+  "unseen": 4595,
+  "practice": 18379,
+  "horizon": 6
+ },
+ "sparks": {
+  "before": 7.9,
+  "after": 48.1,
+  "weights": 131072,
+  "model": "Qwen3.5-0.8B"
+ },
+ "example": {
+  "id": "12633",
+  "length": 29,
+  "history": [
+   2445.2,
+   2729.3,
+   3065.8,
+   3439.7,
+   3841.3,
+   4287.8,
+   4635.2,
+   5044.8,
+   5668.8,
+   6204.8,
+   6760.2,
+   7397.5,
+   8023.3,
+   8611.9,
+   9035.5,
+   9323.5
+  ],
+  "actual": [
+   9863.4,
+   10329.2,
+   10885.3,
+   11319.9,
+   11904.2,
+   12709.3
+  ],
+  "forecast": {
+   "original": [
+    9435.9,
+    9476.4,
+    9540.9,
+    9648.5,
+    9636.1,
+    9724.8
+   ],
+   "sonnet": [
+    9823.4,
+    10326.3,
+    10860.1,
+    11489.2,
+    11898.9,
+    12385.3
+   ],
+   "astra": [
+    10355.0,
+    10433.4,
+    10482.8,
+    10753.4,
+    10752.2,
+    10904.2
+   ],
+   "lora": [
+    9644.1,
+    10162.2,
+    10671.7,
+    11327.7,
+    11895.7,
+    12403.3
+   ],
+   "full": [
+    9782.9,
+    10310.2,
+    10906.8,
+    11568.5,
+    12134.9,
+    12702.3
+   ]
+  }
+ }
+}

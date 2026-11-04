@@ -158,5 +158,8 @@ Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_m
 Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,
 submitted edits and results; drops `.venv`, downloaded data, agents' intermediate files and fine-tuned tensors.
 
+Explainer video: `animation/` (Remotion 4.0.536, React 18.3.1; numbers from `animation/src/data.json`, written by
+`animation/scripts/export_data.py` from `paper/data`). Render: `cd animation && npm install && npm run render`.
+
 Note: another Claude session (neuraltrimmer-b1) briefly worked in this folder on 2026-11-04 and left
 `data/gift_eval/solar/10T` (not used by this code; left untouched).

@@ -150,8 +150,8 @@ attempts are logged per turn in `tool_attempts.json`.
 
 Paper (`paper/`, see `paper/README.md`): Springer LNCS for **IDA 2027** (Pisa, 21-23 April 2027; abstract
 28 Nov 2026, full paper 5 Dec 2026; 10-12 pages including references; single-blind, so author names stay).
-Authors: Mirshahi, Falatouri, Brandtner, Nasseri, Kominkova Oplatkova (affiliations from the MetaFiLM paper, to be
-confirmed). Every number comes from `paper/generated/` (scripts in `paper/scripts/`). Costs: the agents run on the
+Authors: Mirshahi, Falatouri, Brandtner, Nasseri, Kominkova Oplatkova, Aghdaie (affiliations from the MetaFiLM
+paper; Aghdaie's assumed from his FH Steyr e-mail; all to be confirmed). The video's credits list only the first five (Sina: no need to change the video). Every number comes from `paper/generated/` (scripts in `paper/scripts/`). Costs: the agents run on the
 Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
 
 Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_models_tunning; Sina will make it public; this folder is its own git repo; commits as

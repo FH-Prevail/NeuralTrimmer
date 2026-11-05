@@ -156,6 +156,11 @@ Authors: Mirshahi, Falatouri, Brandtner, Nasseri, Kominkova Oplatkova, Aghdaie (
 paper; Aghdaie's assumed from his FH Steyr e-mail; all to be confirmed). The video's credits list only the first five (Sina: no need to change the video). Every number comes from `paper/generated/` (scripts in `paper/scripts/`). Costs: the agents run on the
 Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
 
+IDA 2027 abstract REGISTERED 2026-11-05 in Microsoft CMT (https://cmt3.research.microsoft.com/IDA2027), **Paper ID 4**,
+six authors, all values in `paper/submission/ida2027_cmt_form.md`. Still to do: upload the PDF (CMT shows
+"Submission: 29 Nov 2026 13:00 CET"; website: full paper 5 Dec AOE), Sina's conflict domains in CMT, make the repo
+public. The AI-use paragraph stays where it is (Sina's decision, 2026-11-05).
+
 Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_models_tunning; Sina will make it public; this folder is its own git repo; commits as
 Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,
 submitted edits and results; drops `.venv`, downloaded data, agents' intermediate files and fine-tuned tensors.

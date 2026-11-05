@@ -243,6 +243,9 @@ def misc():
     if s:
         (DATA / "split_stats.json").write_text(json.dumps(s, indent=1))
     (DATA / "leaderboard_timesfm25_all.json").write_text((ROOT / "data/leaderboard_timesfm25_all.json").read_text())
+    full = ROOT / "data/leaderboard_full_m4_yearly.csv"   # all 163 GIFT-Eval entries for m4_yearly (with type, leakage)
+    if full.exists():
+        (DATA / "leaderboard_full_m4_yearly.csv").write_text(full.read_text())
 
 
 if __name__ == "__main__":

@@ -104,13 +104,15 @@ First run, `runs/s55_max_p50` (Sonnet 5.5, effort max, 50 passes, 13:30-17:56, 3
 - **SEALED** (`runs/s55_max_p50/eval/sealed.json`): CRPS 0.12711 -> **0.11296 (-11.13 %, se 0.00069)**,
   MASE 3.5746 -> **3.1987 (-10.52 %)**; practice series -11.07 %, unseen series -11.39 % CRPS (transfers to new
   series; the practice-window estimate was about 5 points too optimistic, a time effect, not a series effect).
-  Every category improves (Demographic -7.2 %, Micro -8.0 %, Finance -12.8 %). On the leaderboard the edited
-  model ranks 3rd on CRPS (Auto_ETS 0.1110, Chronos-2 0.1115, ahead of TimesFM-3 0.1137) and closes 88 % of the
-  CRPS gap and 76 % of the MASE gap to Auto_ETS.
+  Every category improves (Demographic -7.2 %, Micro -8.0 %, Finance -12.8 %). Closes 88 % of the CRPS gap and
+  76 % of the MASE gap to Auto_ETS. On the FULL GIFT-Eval leaderboard for m4_yearly (163 entries,
+  `data/leaderboard_full_m4_yearly.csv`) it moves TimesFM 2.5 from rank 120 to rank 59 (LoRA 10, full FT 21,
+  Astra 112, Auto_ETS 41; best zero-shot entry Moirai large 0.1040). CAUTION: `data/leaderboard_m4_yearly.json`
+  is a hand-picked subset; an earlier "ranks 3rd" / "beats every leaderboard row" claim came from it and was wrong.
 
 Gradient baselines. LoRA r16 on all stacked_xf matrices (`runs/ft_lora_r16_lr1e-4`, 4.1M trainable numbers,
 6 minutes, 3 epochs, early stopping on a 15 % practice dev split): **SEALED CRPS 0.10573 (-16.82 %), MASE 3.0045
-(-15.95 %)**, unseen series -16.90 %; better than every leaderboard row including Auto_ETS (0.1110).
+(-15.95 %)**, unseen series -16.90 %; rank 10 of 163 on the full leaderboard (ahead of Auto_ETS 0.1110).
 
 Full fine-tuning (`runs/ft_full_lr1e-5`, 196.7M trainable numbers, batch 64, 3 epochs, 7 minutes):
 **SEALED CRPS 0.10719 (-15.67 %), MASE 3.0348 (-15.10 %)**, unseen series -15.38 %.

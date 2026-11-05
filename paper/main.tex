@@ -31,20 +31,22 @@ Tomas Bata University in Zl\'in, Czech Republic}
 \maketitle
 
 \begin{abstract}
-LLM agents have recently improved a small language model by reading and rewriting its weights directly, without
+LLM agents have recently improved a small language model by reading and rewriting its weights, without
 gradient descent. We ask whether this transfers to time series foundation models and how it compares with
-fine-tuning. In our setup, an agent receives the weights of TimesFM~2.5 (200M parameters), a sandboxed Python kernel
-and 50 forward passes on practice data, and must improve its forecasts of annual business and economic series (M4
+fine-tuning. An agent receives the weights of TimesFM~2.5 (200M parameters), a sandboxed Python kernel
+and 50 forward passes on practice data, and must improve its forecasts of annual series (M4
 Yearly in GIFT-Eval) through targeted, justified weight edits; test windows and a fifth of the series stay sealed.
-Both agents we tested, Claude Sonnet~5.5 and GPT-6 Astra, found the failure themselves (trends are damped to a
-quarter of their recent slope) and localised it to the last MLP layers with knock-out and control experiments; their
-selections share two neurons of the last layer. Sonnet built a two-neuron linear correction channel, later fitted to the practice
-data, that lowers sealed CRPS by \numSonnetdCRPSAbs\,\% but makes M4 Monthly \numSonnetSideMonthlyAbs\,\% and M4 Hourly
-\numSonnetSideHourlyAbs\,\% worse. Astra chose 35 neurons from synthetic probes alone and froze its edit before a
-held-out confirmation; it lowers CRPS by only \numAstradCRPSAbs\,\% but is the only method that harms none of eleven
-other datasets. LoRA and full fine-tuning on the same data and layers gain most on the target (\numLoradCRPS\,\% and
-\numFulldCRPS\,\%) at the price of small losses elsewhere. All gains transfer to never-seen series. Agent weight editing
-yields explained, causally tested repairs, but in this graded failure it does not match fine-tuning on accuracy.
+Both agents, Claude Sonnet~5.5 and GPT-6 Astra, found the failure themselves (trends are damped to a
+quarter of their recent slope) and localised it to the last MLP layers with knock-outs and controls.
+Sonnet built a two-neuron correction channel and fitted its readout by ridge regression on practice target values;
+this lowers the sealed continuous ranked probability score (CRPS) by \numSonnetdCRPSAbs\,\% but raises it by
+\numSonnetSideMonthlyAbs\,\% on M4 Monthly and \numSonnetSideHourlyAbs\,\% on M4 Hourly. Astra chose 35 neurons from
+synthetic probes alone, including two of the gate neurons Sonnet identified, and froze its edit before a held-out
+confirmation; it lowers CRPS by \numAstradCRPSAbs\,\% but is the only method with no worsening beyond two standard
+errors on eleven other datasets. LoRA and full fine-tuning on the same data and layers lower CRPS by
+\numLoradCRPSAbs\,\% and \numFulldCRPSAbs\,\% but worsen several other datasets. All gains transfer to never-seen
+series, although practice scores overstated them. Agent weight editing yields explained, causally tested repairs;
+on this task, fine-tuning is more accurate.
 \keywords{Time series foundation models \and Model editing \and LLM agents \and Interpretability \and Forecasting}
 \end{abstract}
 
@@ -63,8 +65,9 @@ We transfer this setup to forecasting and ask: (i) can an LLM agent find out \em
 fails on a domain, using only its weights and a few forward passes; (ii) does its repair hold on a sealed test; and
 (iii) how does it compare with gradient fine-tuning on the same data, on the target and on tasks it was not meant to
 change? We pick a setting where all three can be measured cleanly: TimesFM~2.5~\cite{timesfm25} on the M4 Yearly test
-of GIFT-Eval~\cite{aksu2024gifteval,makridakis2020m4}, which the model did not see in training and where plain
-exponential smoothing beats it (CRPS \numEtsCRPS{} vs.\ \numOrigCRPS).
+of GIFT-Eval~\cite{aksu2024gifteval,makridakis2020m4}, which the model did not see in training, where plain
+exponential smoothing beats it (CRPS \numEtsCRPS{} vs.\ \numOrigCRPS) and where it ranks only \numOrigRank{}th of
+\numLbEntries{} leaderboard entries.
 
 Our contributions are a harness that lets an LLM edit a forecasting model's weights under the rules
 of~\cite{sparks2026} with sealed test windows and sealed series; two agent runs (Claude Sonnet~5.5 and GPT-6 Astra)
@@ -245,7 +248,8 @@ these numbers from the saved forecasts; the agent's report was accurate througho
 \includegraphics[width=\textwidth]{figures/fig_practice.pdf}
 \caption{(a) Practice CRPS change of each candidate edit at the forward pass where it was tested; dashed: the
 submitted edit on the sealed test. (b) Submitted edits on all practice series for windows ending $k$ years before the
-end of the series, and on the sealed test. Agents tuned on $k=6,7$; the fine-tuned models trained on 6, 12, 18, 24.}
+end of the series, and on the sealed test. Sonnet tuned on $k=6,7$, Astra on $k=6$; the fine-tuned models trained
+on 6, 12, 18, 24.}
 \label{fig:practice}
 \end{figure}
 
@@ -263,15 +267,17 @@ largest rank of a change. WAPE is GIFT-Eval's ND. $^\dagger$GIFT-Eval leaderboar
 \end{table}
 
 \textbf{The agent edit holds on the sealed test} (Table~\ref{tab:sealed}). Sonnet's edit lowers CRPS from
-\numOrigCRPS{} to \numSonnetCRPS{} and MASE from \numOrigMASE{} to \numSonnetMASE{}, closes \numSonnetGapClosed\,\% of
-the CRPS gap to AutoETS and ranks the edited model above TimesFM~3 and every other foundation model on the leaderboard
-except Chronos-2. The gain is the same on never-seen series (\numSonnetUnseen\,\%) as on practice series
+\numOrigCRPS{} to \numSonnetCRPS{} and MASE from \numOrigMASE{} to \numSonnetMASE{} and closes \numSonnetGapClosed\,\%
+of the CRPS gap to AutoETS. On the GIFT-Eval leaderboard for M4 Yearly this moves TimesFM~2.5 from rank
+\numOrigRank{} to rank \numSonnetLbRank{} of \numLbEntries{} entries, ahead of TimesFM~3. The gain is the same on never-seen series (\numSonnetUnseen\,\%) as on practice series
 (\numSonnetPractice\,\%), and all six M4 categories improve. Astra's much smaller edit lowers CRPS to
 \numAstraCRPS{} (\numAstradCRPS\,\%, MASE \numAstradMASE\,\%), again equally on unseen series (\numAstraUnseen\,\%).
 
 \textbf{Gradient fine-tuning does better.} LoRA reaches \numLoraCRPS{} (\numLoradCRPS\,\%) and full fine-tuning
-\numFullCRPS{} (\numFulldCRPS\,\%), both ahead of every leaderboard entry, with the same gains on unseen series. The
-best agent edit recovers about two thirds of LoRA's improvement.
+\numFullCRPS{} (\numFulldCRPS\,\%), with the same gains on unseen series; that is rank \numLoraLbRank{} and
+\numFullLbRank{} of \numLbEntries, ahead of AutoETS, Chronos-2 and TimesFM~3, although several ensembles, agentic
+systems and the best zero-shot model, \numBestZsName{} (\numBestZsCRPS), score lower still. The best agent edit
+recovers about two thirds of LoRA's improvement.
 
 \textbf{The agents' practice estimates were optimistic.} Sonnet estimated $-18.6\,\%$ on its held-out practice items
 at $o=6$, or about $-16\,\%$ after reweighting to the test's length distribution; the sealed result is
@@ -334,7 +340,8 @@ economic series and hurts seasonal and noisy high-frequency series, where the or
 TimesFM~2.5 receives no frequency information, so such an edit cannot switch itself off. Astra fixed a confirmation set
 in advance, selected neurons from synthetic contrasts without looking at scores, kept their output orthogonal to the
 trend direction unchanged, and tested negative controls. Its edit acts only where the network itself signals an
-emerging trend, which is why it is harmless elsewhere, and its practice estimate was the less optimistic of the two.
+emerging trend, which plausibly explains why it is harmless elsewhere, and its practice estimate missed the sealed
+result by fewer points.
 Both styles found the same mechanism; they differ in how far the repair generalises beyond it.
 
 \textbf{Understanding or fitting.} Roughly four points of the Sonnet edit's practice gain came after it began to fit

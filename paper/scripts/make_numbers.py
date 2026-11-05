@@ -130,6 +130,21 @@ def main():
             m[f"{NAME[k]}Cov"] = fmt(get(bh, k, "coverage_10_90"), ".2f")
             m[f"{NAME[k]}Below"] = fmt(get(bh, k, "share_median_below_actual"), ".2f")
 
+    # rank among all GIFT-Eval entries for m4_yearly (1 = best); an edited model is ranked as if it were one more entry
+    fl = DATA / "leaderboard_full_m4_yearly.csv"
+    if fl.exists():
+        full = pd.read_csv(fl, comment="#")
+        m["LbEntries"] = str(len(full))
+        rank = lambda v: str(int(1 + (full.crps < v - 1e-9).sum()))
+        m["OrigRank"] = rank(get(sealed, "original", "crps"))
+        for k in ("sonnet", "astra", "lora", "full"):
+            m[f"{NAME[k]}LbRank"] = rank(get(sealed, k, "crps")) if get(sealed, k, "crps") is not None else TBD
+        m["EtsRank"] = rank(float(full[full.model == "Auto_ETS"].crps.iloc[0]))
+        zs = full[(full.model_type.isin(["zero-shot", "pretrained"])) & (full.testdata_leakage == "No")]
+        best = zs.iloc[0]
+        m["BestZsName"] = best.model.replace("_", " ").replace("Moirai large", "Moirai (large)")
+        m["BestZsCRPS"] = f"{best.crps:.4f}"
+
     # unsigned versions of every signed percentage, for sentences such as "lowers CRPS by 11.1 %"
     for k, v in list(m.items()):
         if v.startswith("$-$") or v.startswith("+"):

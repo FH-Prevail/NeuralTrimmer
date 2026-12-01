@@ -157,7 +157,7 @@ paper; Aghdaie's assumed from his FH Steyr e-mail; all to be confirmed). The vid
 Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
 
 IDA 2027 abstract REGISTERED 2026-11-05 in Microsoft CMT (https://cmt3.research.microsoft.com/IDA2027), **Paper ID 4**,
-six authors, all values in `paper/submission/ida2027_cmt_form.md`. FULL PAPER UPLOADED 2026-12-01 (see the status below); Sina entered his conflict domains the same day. Still to do: make the repo public (website: full paper 5 Dec AOE; the
+six authors, all values in `paper/submission/ida2027_cmt_form.md` (local only, not in the public repo). FULL PAPER UPLOADED 2026-12-01 (see the status below); Sina entered his conflict domains and the repo was made public the same day (website: full paper 5 Dec AOE; the
 "29 Nov 13:00 CET" shown in CMT was the abstract deadline, editing was still open on 1 Dec). The AI-use paragraph stays where it is (Sina's decision, 2026-11-05).
 
 ## Status (2026-12-01): paper revised before the full-paper upload
@@ -197,7 +197,13 @@ IDA deadline checked on ida2027.eu: 5 Dec 2026 AOE, no extension. Facts found on
   2611.08647, tabular FMs 2611.20174, EEG/ECG 2611.13758, ICL vs fine-tuning 2611.26841, ...); none edits a forecasting
   model. TSFM steering/ablation existed before (Wilinski et al. ICML 2025, Bao et al. 2602.01605).
 
-Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_models_tunning; Sina will make it public; this folder is its own git repo; commits as
+Repository: PUBLIC GitHub `FH-Prevail/NeuralTrimmer` since 2026-12-01. It is a fresh repository with a rewritten
+history: at Sina's request `paper/submission/` (CMT form sheet with the co-authors' e-mail addresses) and one
+co-author address in a LaTeX comment were removed from every commit before publishing; `paper/submission/` is now
+local only and ignored, so never `git add -f` it. The old repository with the full history stays private as
+`FH-Prevail/NeuralTrimmer-private-archive` (earlier name: foundation_models_tunning); a bundle of it and a copy of the
+folder are in `~/.local/share/neuraltrimmer/backup/`. No secrets were found in files or history (scan of 2026-12-01).
+Before pushing anything new, remember it is public at once. (This folder is its own git repo; commits as
 Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,
 submitted edits and results; drops `.venv`, downloaded data, agents' intermediate files and fine-tuned tensors.
 

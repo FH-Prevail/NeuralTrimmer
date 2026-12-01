@@ -31,3 +31,5 @@ paper/**/*.fls
 paper/**/*.log
 paper/**/*.out
 paper/**/*.synctex.gz
+# submission bookkeeping (CMT form values, co-authors' e-mail addresses): local only, never in the public repo
+paper/submission/

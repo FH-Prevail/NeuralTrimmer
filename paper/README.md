@@ -2,7 +2,8 @@
 
 Paper for **IDA 2027** (Pisa, 21-23 April 2027; abstract 28 Nov 2026, paper 5 Dec 2026 AOE; Springer LNCS, 10-12
 pages including references, single-blind): `main.pdf` (12 pages), source `main.tex`, bibliography `refs.bib`, class
-`llncs.cls`. Registered in CMT as Paper ID 4; what to do at upload: `submission/ida2027_cmt_form.md`.
+`llncs.cls`. Registered in CMT as Paper ID 4; full paper uploaded on 2026-12-01 (the form values are kept outside the
+public repository).
 
 Numbers in the text and tables come from `generated/numbers.tex` and `generated/tab_*.tex`, which are written from
 `data/` by a script. Do not type numbers into `main.tex` if a macro can carry them: change the data or the scripts
@@ -108,7 +109,8 @@ structural points are one run per agent and one target dataset, which only new a
 - [ ] Affiliation of A. Aghdaie (assumed from his e-mail); ORCIDs (optional).
 - [ ] Authors to confirm the paragraph "Use of AI tools" (it now also mentions that Claude Code and Codex were used
       to check and edit the manuscript).
-- [ ] Replace the abstract in CMT (Paper ID 4) with the revised one and upload `main.pdf`
-      (`submission/ida2027_cmt_form.md`).
-- [ ] Make https://github.com/FH-Prevail/NeuralTrimmer public (cited in the paper; transcripts were checked for
-      personal data on 2026-11-04: none found; `CLAUDE.md` and `paper/submission/` contain names and e-mail addresses).
+- [x] Replace the abstract in CMT (Paper ID 4) with the revised one and upload `main.pdf` (done 2026-12-01; the file
+      stored in CMT was downloaded again and is identical to `main.pdf`).
+- [x] Make https://github.com/FH-Prevail/NeuralTrimmer public (done 2026-12-01; cited in the paper; transcripts were
+      checked for personal data on 2026-11-04 and the whole history for credentials on 2026-12-01: none found; the
+      submission form sheet with the co-authors' e-mail addresses was taken out of the repository and its history).

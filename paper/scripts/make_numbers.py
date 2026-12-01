@@ -62,6 +62,7 @@ def main():
         c = col[col.method == k].set_index("dataset")
         for d in big_sets:
             m[f"{NAME[k]}Side{tag[d]}"] = fmt(get(c, d, "crps_change_pct"), ".1f", True)
+            m[f"{NAME[k]}Side{tag[d]}SE"] = fmt(get(c, d, "crps_se_pct"), ".1f")
         # window-weighted mean CRPS change over the 11 other datasets, and how many got worse beyond 2 SE
         if len(c):
             m[f"{NAME[k]}SideWorse"] = str(int(((c.crps_change_pct - 2 * c.crps_se_pct) > 0).sum()))
@@ -130,6 +131,119 @@ def main():
             m[f"{NAME[k]}Cov"] = fmt(get(bh, k, "coverage_10_90"), ".2f")
             m[f"{NAME[k]}Below"] = fmt(get(bh, k, "share_median_below_actual"), ".2f")
 
+    # sealed test by M4 category: the range over the six categories and the Micro category on its own
+    cat = DATA / "sealed_by_category.csv"
+    if cat.exists():
+        sc = pd.read_csv(cat)
+        sc = sc[sc.category != "unknown"]
+        for k in ("sonnet", "astra", "lora", "full"):
+            c = sc[sc.method == k].set_index("category")
+            n = NAME[k]
+            m[f"{n}CatBest"] = fmt(float(c.crps_change_pct.min()), ".1f", True)
+            m[f"{n}CatWorst"] = fmt(float(c.crps_change_pct.max()), ".1f", True)
+            m[f"{n}CatImproved"] = str(int((c.crps_change_pct < 0).sum()))
+            m[f"{n}Micro"] = fmt(get(c, "Micro", "crps_change_pct"), ".1f", True)
+            m[f"{n}MicroSE"] = fmt(get(c, "Micro", "crps_se_pct"), ".1f")
+            m[f"{n}MicroMASE"] = fmt(get(c, "Micro", "mase_change_pct"), ".1f", True)
+            rest = c.drop(index="Micro").crps_change_pct
+            m[f"{n}RestBest"] = fmt(float(rest.min()), ".1f", True)
+            m[f"{n}RestWorst"] = fmt(float(rest.max()), ".1f", True)
+        m["MicroSeries"] = big(float(sc[(sc.method == "astra") & (sc.category == "Micro")].n.iloc[0]))
+        m["MicroShare"] = fmt(100 * float(sc[(sc.method == "astra") & (sc.category == "Micro")].n.iloc[0])
+                              / float(sc[sc.method == "astra"].n.sum()), ".0f")
+
+    # the failure signature of the unedited model on all practice series at origin 6 (logged by the forward tool)
+    fp = DATA / "agent_forward_passes.csv"
+    if fp.exists():
+        p = pd.read_csv(fp)
+        row = p[(p.type == "forecast") & (p["items"] == "all") & (p.origins.astype(str) == "6") & p.crps_original.notna()]
+        if len(row):
+            row = row.iloc[0]
+            m["PracWindows"] = big(float(row.windows))
+            m["PracTrend"] = fmt(float(row.slope_ratio_original), ".2f")
+            m["PracActualTrend"] = fmt(float(row.actual_slope_ratio), ".2f")
+            m["PracBelow"] = fmt(100 * float(row.share_median_below_actual_original), ".0f")
+            m["PracCov"] = fmt(100 * float(row.coverage_original), ".0f")
+
+    # sealed test by length of the series history (written by make_figures.py)
+    bl = DATA / "sealed_by_length.csv"
+    if bl.exists():
+        b_all = pd.read_csv(bl)
+        b = b_all[b_all.windows == "sealed"]
+        pc = b_all[(b_all.windows == "origin6") & (b_all.history_length == "33-48")].set_index("method")
+        for k in ("sonnet", "astra", "lora", "full"):   # practice windows at origin 6 with 33-48 context values
+            m[f"{NAME[k]}PracCrit"] = fmt(get(pc, k, "crps_change_pct"), ".1f", True)
+        tags = {"<=20": "Short", "21-32": "Mid", "33-48": "Crit", "49-80": "Long", ">80": "VLong"}
+        for lab, ltag in tags.items():
+            d = b[b.history_length == lab].set_index("method")
+            m[f"Len{ltag}Series"] = big(float(d.n.iloc[0]))
+            m[f"Len{ltag}Share"] = fmt(float(d.share_pct.iloc[0]), ".0f")
+            m[f"ActualTrend{ltag}"] = fmt(float(d.actual_trend_carried.iloc[0]), ".2f")
+            for k in ("original", "sonnet", "astra", "lora", "full"):
+                m[f"{NAME[k]}Trend{ltag}"] = fmt(get(d, k, "trend_carried"), ".2f")
+                if k != "original":
+                    m[f"{NAME[k]}Len{ltag}"] = fmt(get(d, k, "crps_change_pct"), ".1f", True)
+                    m[f"{NAME[k]}Len{ltag}SE"] = fmt(get(d, k, "crps_se_pct"), ".1f")
+        upto32 = b[(b.method == "original") & b.history_length.isin(["<=20", "21-32"])]
+        m["LenUpToMidShare"] = fmt(float(upto32.share_pct.sum()), ".0f")
+        m["LenUpToMidSeries"] = big(float(upto32.n.sum()))
+
+    # location-shift counterfactual and interval widths on the sealed test (written by make_figures.py)
+    ls = DATA / "sealed_location_shift.csv"
+    if ls.exists():
+        s_ = pd.read_csv(ls).set_index("method")
+        for k in ("original", "sonnet", "astra", "lora", "full"):
+            m[f"{NAME[k]}Width"] = fmt(get(s_, k, "mean_scaled_width_10_90"), ".1f")
+            if k != "original":
+                m[f"{NAME[k]}ShiftOnly"] = fmt(get(s_, k, "crps_change_location_shift_only_pct"), ".1f", True)
+
+    # the Sonnet agent's saved intermediate candidates on the sealed test (retro_candidates.py), and the side-effect
+    # panel of the last candidate before any regression on target values
+    cd = DATA / "sonnet_candidates.csv"
+    if cd.exists():
+        c = pd.read_csv(cd).set_index("candidate")
+        for cand, ctag in (("v2", "Vtwo"), ("v3a", "Vthreea"), ("v3b", "Vthreeb"), ("v4b", "Vfourb"), ("final", "Vfinal")):
+            m[f"Cand{ctag}Practice"] = fmt(get(c, cand, "practice_crps_change_pct"), ".1f", True)
+            m[f"Cand{ctag}Sealed"] = fmt(get(c, cand, "sealed_crps_change_pct"), ".1f", True)
+            m[f"Cand{ctag}SealedSE"] = fmt(get(c, cand, "sealed_crps_se_pct"), ".1f")
+            m[f"Cand{ctag}MASE"] = fmt(get(c, cand, "sealed_mase_change_pct"), ".1f", True)
+            m[f"Cand{ctag}Unseen"] = fmt(get(c, cand, "sealed_unseen_crps_change_pct"), ".1f", True)
+            m[f"Cand{ctag}Crit"] = fmt(get(c, cand, "sealed_crps_change_pct_len_33to48"), ".1f", True)
+            m[f"Cand{ctag}CritSE"] = fmt(get(c, cand, "sealed_crps_se_pct_len_33to48"), ".1f")
+            m[f"Cand{ctag}Trend"] = fmt(get(c, cand, "sealed_trend_carried"), ".2f")
+            if "vs_final_crps_diff_pct" in c.columns:
+                m[f"Cand{ctag}VsFinal"] = fmt(get(c, cand, "vs_final_crps_diff_pct"), ".1f", True)
+                m[f"Cand{ctag}VsFinalSE"] = fmt(get(c, cand, "vs_final_crps_se_pct"), ".1f")
+    rc = DATA / "retro" / "collateral_sonnet_v3a.json"
+    if rc.exists():
+        import json
+        r_ = json.loads(rc.read_text())
+        worse = 0
+        for d, tg in tag.items():
+            pr = (r_.get(d) or {}).get("paired")
+            m[f"CandVthreeaSide{tg}"] = fmt(pr["crps_rel_change_pct"] if pr else None, ".1f", True)
+        done = [v["paired"] for v in r_.values() if "paired" in v]
+        m["CandVthreeaSideWorse"] = str(sum(p["crps_rel_change_pct"] - 2 * 100 * p["crps_diff_se"] / p["crps_ref"] > 0
+                                             for p in done))
+        m["CandVthreeaSideDone"] = str(len(done))
+
+    # a one-constant drift correction of the unedited forecasts (no weight edit), written by make_figures.py
+    db = DATA / "drift_correction_baseline.csv"
+    if db.exists():
+        d_ = pd.read_csv(db).set_index("windows")
+        m["DriftC"] = fmt(float(d_.c.iloc[0]), ".2f")
+        for lab, dtag in (("practice, origin 6 (c chosen here)", "Practice"), ("sealed test", "Sealed"),
+                          ("sealed, history 33-48", "Crit")):
+            m[f"Drift{dtag}"] = fmt(get(d_, lab, "crps_change_pct"), ".1f", True)
+            m[f"Drift{dtag}SE"] = fmt(get(d_, lab, "crps_se_pct"), ".1f")
+
+    # headroom: AutoETS against the unedited model, on practice windows (origin 6) and on the sealed test (leaderboard)
+    hr = DATA / "headroom_practice_origin6.json"
+    if hr.exists():
+        import json
+        m["HeadroomCRPS"] = fmt(-float(json.loads(hr.read_text())["ets_minus_timesfm"]["crps_rel_change_pct"]), ".1f")
+    m["EtsGapCRPS"] = fmt(100 * gap / get(sealed, "original", "crps"), ".1f")
+
     # rank among all GIFT-Eval entries for m4_yearly (1 = best); an edited model is ranked as if it were one more entry
     fl = DATA / "leaderboard_full_m4_yearly.csv"
     if fl.exists():
@@ -183,23 +297,39 @@ def main():
     t += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "tab_sealed.tex").write_text("\n".join(t) + "\n")
 
-    # Table: side effects
+    # Table: side effects. Target row first, then the eleven other datasets by size. Bold: worse than the original
+    # by more than two standard errors; italic: better by more than two.
     pretty = {"m4_quarterly": "M4 Quarterly", "m4_monthly": "M4 Monthly", "m4_weekly": "M4 Weekly",
               "m4_hourly": "M4 Hourly", "hospital": "Hospital", "covid_deaths": "COVID deaths",
-              "us_births/M": "US births (M)", "us_births/W": "US births (W)", "saugeenday/M": "Saugeen (M)",
-              "saugeenday/W": "Saugeen (W)", "hierarchical_sales/W": "Hier. sales (W)"}
+              "us_births/M": "US births, monthly", "us_births/W": "US births, weekly",
+              "saugeenday/M": "Saugeen, monthly", "saugeenday/W": "Saugeen, weekly",
+              "hierarchical_sales/W": "Hierarchical sales, weekly"}
     keys = [k for k in ("sonnet", "astra", "lora", "full")]
     head = {"sonnet": "Sonnet edit", "astra": "Astra edit", "lora": "LoRA", "full": "Full FT"}
+
+    def cell(change, se):
+        if change is None or not np.isfinite(change):
+            return TBD
+        txt = fmt(float(change), ".1f", True)
+        if se is not None and np.isfinite(se):
+            if change - 2 * se > 0:
+                return r"\textbf{" + txt + "}"
+            if change + 2 * se < 0:
+                return r"\textit{" + txt + "}"
+        return txt
+
     order = col.drop_duplicates("dataset").sort_values("windows", ascending=False)
-    t = [r"\begin{tabular}{@{}lrr" + "r" * len(keys) + r"@{}}", r"\toprule",
-         r"Dataset & windows & CRPS orig. & " + " & ".join(head[k] for k in keys) + r" \\", r"\midrule"]
+    t = [r"\begin{tabular}{@{}lr" + "r" * len(keys) + r"@{}}", r"\toprule",
+         r"Dataset & windows & " + " & ".join(head[k] for k in keys) + r" \\", r"\midrule",
+         "M4 Yearly (target) & " + big(get(sealed, "original", "n")) + " & "
+         + " & ".join(cell(get(sealed, k, "crps_change_pct"), get(sealed, k, "crps_se_pct")) for k in keys) + r" \\",
+         r"\midrule"]
     for _, r in order.iterrows():
         vals = []
         for k in keys:
             v = col[(col.method == k) & (col.dataset == r.dataset)]
-            vals.append(fmt(float(v.crps_change_pct.iloc[0]), ".1f", True) if len(v) else TBD)
-        t.append(f"{pretty.get(r.dataset, r.dataset)} & {r.windows:,} & {r.crps_original:.4f} & ".replace(",", "{,}")
-                 + " & ".join(vals) + r" \\")
+            vals.append(cell(float(v.crps_change_pct.iloc[0]), float(v.crps_se_pct.iloc[0])) if len(v) else TBD)
+        t.append(f"{pretty.get(r.dataset, r.dataset)} & {big(float(r.windows))} & " + " & ".join(vals) + r" \\")
     t += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "tab_side_effects.tex").write_text("\n".join(t) + "\n")
     print(f"{len(m)} macros, {sum(TBD in v for v in m.values())} still TBD ->", OUT)

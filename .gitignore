@@ -14,6 +14,9 @@ data/practice/
 runs/*/work/*
 !runs/*/work/notes.md
 !runs/*/work/edited/
+# the Sonnet agent's saved candidates v2, v3a, v3b, v4b (13 MB each): scored in retrospect by
+# paper/scripts/retro_candidates.py, so they belong to the results (best_5 is identical to edited/)
+!runs/s55_max_p50/work/best_[1-4]/
 runs/*/harness_ro/
 # fine-tuned tensors are ~790 MB per run; finetune.py recreates them
 runs/ft_*/work/

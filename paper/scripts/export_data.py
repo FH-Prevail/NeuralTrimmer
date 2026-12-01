@@ -158,6 +158,7 @@ def agent_tables():
 
         # usage and timing
         out_tok, in_tok, reason_tok, seconds, tool_attempts = 0, 0, 0, 0.0, 0
+        thread_last = None   # codex exec reports usage cumulated over a thread (= one conversation of the harness)
         for f in sorted(glob.glob(str(d / "turns/*/run_*.json"))):
             r = json.loads(Path(f).read_text())
             seconds += r.get("seconds") or 0
@@ -167,12 +168,18 @@ def agent_tables():
                 out_tok += u.get("output_tokens") or 0
                 reason_tok += ((u.get("output_tokens_details") or {}).get("thinking_tokens") or 0)
                 in_tok += sum(u.get(k) or 0 for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
-            else:                 # codex exec
-                u = r.get("usage") or {}
-                out_tok += u.get("output_tokens") or 0
-                reason_tok += u.get("reasoning_output_tokens") or 0
-                in_tok += u.get("input_tokens") or 0
+            else:                 # codex exec: count each thread once, at its last record (the counters restart
+                u = r.get("usage") or {}   # when the harness opens a new conversation; output includes reasoning)
+                if thread_last and (u.get("input_tokens") or 0) < (thread_last.get("input_tokens") or 0):
+                    out_tok += thread_last.get("output_tokens") or 0
+                    reason_tok += thread_last.get("reasoning_output_tokens") or 0
+                    in_tok += thread_last.get("input_tokens") or 0
+                thread_last = u or thread_last
                 tool_attempts += r.get("tool_attempts") or 0
+        if thread_last:
+            out_tok += thread_last.get("output_tokens") or 0
+            reason_tok += thread_last.get("reasoning_output_tokens") or 0
+            in_tok += thread_last.get("input_tokens") or 0
         log = (d / "driver.log").read_text().splitlines()
         t_end = datetime.strptime(log[-1][1:20], "%Y-%m-%d %H:%M:%S")
         t_start = datetime.strptime(st["started"], "%Y-%m-%d %H:%M:%S")

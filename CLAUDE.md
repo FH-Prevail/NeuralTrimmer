@@ -157,9 +157,45 @@ paper; Aghdaie's assumed from his FH Steyr e-mail; all to be confirmed). The vid
 Claude Code and Codex subscriptions, never on a paid API; report time and tokens, never API prices.
 
 IDA 2027 abstract REGISTERED 2026-11-05 in Microsoft CMT (https://cmt3.research.microsoft.com/IDA2027), **Paper ID 4**,
-six authors, all values in `paper/submission/ida2027_cmt_form.md`. Still to do: upload the PDF (CMT shows
-"Submission: 29 Nov 2026 13:00 CET"; website: full paper 5 Dec AOE), Sina's conflict domains in CMT, make the repo
-public. The AI-use paragraph stays where it is (Sina's decision, 2026-11-05).
+six authors, all values in `paper/submission/ida2027_cmt_form.md`. FULL PAPER UPLOADED 2026-12-01 (see the status below); Sina entered his conflict domains the same day. Still to do: make the repo public (website: full paper 5 Dec AOE; the
+"29 Nov 13:00 CET" shown in CMT was the abstract deadline, editing was still open on 1 Dec). The AI-use paragraph stays where it is (Sina's decision, 2026-11-05).
+
+## Status (2026-12-01): paper revised before the full-paper upload
+
+`paper/main.pdf` (12 pages) was checked against the logs, reviewed twice by Codex (gpt-6.1-sol, reports in
+`~/.local/share/neuraltrimmer/review/`) and revised; details in `paper/README.md` ("Revision of 1 December 2026").
+**Uploaded to CMT on 2026-12-01, 17:17 CET** (Paper 4: `main.pdf`, 501,813 bytes, sha256 `4582f375c0b0f835...`,
+downloaded again from CMT and hash-checked; abstract replaced with the revised one in
+`paper/submission/ida2027_cmt_form.md`). CMT keeps one file: if `main.pdf` changes before the deadline, upload again.
+How: a separate Brave window with a scratch profile (`--remote-debugging-port`, own `--class`), Sina logs in there,
+Playwright attaches over CDP; his own browser window cannot be driven.
+IDA deadline checked on ida2027.eu: 5 Dec 2026 AOE, no extension. Facts found on 2026-12-01 that correct the log above:
+
+- **Sonnet run and rule (a).** The agent regressed its readout on practice FUTURE values from pass 11 on: iterative
+  `HuberRegressor` at turn 140 (candidate v3b-1), closed-form ridge from pass 25 ("to stay clearly inside the
+  'analysis, not training' rule", turn 211); it also predicted candidates' CRPS offline from recorded activations
+  (partial simulation, rule (b)). The paper no longer says "within the letter of the rule".
+- **Retrospective sealed scores of its saved candidates** (`paper/scripts/retro_candidates.py`,
+  `paper/data/sonnet_candidates.csv`; best_1 = v2, best_2 = v3a, best_3 = v3b-1, best_4 = v4b, best_5 = submitted,
+  each verified against the forecasts saved in its forward pass): v2 -8.0 %, **v3a -11.8 %** (no regression on
+  targets; 0.6 points better than the submitted edit, SE 0.3), v3b -10.2 %, v4b -11.1 %, submitted -11.1 %. Fitting
+  raised practice gains 15.0 -> 19.3 % and nothing on the sealed test. v3a's side effects are almost as bad
+  (`paper/data/retro/collateral_sonnet_v3a.json`: Monthly +8.6 %, Hourly +73.3 %), so the damage is in the mechanism.
+- **History length** (`paper/data/sealed_by_length.csv`): gains come from series with <= 32 values; for the 6,174
+  series with 33-48 values Sonnet is +2.7 % (SE 1.2) and Astra +9.6 % (SE 0.7) WORSE, LoRA/full still -3.3/-2.7 %.
+  There the original model already carried 0.57 of the trend, actual values 0.47. Astra also worsens Micro (+3.5 %).
+- **Reference without weight edits** (`paper/data/drift_correction_baseline.csv`): unedited forecast + 0.85 x mean
+  yearly change per step (constant chosen on practice origin 6): practice -12.9 %, sealed -5.9 % (SE 0.3), and +7.2 %
+  on the 33-48 group. Sonnet's edit gains about twice that on the sealed test, Astra's less.
+- **Astra tokens**: codex usage counters are cumulative per thread; correct totals are 4.17M input / 57,883 output
+  (not 66.0M / 1.11M). Fixed in `paper/scripts/export_data.py`.
+- The Sonnet agent's "+4.2 %" for the hidden-readout-only ablation is correct on windows with context >= 13 (+2.1 %
+  on all 18,000); the earlier claim that it had mixed up numbers was wrong.
+- TimesFM 2.5 stores 231,289,280 parameters (196,715,200 in `stacked_xf`); its card lists GiftEvalPretrain, Wikimedia
+  pageviews, Google Trends and synthetic data. Side-effect SEs are over windows; us_births and saugeen are one series each.
+- Related work by 2026-12-01: about ten arXiv follow-ups to the Sparks post (WeightBench 2611.18553, IWIBench
+  2611.08647, tabular FMs 2611.20174, EEG/ECG 2611.13758, ICL vs fine-tuning 2611.26841, ...); none edits a forecasting
+  model. TSFM steering/ablation existed before (Wilinski et al. ICML 2025, Bao et al. 2602.01605).
 
 Repository: private GitHub `FH-Prevail/NeuralTrimmer` (renamed from foundation_models_tunning; Sina will make it public; this folder is its own git repo; commits as
 Sina / sina.mirshahi@fh-steyr.at via `git -c`, no AI co-author trailer). `.gitignore` keeps transcripts, notes,

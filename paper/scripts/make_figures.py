@@ -2,8 +2,8 @@
 
 Sized for Springer LNCS (text width 12.2 cm = 4.8 in). Fixed colour per method (common.METHODS), solid lines, the
 original model in neutral grey, values printed where a reader needs them. Output: paper/figures/*.pdf (vector) and
-a .png preview of each. Figures used in main.tex: fig_practice, fig_causal, fig_side_effects, fig_behaviour.
-Extra figures for slides and the repository: fig_leaderboard, fig_by_length, fig_finetune.
+a .png preview of each. Figures used in main.tex: fig_practice, fig_causal, fig_by_length.
+Extra figures for slides and the repository: fig_side_effects, fig_behaviour, fig_leaderboard, fig_finetune.
 """
 from __future__ import annotations
 
@@ -40,6 +40,8 @@ AGENT_SHORT = {   # labels of the Sonnet agent's candidate edits on the trajecto
     "v3a: feedback law (input features)": "v3a", "v3b-1: + hidden-state readout": "v3b",
     "v3c: 6 pairs (failed)": "v3c", "v4b: label-informed ridge": "v4b", "v5: strength 0.7 (final)": "final",
     "35 neurons, strength 8 (final)": "final"}
+LABEL_OFFSET = {"v1": (-4, 7), "v2": (-12, 2), "v3a": (-14, -2), "v3b": (3, -7), "v3c": (4, -1), "v4b": (-1, 6),
+                "final": (-5, 5)}   # points, relative to the marker
 
 
 def save(fig, name):
@@ -83,13 +85,20 @@ def panel_trajectory(ax):
         ax.plot(c["pass"], c["crps_change_pct"], "-o", color=COLOR[k], ms=3.2, lw=1.2, label=SHORT[k])
         if k in sealed.index:
             ax.axhline(sealed.loc[k, "crps_change_pct"], color=COLOR[k], lw=0.9, ls=(0, (4, 2)))
+        retro = DATA / "sonnet_candidates.csv"
+        if k == "sonnet" and retro.exists():
+            rc = pd.read_csv(retro)
+            ax.plot(rc["forward_pass"], rc["sealed_crps_change_pct"], "D", ms=3.4, mfc="white", mec=COLOR[k], mew=1.0,
+                    zorder=4)
         for _, r in c.iterrows():
             if r["label"] in AGENT_SHORT:
-                ax.annotate(AGENT_SHORT[r["label"]], (r["pass"], r["crps_change_pct"]), xytext=(2.5, 2.5),
-                            textcoords="offset points", fontsize=5.8, color=MUTED)
+                name = AGENT_SHORT[r["label"]]
+                ax.annotate(name, (r["pass"], r["crps_change_pct"]), xytext=LABEL_OFFSET.get(name, (2.5, 2.5)),
+                            textcoords="offset points", fontsize=6.3, color=INK, zorder=5,
+                            bbox=dict(facecolor="white", edgecolor="none", pad=0.4))
     ax.axhline(0, color=MUTED, lw=0.6)
     ax.set_xlim(0, 52)
-    ax.set_ylim(-22, 26)
+    ax.set_ylim(-26, 26)
     ax.set_xlabel("forward pass (budget 50)")
     ax.set_ylabel("CRPS change (%)")
     ax.set_title("(a) tested edits on practice windows")
@@ -104,14 +113,14 @@ def panel_origins(ax, w, fc):
         ax.plot(xs, ys, "-o", color=COLOR[k], ms=3, label=SHORT[k])
     ax.axhline(0, color=MUTED, lw=0.6)
     ax.set_xticks(xs, ["test"] + [str(o) for o in PRACTICE_ORIGINS])
-    ax.set_xlabel("window ends $k$ years before the series end")
+    ax.set_xlabel("history ends $o$ years before the series end")
     ax.set_ylabel("CRPS change (%)")
     ax.set_title("(b) submitted edits by forecast window")
 
 
 def fig_practice(w, fc):
     have_raw = w is not None and "original" in fc
-    fig, axes = plt.subplots(1, 2 if have_raw else 1, figsize=(TW, 2.05) if have_raw else (TW * 0.55, 2.05))
+    fig, axes = plt.subplots(1, 2 if have_raw else 1, figsize=(TW, 1.75) if have_raw else (TW * 0.55, 1.75))
     axes = np.atleast_1d(axes)
     panel_trajectory(axes[0])
     keys = ["sonnet", "astra"]
@@ -119,8 +128,12 @@ def fig_practice(w, fc):
         panel_origins(axes[1], w, fc)
         keys = present(EDITORS, fc)
     handles = [plt.Line2D([], [], color=COLOR[k], marker="o", ms=3, lw=1.2, label=SHORT[k]) for k in keys]
-    handles.append(plt.Line2D([], [], color=INK, lw=0.9, ls=(0, (4, 2)), label="agent edit on the sealed test"))
-    fig.legend(handles=handles, loc="lower center", ncol=len(handles), bbox_to_anchor=(0.5, -0.06), fontsize=6.3)
+    handles.append(plt.Line2D([], [], color=INK, lw=0.9, ls=(0, (4, 2)), label="submitted, sealed"))
+    if (DATA / "sonnet_candidates.csv").exists():
+        handles.append(plt.Line2D([], [], color=COLOR["sonnet"], marker="D", ms=3.4, mfc="white", mew=1.0, lw=0,
+                                  label="candidate, sealed"))
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), bbox_to_anchor=(0.5, -0.06), fontsize=6.3,
+               columnspacing=1.1, handlelength=1.7)
     fig.tight_layout(w_pad=1.2, rect=(0, 0.05, 1, 1))
     save(fig, "fig_practice")
 
@@ -215,8 +228,8 @@ def fig_behaviour(w, fc):
     pd.DataFrame([{"method": k, "trend_carried": v[0], "coverage_10_90": v[1], "share_median_below_actual": v[2],
                    "actual_trend_carried": actual} for k, v in stats.items()]).to_csv(DATA / "behaviour_sealed.csv",
                                                                                      index=False)
-    fig = plt.figure(figsize=(TW, 3.7))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.05], hspace=0.7, wspace=0.32)
+    fig = plt.figure(figsize=(TW, 3.3))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1, 1.0], hspace=0.78, wspace=0.32)
     titles = [f"(a) trend carried forward\n(dashed: actual, {actual:.2f})", "(b) 10-90 % coverage\n(dashed: nominal, 0.80)",
               "(c) medians below actual\n(dashed: unbiased, 0.50)"]
     refs = [actual, 0.8, 0.5]
@@ -226,8 +239,8 @@ def fig_behaviour(w, fc):
         x = np.arange(len(keys))
         ax.bar(x, vals, color=[COLOR[k] for k in keys], width=0.7)
         for xi, v in zip(x, vals):
-            ax.text(xi, v + 0.02, f"{v:.2f}", ha="center", fontsize=5.8, color=INK,
-                    bbox=dict(facecolor="white", edgecolor="none", pad=0.2))
+            ax.text(xi, v + 0.025, f"{v:.2f}", ha="center", va="bottom", fontsize=6.3, color=INK, zorder=5,
+                    bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
         ax.axhline(refs[i], color=INK, lw=0.8, ls=(0, (4, 2)), zorder=3)
         ax.set_xticks(x, [SHORT[k].replace(" edit", "") for k in keys], rotation=35, ha="right", fontsize=6.2)
         ax.set_title(titles[i])
@@ -257,8 +270,8 @@ def fig_behaviour(w, fc):
             ax.plot(np.arange(n - 1, n + 6), np.r_[hh[-1], fc[k]["sealed"][i, :, 4]], color=COLOR[k], lw=1.2)
         ax.axvline(n - 0.5, color=GRID, lw=0.8)
         ax.set_xticks([])
-        ax.tick_params(labelsize=5.8)
-        ax.set_title(f"({'def'[j]}) series {ids[i]}", fontsize=7)
+        ax.tick_params(labelsize=6.3)
+        ax.set_title(f"({'def'[j]}) series {ids[i]}", fontsize=7.5)
     handles = [plt.Line2D([], [], color=INK, lw=1.0, label="history"),
                plt.Line2D([], [], color=INK, lw=1.0, ls=(0, (2, 1.5)), label="actual")]
     handles += [plt.Line2D([], [], color=COLOR[k], lw=1.2, label=SHORT[k].replace(" edit", "")) for k in keys]
@@ -290,27 +303,87 @@ def fig_leaderboard():
     save(fig, "fig_leaderboard")
 
 
+LENGTH_BINS = [(0, 20, "≤20"), (21, 32, "21–32"), (33, 48, "33–48"), (49, 80, "49–80"), (81, 10 ** 6, ">80")]
+
+
+def trend_ratio(w, med):
+    """Per sealed series: slope of the median forecast (mean of (median_h - last)/h) over the slope of the last six
+    values, as in the forward tool; NaN where the recent slope is zero."""
+    last, rs = w["sealed_last"], w["sealed_recent_slope"]
+    steps = np.arange(1, med.shape[1] + 1)
+    has = np.abs(rs) > 1e-9 * np.maximum(1.0, np.abs(last))
+    with np.errstate(divide="ignore", invalid="ignore"):
+        return np.where(has, ((med - last[:, None]) / steps).mean(1) / rs, np.nan)
+
+
 def fig_by_length(w, fc):
+    """Sealed test by length of the series history: (a) CRPS change with two standard errors, (b) trend carried
+    forward. Writes data/sealed_by_length.csv."""
     if w is None or "original" not in fc:
         return
     L = w["sealed_ctxlen"]
-    bins = [(0, 20, "13-20"), (21, 32, "21-32"), (33, 48, "33-48"), (49, 80, "49-80"), (81, 10**6, ">80")]
     ref = series_metrics(w, fc["original"]["sealed"], "sealed")
     keys = present(EDITORS, fc)
-    fig, ax = plt.subplots(figsize=(TW * 0.6, 1.9))
+    actual = trend_ratio(w, w["sealed_y"])
+    ratio = {k: trend_ratio(w, fc[k]["sealed"].astype(np.float64)[..., 4]) for k in ["original"] + keys}
+    rows = []
+    for lo, hi, lab in LENGTH_BINS:
+        m = (L >= lo) & (L <= hi)
+        for k in ["original"] + keys:
+            row = {"windows": "sealed", "method": k, "history_length": lab.replace("≤", "<=").replace("–", "-"),
+                   "n": int(m.sum()),
+                   "share_pct": 100 * m.mean(), "trend_carried": float(np.nanmedian(ratio[k][m])),
+                   "actual_trend_carried": float(np.nanmedian(actual[m]))}
+            if k != "original":
+                ps = series_metrics(w, fc[k]["sealed"], "sealed")
+                pr = metrics.paired({a: v[m] for a, v in ps.items()}, {a: v[m] for a, v in ref.items()})
+                row["crps_change_pct"] = pr["crps_rel_change_pct"]
+                row["crps_se_pct"] = 100 * pr["crps_diff_se"] / pr["crps_ref"]
+            rows.append(row)
+    t = pd.DataFrame(rows)
+    # the same split for the practice windows right before the test (origin 6), by length of the context
+    Lp, prac = w["origin6_ctxlen"], []
+    refp = series_metrics(w, fc["original"]["origin6"], "origin6")
+    for lo, hi, lab in LENGTH_BINS:
+        m = (Lp >= lo) & (Lp <= hi)
+        for k in keys:
+            ps = series_metrics(w, fc[k]["origin6"], "origin6")
+            pr = metrics.paired({a: v[m] for a, v in ps.items()}, {a: v[m] for a, v in refp.items()})
+            prac.append({"windows": "origin6", "method": k, "history_length": lab.replace("≤", "<=").replace("–", "-"),
+                         "n": int(m.sum()), "share_pct": 100 * m.mean(), "crps_change_pct": pr["crps_rel_change_pct"],
+                         "crps_se_pct": 100 * pr["crps_diff_se"] / pr["crps_ref"]})
+    pd.concat([t, pd.DataFrame(prac)]).to_csv(DATA / "sealed_by_length.csv", index=False)
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(TW, 1.68), gridspec_kw={"width_ratios": [1.25, 1]})
+    x = np.arange(len(LENGTH_BINS))
     width = 0.8 / len(keys)
     for j, k in enumerate(keys):
-        ps = series_metrics(w, fc[k]["sealed"], "sealed")
-        vals = [crps_change(ps, ref, (L >= lo) & (L <= hi)) for lo, hi, _ in bins]
-        ax.bar(np.arange(len(bins)) + (j - (len(keys) - 1) / 2) * width, vals, width=width * 0.92,
-               color=COLOR[k], label=SHORT[k])
-    ax.axhline(0, color=MUTED, lw=0.6)
-    counts = [int(((L >= lo) & (L <= hi)).sum()) for lo, hi, _ in bins]
-    ax.set_xticks(np.arange(len(bins)), [f"{lab}\nn={c:,}" for (_, _, lab), c in zip(bins, counts)], fontsize=6)
-    ax.set_xlabel("length of the series history (sealed test)")
-    ax.set_ylabel("CRPS change (%)")
-    ax.grid(axis="x", visible=False)
-    ax.legend(loc="best", fontsize=6, ncol=2)
+        d = t[t["method"] == k]
+        a.bar(x + (j - (len(keys) - 1) / 2) * width, d["crps_change_pct"], width=width * 0.92, color=COLOR[k],
+              yerr=2 * d["crps_se_pct"], error_kw={"elinewidth": 0.6, "ecolor": INK, "capsize": 0})
+    a.axhline(0, color=MUTED, lw=0.6)
+    counts = t[t["method"] == "original"]["n"].tolist()
+    a.set_xticks(x, [f"{lab}\n{c:,}" for (_, _, lab), c in zip(LENGTH_BINS, counts)], fontsize=6.6)
+    a.set_xlabel("values in the series history (below: number of series)")
+    a.set_ylabel("CRPS change (%)")
+    a.set_title("(a) sealed CRPS change by history length")
+    a.grid(axis="x", visible=False)
+    d0 = t[t["method"] == "original"]
+    b.plot(x, d0["actual_trend_carried"], "--s", color=INK, ms=2.8, lw=1.0)
+    b.plot(x, d0["trend_carried"], "-o", color=ORIG, ms=2.8, lw=1.2)
+    for k in keys:
+        b.plot(x, t[t["method"] == k]["trend_carried"], "-o", color=COLOR[k], ms=2.8, lw=1.2)
+    b.axhline(0, color=MUTED, lw=0.6)
+    b.set_xticks(x, [lab for _, _, lab in LENGTH_BINS], fontsize=6.6)
+    b.set_xlabel("values in the series history")
+    b.set_ylabel("trend carried forward")
+    b.set_title("(b) trend carried forward")
+    handles = [plt.Line2D([], [], color=INK, lw=1.0, ls="--", marker="s", ms=2.8, label="actual values"),
+               plt.Line2D([], [], color=ORIG, lw=1.2, marker="o", ms=2.8, label="Original")]
+    handles += [plt.Line2D([], [], color=COLOR[k], lw=1.2, marker="o", ms=2.8, label=SHORT[k]) for k in keys]
+    fig.legend(handles=handles, loc="lower center", ncol=len(handles), bbox_to_anchor=(0.5, -0.07), fontsize=6.3,
+               columnspacing=1.2, handlelength=1.8)
+    fig.tight_layout(w_pad=1.0, rect=(0, 0.04, 1, 1))
     save(fig, "fig_by_length")
 
 
@@ -345,6 +418,63 @@ def tables_from_raw(w, fc):
                          "wape_se_pct": 100 * pr["wape_diff_se"] / pr["wape_ref"]})
     pd.DataFrame(rows).to_csv(DATA / "raw_metrics_by_origin.csv", index=False)
 
+    # How much of each sealed gain is a shift of location? Counterfactual: the ORIGINAL quantiles, all moved by the
+    # edited model's change of the median (spreads unchanged). Also the mean width of the 10-90 % interval in units
+    # of the MASE scale.
+    y, scale = w["sealed_y"], w["sealed_scale"]
+    q0 = fc["original"]["sealed"].astype(np.float64)
+    out = []
+    for k in present(["original"] + EDITORS, fc):
+        q = fc[k]["sealed"].astype(np.float64)
+        shifted = q0 + (q[..., 4] - q0[..., 4])[..., None]
+        out.append({"method": k, "crps_change_pct": crps_change(series_metrics(w, q, "sealed"), ref["sealed"]),
+                    "crps_change_location_shift_only_pct":
+                        crps_change(metrics.per_series(y, shifted, scale), ref["sealed"]),
+                    "mean_scaled_width_10_90": float(np.mean((q[..., 8] - q[..., 0]) / scale[:, None]))})
+    pd.DataFrame(out).to_csv(DATA / "sealed_location_shift.csv", index=False)
+
+
+def drift_baseline(w, fc):
+    """A reference point that needs no weight edit: every quantile of the UNEDITED forecast is moved by
+    c * h * (mean one-step change over the whole history) at step h. The single constant c is chosen on the practice
+    window right before the test (origin 6), as the agents chose their strengths, and then scored on the sealed test.
+    Writes data/drift_correction_baseline.csv."""
+    if w is None or "original" not in fc:
+        return
+    from neuraltrimmer.data import HORIZON, load_practice, load_sealed
+    sealed, prac = load_sealed(), load_practice()
+    assert list(sealed["item_id"].astype(str)) == list(w["sealed_ids"])
+    ids, ctx = [], []
+    for item, h in zip(prac["item_id"], prac["history"]):
+        if len(h) - 6 >= 6:
+            ids.append(str(item))
+            ctx.append(h[:len(h) - 6])
+    assert ids == list(w["origin6_ids"])
+    drift = {"sealed": np.array([(h[-1] - h[0]) / max(1, len(h) - 1) for h in sealed["history"]]),
+             "origin6": np.array([(h[-1] - h[0]) / max(1, len(h) - 1) for h in ctx])}
+    steps = np.arange(1, HORIZON + 1)
+
+    def paired(part, c, mask=None):
+        q = fc["original"][part].astype(np.float64) + (c * drift[part][:, None] * steps[None, :])[..., None]
+        ps = metrics.per_series(w[f"{part}_y"], q, w[f"{part}_scale"])
+        ref = series_metrics(w, fc["original"][part], part)
+        if mask is not None:
+            ps, ref = {k: v[mask] for k, v in ps.items()}, {k: v[mask] for k, v in ref.items()}
+        return metrics.paired(ps, ref)
+
+    grid = np.round(np.arange(0.0, 1.5001, 0.05), 2)
+    c = float(grid[int(np.argmin([paired("origin6", g)["crps_rel_change_pct"] for g in grid]))])
+    L = w["sealed_ctxlen"]
+    rows = []
+    for part, mask, label in (("origin6", None, "practice, origin 6 (c chosen here)"), ("sealed", None, "sealed test"),
+                              ("sealed", L <= 32, "sealed, history <= 32"),
+                              ("sealed", (L >= 33) & (L <= 48), "sealed, history 33-48"),
+                              ("sealed", L >= 49, "sealed, history >= 49")):
+        p = paired(part, c, mask)
+        rows.append({"windows": label, "c": c, "n": p["n"], "crps_change_pct": p["crps_rel_change_pct"],
+                     "crps_se_pct": 100 * p["crps_diff_se"] / p["crps_ref"], "mase_change_pct": p["mase_rel_change_pct"]})
+    pd.DataFrame(rows).to_csv(DATA / "drift_correction_baseline.csv", index=False)
+
 
 if __name__ == "__main__":
     w, fc = load_raw()
@@ -356,3 +486,4 @@ if __name__ == "__main__":
     fig_by_length(w, fc)
     fig_finetune()
     tables_from_raw(w, fc)
+    drift_baseline(w, fc)

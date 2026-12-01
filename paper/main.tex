@@ -1,4 +1,4 @@
-% NeuralTrimmer, draft for IDA 2027 (Springer LNCS, 10-12 pages including references, single-blind review).
+% NeuralTrimmer, IDA 2027 (Springer LNCS, 10-12 pages including references, single-blind review).
 % Build: latexmk -pdf main.tex. Numbers and tables come from generated/ (see README.md); do not type numbers here.
 \documentclass[runningheads]{llncs}
 \usepackage[T1]{fontenc}
@@ -10,6 +10,9 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Can an LLM Agent Repair a Time Series Foundation Model by Editing Its Weights?},
+  pdfauthor={Sina Mirshahi, Taha Falatouri, Patrick Brandtner, Mehran Nasseri, Zuzana Kominkova Oplatkova,
+  Amirmohsen Aghdaie}}
 \input{generated/numbers.tex}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -18,8 +21,8 @@
 \title{Can an LLM Agent Repair a Time Series Foundation Model by Editing Its Weights?}
 \titlerunning{LLM Agents Editing a Time Series Foundation Model}
 
-% Affiliations as in the MetaFiLM paper (CENTERIS 2026); A. Aghdaie's affiliation assumed from his e-mail
-%. TODO: all co-authors to confirm names, order, affiliations, ORCIDs.
+% Names and order confirmed by Sina on 2026-11-05 (submission/ida2027_cmt_form.md). Affiliations as in the MetaFiLM
+% paper (CENTERIS 2026); A. Aghdaie's affiliation is assumed from his e-mail: to confirm.
 \author{Sina Mirshahi\inst{1,2,3} \and Taha Falatouri\inst{1,2} \and Patrick Brandtner\inst{1,2} \and
 Mehran Nasseri\inst{1,2} \and Zuzana Kominkova Oplatkova\inst{3} \and Amirmohsen Aghdaie\inst{1}}
 \authorrunning{S. Mirshahi et al.}
@@ -31,22 +34,22 @@ Tomas Bata University in Zl\'in, Czech Republic}
 \maketitle
 
 \begin{abstract}
-LLM agents have recently improved a small language model by reading and rewriting its weights, without
+LLM agents recently improved a small language model by reading and rewriting its weights, without
 gradient descent. We ask whether this transfers to time series foundation models and how it compares with
-fine-tuning. An agent receives the weights of TimesFM~2.5 (200M parameters), a sandboxed Python kernel
-and 50 forward passes on practice data, and must improve its forecasts of annual series (M4
-Yearly in GIFT-Eval) through targeted, justified weight edits; test windows and a fifth of the series stay sealed.
-Both agents, Claude Sonnet~5.5 and GPT-6 Astra, found the failure themselves (trends are damped to a
-quarter of their recent slope) and localised it to the last MLP layers with knock-outs and controls.
-Sonnet built a two-neuron correction channel and fitted its readout by ridge regression on practice target values;
-this lowers the sealed continuous ranked probability score (CRPS) by \numSonnetdCRPSAbs\,\% but raises it by
-\numSonnetSideMonthlyAbs\,\% on M4 Monthly and \numSonnetSideHourlyAbs\,\% on M4 Hourly. Astra chose 35 neurons from
-synthetic probes alone, including two of the gate neurons Sonnet identified, and froze its edit before a held-out
-confirmation; it lowers CRPS by \numAstradCRPSAbs\,\% but is the only method with no worsening beyond two standard
-errors on eleven other datasets. LoRA and full fine-tuning on the same data and layers lower CRPS by
-\numLoradCRPSAbs\,\% and \numFulldCRPSAbs\,\% but worsen several other datasets. All gains transfer to never-seen
-series, although practice scores overstated them. Agent weight editing yields explained, causally tested repairs;
-on this task, fine-tuning is more accurate.
+fine-tuning. An agent receives the weights of TimesFM~2.5, a Python sandbox
+and 50 forward passes on practice data to improve forecasts of annual series (M4
+Yearly in GIFT-Eval) by editing weights; test windows and a fifth of the series stay sealed.
+In one run each, Claude Sonnet~5.5 and GPT-6 Astra found the failure on practice windows (trends are damped to a
+quarter of their recent slope) and traced it to the last MLP layers with knock-outs.
+Sonnet built a two-neuron correction channel and, violating the no-training rule, fitted its readout to practice
+target values; this lowers the sealed continuous ranked probability score (CRPS) by \numSonnetdCRPSAbs\,\% but raises
+it by \numSonnetSideMonthlyAbs\,\% on M4 Monthly and \numSonnetSideHourlyAbs\,\% on M4 Hourly. Its last candidate
+before that fitting lowers sealed CRPS by \numCandVthreeaSealedAbs\,\%. Astra chose 35 neurons from synthetic probes and
+froze its edit before a held-out confirmation; it lowers CRPS by \numAstradCRPSAbs\,\% and alone shows no worsening
+beyond two standard errors on eleven other configurations. LoRA and full fine-tuning lower CRPS by
+\numLoradCRPSAbs\,\% and \numFulldCRPSAbs\,\% but worsen several of them. All gains transfer to never-seen
+series, but practice scores overstated them, and both agent edits make series with 33 to 48 values worse. The agents'
+edits are small, explained and causally tested; on this task, fine-tuning is more accurate.
 \keywords{Time series foundation models \and Model editing \and LLM agents \and Interpretability \and Forecasting}
 \end{abstract}
 
@@ -58,69 +61,89 @@ Moirai~\cite{woo2024moirai} are trained once on large collections of series and 
 systematically wrong on a domain, the usual remedy is fine-tuning. A recent experiment suggests another one: in
 ``Sparks of Weight-Space Programming''~\cite{sparks2026}, an LLM agent read the weights of Qwen3.5-0.8B, found a
 direction that drove the model into repetition loops, removed it from 131,072 weights and raised its MATH-500 score
-from 7.9 to 48.1, without a single gradient step. The appeal is an edit that is small, explained and causally tested
-rather than an opaque update of millions of parameters.
+from 7.9\,\% to 48.1\,\%, without a single gradient step. The appeal is an edit that is small, explained and causally
+tested rather than an opaque update of millions of parameters.
 
 We transfer this setup to forecasting and ask: (i) can an LLM agent find out \emph{why} a time series foundation model
 fails on a domain, using only its weights and a few forward passes; (ii) does its repair hold on a sealed test; and
 (iii) how does it compare with gradient fine-tuning on the same data, on the target and on tasks it was not meant to
-change? We pick a setting where all three can be measured cleanly: TimesFM~2.5~\cite{timesfm25} on the M4 Yearly test
-of GIFT-Eval~\cite{aksu2024gifteval,makridakis2020m4}, which the model did not see in training, where plain
+change? Our setting is TimesFM~2.5~\cite{timesfm25} on the M4 Yearly test
+of GIFT-Eval~\cite{aksu2024gifteval,makridakis2020m4}, which the benchmark lists as unseen in training, where plain
 exponential smoothing beats it (CRPS \numEtsCRPS{} vs.\ \numOrigCRPS) and where it ranks only \numOrigRank{}th of
 \numLbEntries{} leaderboard entries.
 
 Our contributions are a harness that lets an LLM edit a forecasting model's weights under the rules
-of~\cite{sparks2026} with sealed test windows and sealed series; two agent runs (Claude Sonnet~5.5 and GPT-6 Astra)
-with full transcripts and a mechanistic account of what they changed; and a controlled comparison with LoRA and full
-fine-tuning on identical data and editable layers, on the target and on eleven other datasets. The result is mixed in
-an informative way. Both agents find a real mechanism and their repairs transfer to unseen series, but they span a
-trade-off that fine-tuning does not face to the same degree: the bolder edit recovers two thirds of LoRA's gain and
-harms other frequencies, the careful edit is harmless but recovers a fifth.
+of~\cite{sparks2026} with sealed test windows and sealed series; one run each of two agents (Claude Sonnet~5.5 and
+GPT-6 Astra) with full transcripts and an audit of what they did; and a comparison with LoRA and full fine-tuning on
+the same practice series and layers, on the target and on eleven other configurations. The result is mixed in
+an informative way. Both agents found neurons that control trend extrapolation, and their repairs
+transfer to unseen series. But the bolder edit recovers two thirds of LoRA's gain and harms other frequencies, the
+careful edit shows no measurable harm elsewhere but recovers a fifth, both make series of medium length worse, and
+practice scores overstated every gain. In retrospect, none of the candidates that the bolder agent fitted to
+target values, against the rules, beat its last unfitted one on the sealed test.
 
 % =====================================================================================================
 \section{Related Work}
 
-\textbf{Time series foundation models} include decoder-only patch transformers~\cite{das2024timesfm}, tokenised
-language-model backbones~\cite{ansari2024chronos,ansari2025chronos2}, masked encoders and their
-successors~\cite{woo2024moirai,moirai2}, recurrent models~\cite{auer2025tirex} and observability
-models~\cite{toto2025}. GIFT-Eval~\cite{aksu2024gifteval} compares them and flags overlap between training and test
-data. Fine-tuning them is common; editing them by hand, to our knowledge, has not been studied.
+\textbf{Time series foundation models} include decoder-only patch transformers~\cite{das2024timesfm},
+language-model backbones on tokenised values~\cite{ansari2024chronos} and their patch-based
+successor~\cite{ansari2025chronos2}, and masked encoders~\cite{woo2024moirai}. They are usually adapted to a
+domain by fine-tuning, often with LoRA~\cite{gupta2024lora}. Their internals have been opened only recently: Wili\'nski et
+al.~\cite{wilinski2025interventions} locate concepts such as trend and periodicity in the hidden states of several
+models and steer forecasts by adding directions to them at inference; Bao et al.~\cite{bao2026redundancies} ablate
+layers and attention heads and find heads tied to a seasonality bias. These studies steer activations or remove
+components. We know of none in which replacement weights are designed to repair a forecasting failure and scored on
+sealed windows and withheld series.
 
-\textbf{Model editing and steering.} Locate-then-edit methods change specific weights to alter a stored
-fact~\cite{meng2022rome}; task arithmetic adds weight differences between models~\cite{ilharco2023taskarithmetic};
-activation steering adds directions to hidden states at inference~\cite{turner2023actadd,zou2023repe}; weight-space
-learning treats weights as data for a learned model~\cite{schurholt2024sane}. In all of these, people design the
-method and an algorithm applies it. Here a general LLM both investigates one network and computes the edit, following
-the protocol of~\cite{sparks2026}. LoRA~\cite{hu2022lora}, our main gradient baseline, also changes the transformer
-layers through low-rank updates, which makes it the natural comparison.
+\textbf{Model editing and agents.} Locate-then-edit methods change specific weights to alter a stored
+fact~\cite{meng2022rome}: people design the method and an algorithm applies it. Interpretability agents let an LLM
+run experiments on another network and use what it finds, for example to pick robust features for a
+classifier~\cite{shaham2024maia}. Here a general LLM also computes replacement weights inside the network it
+investigates, following the protocol of~\cite{sparks2026}.
+LoRA~\cite{hu2022lora}, our main gradient baseline, also changes the transformer layers through low-rank updates.
+
+\textbf{Weight-space programming.} Within weeks, the post~\cite{sparks2026} was followed by benchmarks of LLMs as
+weight editors~\cite{marasini2026weightbench,csefalvay2026iwibench}, the second of which also checks that the edited
+model keeps its other capabilities, and by edits of tabular foundation models~\cite{hoo2026weightscaches} and of EEG
+and ECG classifiers~\cite{varam2026mixedsignals}, where LLMs repaired planted faults but could not improve
+well-trained networks. Closest to our comparison, Skianis and Likas~\cite{skianis2026icl} report that edits written
+into language models by the strongest editors match fine-tuning, including LoRA, on in-context tasks. To our knowledge, none of these edits a
+forecasting model. We add a sealed test with never-seen series, gradient baselines on the same series, a
+side-effect panel and an audit of how the agents computed their weights.
 
 % =====================================================================================================
 \section{Setup}\label{sec:setup}
 
 \textbf{Model.} TimesFM~2.5~\cite{timesfm25} (Apache-2.0; TimesFM~3~\cite{timesfm3} scores better but has a
 non-commercial licence) cuts a series into patches of 32 values, embeds them with a residual block and runs 20 causal
-transformer layers of width 1,280 (16 heads, RMSNorm, MLP width 1,280). A point head and a quantile head read the last
-patch. Inputs are normalised per patch with running statistics~\cite{kim2022revin}, and each forecast averages the
-model's output on $x$ and the sign-flipped output on $-x$. Most yearly series fit in one or two patches.
+transformer layers of width 1,280 (16 heads, RMSNorm, MLP width 1,280), which hold 197M of its 231M parameters. A
+point head and a quantile head read the last patch. Inputs are standardised and then normalised per patch with
+running statistics, and each forecast averages the model's output on $x$ and the sign-flipped output on $-x$. Most
+yearly series fit in one or two patches.
 
 \textbf{Data and split.} GIFT-Eval's \texttt{m4\_yearly} has 22,974 series with one six-year test window. TimesFM~2.5
-was trained on GIFT-Eval's non-leaking pretraining corpus. We seal the last six values of every series and,
-additionally, 20\,\% of the series (4,595) entirely. Agents see only the other 18,379 \emph{practice} series without
-their test values (13 to 278 values, median 29). A practice window cuts a history $o\ge 6$ values before its end and
-forecasts the next six; $o=6$ is the window right before the test.
+was pretrained on GIFT-Eval's pretraining corpus, which excludes the benchmark's test data, and on Wikimedia page
+views, Google Trends and synthetic series~\cite{timesfm25}; the leaderboard lists it as free of test leakage. We seal
+the last six values of every series and, additionally, 20\,\% of the series (4,595) entirely. Agents see only the
+other 18,379 \emph{practice} series without their test values (13 to 278 values, median 29). A practice window with
+origin $o\ge 6$ forecasts six values from the history that ends $o$ values before the end of a practice series;
+$o=6$ is the window right before the test.
 
-\textbf{Metrics.} As in GIFT-Eval, CRPS is the mean weighted quantile loss over the nine deciles~\cite{gneiting2007scoring}
-and MASE scales the median's absolute error by the mean absolute one-step change of the history~\cite{hyndman2006mase}.
-We also report WAPE, $\sum|y-\hat y_{0.5}|/\sum|y|$ (GIFT-Eval's ND): it is the median term of the CRPS sum, so it
-isolates point accuracy, and like CRPS it weights series by size, whereas MASE weights every series equally.
-Our code reproduces the leaderboard entry of TimesFM~2.5 exactly (CRPS 0.12711, MASE 3.5746, WAPE \numOrigWAPE). Standard errors are
-paired over series. As a sanity check before any agent run, zeroing one attention head changed practice CRPS by
-+0.21\,\% and sealed CRPS by +0.23\,\%.
+\textbf{Metrics.} As in GIFT-Eval, CRPS is the mean weighted quantile loss over the nine
+deciles~\cite{gneiting2007scoring} and MASE scales the median's absolute error by the mean absolute one-step change
+of the history~\cite{hyndman2006mase}. We also report WAPE, $\sum|y-\hat y_{0.5}|/\sum|y|$ (GIFT-Eval's ND), the
+point-forecast term of the CRPS sum. Our code reproduces the leaderboard entry of TimesFM~2.5 to six digits (CRPS 0.12711,
+MASE 3.5746, WAPE \numOrigWAPE). Changes are relative to the unedited model on the same windows; standard errors are
+paired over windows, which on the target are distinct series.
 
-\textbf{Headroom.} On practice windows ($o=6$), AutoETS~\cite{hyndman2008ets} beats TimesFM~2.5 by 12.0\,\% in CRPS
-(sealed: 12.7\,\%). The failure has a clear signature: the median forecast carries forward 0.26 of the recent slope
-while actual values continue at about 1.0, 72\,\% of medians lie below the actual value, and the nominal 80\,\%
-interval covers 52\,\%. None of this was told to the agents.
+\textbf{Headroom.} On practice windows ($o=6$), AutoETS~\cite{hyndman2008ets} beats TimesFM~2.5 by
+\numHeadroomCRPS\,\% in CRPS (sealed: \numEtsGapCRPS\,\%). The failure has a clear signature. Let the \emph{trend
+carried forward} be the median over windows of the forecast's slope, the mean of $(\hat y_{0.5,h}-y_T)/h$ over the six
+steps $h$ after the last value $y_T$, divided by the slope of the last six values, $(y_T-y_{T-5})/5$ (windows
+where it is zero are left out). The median forecast carries
+forward \numPracTrend{} of the recent slope while actual values continue at \numPracActualTrend, \numPracBelow\,\% of
+medians lie below the actual value, and the nominal 80\,\% interval covers \numPracCov\,\%. None of this was told to
+the agents.
 
 \begin{figure}[t]
 \centering
@@ -130,50 +153,49 @@ interval covers 52\,\%. None of this was told to the agents.
 \node[box, right=7mm of llm] (h) {harness: exactly one\\code block per reply};
 \node[box, right=9mm of h, yshift=6mm, fill=gray!8] (k) {Python kernel, sandboxed: weights,\\practice series; no GPU, no network};
 \node[box, right=9mm of h, yshift=-6mm, fill=gray!8] (f) {forward tool (GPU): forecast,\\internals, probe; 50 passes};
-\node[box, below=4mm of llm, fill=red!6] (s) {sealed test, unseen series:\\scored once after the run};
+\node[box, below=4mm of llm, fill=red!6] (s) {sealed test, unseen series:\\scored after the run};
 \draw[arr] (llm) -- (h);
 \draw[arr] (h.east) -- node[above, sloped]{\texttt{python}} (k.west);
 \draw[arr] (h.east) -- node[below, sloped]{\texttt{forward}} (f.west);
 \draw[arr, dashed] (k.south) -- (f.north);
 \end{tikzpicture}
-\caption{The NeuralTrimmer harness. Edits are full replacement tensors, checked against the rules when saved and at
+\caption{The NeuralTrimmer harness. Edits are full replacement tensors, checked for scope when saved and at
 every forward pass; the edit in place at the end is scored on the sealed data.}
 \label{fig:harness}
 \end{figure}
 
 \textbf{Harness (Fig.~\ref{fig:harness}).} Each turn is one model call whose reply must contain exactly one
-\texttt{python} block (run in a persistent kernel; 300 runs, 900\,s and 12\,GB each) or one \texttt{forward} request
-(50 passes); the printed result is the next message. The kernel runs in bubblewrap without network or GPU, holds the
-weights read-only, the model's source code for reading and the practice series, and cannot import the model. The
-forward tool runs original and edited models on chosen practice windows and returns metrics and diagnostics
-(\texttt{forecast}), hidden states and attention weights (\texttt{internals}), or forecasts for synthetic series
-(\texttt{probe}); invalid requests are refused without using budget. Every 40 turns the conversation restarts with the
-task, the agent's notebook and its current edit, as in~\cite{sparks2026}.
+\texttt{python} block (persistent kernel, 300 runs of up to 900\,s) or one \texttt{forward} request (50 in total;
+one may cover 20,000 windows); the printed result is the next message. The kernel runs
+in bubblewrap without network or GPU, holds the weights, the model's source code and the practice series read-only,
+and cannot import the model. The forward tool runs unedited and edited models on chosen practice
+windows and returns metrics and diagnostics (\texttt{forecast}), hidden states and attention weights
+(\texttt{internals}), or forecasts for synthetic series (\texttt{probe}). Every 40 turns the conversation restarts with the task, the agent's notebook and its current edit, as
+in~\cite{sparks2026}.
 
-\textbf{Rules} (task prompt, adapted from~\cite{sparks2026}). No gradient descent or any training, ``including
+\textbf{Rules} (task prompt, adapted from~\cite{sparks2026}). No gradient descent or other training and ``no
 iterative fitting of weights to a loss''; no running or simulating the network in the kernel; no internet. Only the 20
 transformer layers may change; the tokenizer, both output heads and whole-tensor rescaling are refused. Global knobs
-(widening or shifting all forecasts) are discouraged. Every step must be explained.
+(widening or shifting all forecasts) are discouraged. The prompt also asks for a dose-response before a component is
+relied on, for a split of the practice series into exploration and confirmation sets, and for an explanation of
+every step. The harness enforces which tensors may change, not how an edit was computed.
 
 \textbf{Agents and isolation.} Both agents ran through their vendors' command-line tools on existing subscriptions,
-not through a paid API, so we report time and tokens rather than prices. Claude Sonnet~5.5 ran in Claude Code's
-headless mode with all tools, user settings and automatic memory disabled (a probe showed that otherwise the user's
-memory index reached the agent); GPT-6 Astra ran in \texttt{codex exec} with the user configuration ignored and shell,
-web search and plugins disabled (its remaining code tool fails closed). Neither could read the sealed data. Both used
-maximum reasoning effort.
+so we report time and tokens rather than prices: Claude Sonnet~5.5 in Claude Code's headless mode with all tools,
+user settings and memory disabled, GPT-6 Astra in \texttt{codex exec} with user configuration, shell, web search and
+plugins disabled. Neither could read the sealed data; both used maximum reasoning effort.
 
-\textbf{Gradient baselines.} We re-implemented TimesFM~2.5's forecast path differentiably (it matches the library
-with zero error) and fine-tuned the same 20 layers on the same practice data: windows at origins 6, 12, 18 and 24 of
-85\,\% of the practice items (44,556 windows), early stopping on the rest (2,756 windows at $o=6$), quantile loss
-scaled by each window's MASE denominator, AdamW, three epochs. \emph{LoRA}~\cite{hu2022lora}: rank 16 on all 80
+\textbf{Gradient baselines.} We re-implemented TimesFM~2.5's forecast path differentiably (identical outputs on 2,048
+check windows) and fine-tuned the same 20 layers on the same practice series: windows at origins 6, 12, 18 and 24 of
+85\,\% of the practice items (44,556 windows), checkpoint selection on the rest (2,756 windows at $o=6$), quantile
+loss scaled by each window's MASE denominator, AdamW, three epochs. \emph{LoRA}~\cite{hu2022lora}: rank 16 on all 80
 matrices (\numLoraTrainable{} trainable numbers), learning rate $10^{-4}$. \emph{Full fine-tuning}:
-\numFullTrainable{} parameters, learning rate $10^{-5}$. Neither was tuned further; each takes 6 to 7 minutes on an
+\numFullTrainable{} parameters, learning rate $10^{-5}$. Neither was tuned further; each takes 6 to 8 minutes on an
 8\,GB laptop GPU.
 
-\textbf{Side effects.} As the analogue of the MMLU-Pro and GPQA checks in~\cite{sparks2026}, we score every edit on
-eleven other GIFT-Eval configurations (M4 Quarterly, Monthly, Weekly and Hourly, Hospital, COVID deaths, US births
-monthly and weekly, Saugeen monthly and weekly, hierarchical sales weekly). The unedited model reproduces the
-leaderboard on all of them.
+\textbf{Side effects.} To see what an edit does outside its target, we score every edit on eleven other GIFT-Eval
+configurations that no method was tuned on (Table~\ref{tab:side}); the unedited model reproduces the leaderboard on
+all of them.
 
 % =====================================================================================================
 \section{What the Agents Found and Changed}\label{sec:agents}
@@ -184,39 +206,39 @@ tokens). We recomputed every forward-pass result below from the logs; attributio
 own analyses of the hidden states it requested.
 
 \emph{Diagnosis.} Its first forecast pass reproduced the damping signature. Probes with synthetic series showed that
-damping is \emph{selective}: clean ramps are extrapolated almost perfectly (slope ratio 0.92 to 1.06) while irregular,
-random-walk-like trends are treated as noise and partly reversed. The trend slope is linearly decodable from the
-residual stream at every layer; MLPs 0 to 3 and 18 to 19 pass it for clean series and suppress it for irregular ones.
+damping is \emph{selective}: clean ramps are extrapolated almost perfectly (six-step slope ratio 0.92 to 1.06) while
+irregular, random-walk-like trends are treated as noise and partly reversed. The trend slope is linearly decodable
+from the residual stream at every layer; MLPs 0 to 3 and 18 to 19 pass it for clean series and suppress it for
+irregular ones.
 
-\emph{Localisation.} Ten neurons of the last MLP (layer 19: 1236, 696, 706, 192, 343, 1194, 861, 521, 1104, 226)
-carry 85\,\% of the clean-versus-irregular difference in the trend signal. Zeroing their output columns in the
-\emph{original} model makes CRPS 13.0\,\% worse and turns the carried trend negative; zeroing 30 such neurons costs
-18.8\,\%, while ten control neurons cost 4.2\,\% and leave the trend positive (Fig.~\ref{fig:causal}a).
+\emph{Localisation.} In the agent's attribution, ten neurons of the last MLP (layer 19: 1236, 696, 706, 192, 343,
+1194, 861, 521, 1104, 226) account for 85\,\% of the difference between clean and irregular series in that layer's
+contribution to the forecast trend; we call them gate neurons. Zeroing their output columns in the \emph{unedited}
+model makes CRPS 13.0\,\% worse on 18,000 practice windows and turns the trend carried forward from $+0.24$ to
+$-0.10$; zeroing 30 such neurons costs 18.8\,\% ($-0.19$), while ten control neurons cost 4.2\,\% and leave it
+positive ($+0.14$). The knock-outs show that these neurons carry the trend signal; that they are where it is lost
+for irregular series rests on the attribution.
 
-\emph{Repair.} Instead of retuning the gate, the agent built a correction channel from two nearly dead neurons of the
-same MLP (316 and 984). Since $\mathrm{silu}(z)-\mathrm{silu}(-z)=z$, opposite input rows $\pm\rho$ and output columns
-$\pm\omega$ give an exactly linear path $\omega\,\rho^\top x$; a rank-one term on the other output columns adds a
-readout of the MLP's hidden activations. The channel is odd in its input, which keeps flip invariance. The shift it
-produces follows roughly $1.07\times$ the series' drift minus $0.53\times$ the model's own six-step change: it adds
-trend where the model damps it and little where it already extrapolates.
+\emph{Repair.} Instead of retuning these neurons, the agent built a correction channel from two nearly dead neurons
+of the same MLP (316 and 984). Since $\mathrm{silu}(z)-\mathrm{silu}(-z)=z$, opposite input rows $\pm\rho$ and output
+columns $\pm\omega$ give a linear path $\omega\,\rho^\top x$; a rank-one term on the other output columns adds a
+readout of the MLP's hidden activations. The pair is odd in its input, so its contribution survives the averaging
+over $x$ and $-x$. Before scaling, the correction decoded by the final readout is roughly ($R^2=0.62$) $1.07$ times
+the series' drift over six steps minus $0.53$ times the model's own six-step change: it adds trend where the model
+damps it and little where it already extrapolates.
 
-\emph{Development and checks.} Practice CRPS of the candidates improved from $-2.6\,\%$ (first pair edit) to
-$-10.1\,\%$ (writing along the residual stream's natural variation), $-15.0\,\%$ (the feedback law with a readout of
-input features) and $-17.0\,\%$ (adding the hidden readout); a six-pair variant failed ($+23.6\,\%$) and was reverted
-(Fig.~\ref{fig:practice}a). From pass 25 on, the readout was fitted in closed form by ridge regression against a
-target shift computed from the practice windows' actual futures ($-17.4$ to $-19.3\,\%$). Scaling the submitted edit
-behaves smoothly (Fig.~\ref{fig:causal}b), and its sign-reversed version costs $+51.6\,\%$. The input readout alone
-gives $-15.6\,\%$ and the hidden readout alone $+2.1\,\%$. The agent's final report was accurate except that it gave
-the latter as $+4.2\,\%$, the value of the control knock-out.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_causal.pdf}
-\caption{Causal tests by the Sonnet agent on 18,000 practice windows. (a) Zeroing the output columns of the layer-19
-neurons that gate the trend signal in the unedited model, against control neurons (``trend'': median ratio of
-forecast to recent slope; unablated: +0.24). (b) Scaling the edit; 0 is the original model.}
-\label{fig:causal}
-\end{figure}
+\emph{Development and checks.} The candidates' change of practice CRPS went from $-2.6\,\%$ (first pair edit) to
+$-10.1\,\%$ (v2: writing along the residual stream's natural variation) and $-15.0\,\%$ (v3a: the feedback law; its
+readouts are linear probes of the series' drift and of the model's own forecast change, and two constants were set
+on practice outcomes). From then on the agent fitted the readout to practice target values: with an iterative Huber regression of
+24 coefficients for v3b ($-17.0\,\%$, pass 11) and, from pass 25 on, in closed form by ridge regression ($-17.4$ to
+$-19.3\,\%$), in its own words ``to stay clearly inside the `analysis, not training' rule''. A six-pair variant failed
+($+23.6\,\%$) and was reverted (Fig.~\ref{fig:practice}a). Scaling the final edit behaves smoothly (strength 0.5,
+0.7, 0.85, 1.2: $-17.7$, $-19.3$, $-19.1$, $-16.5\,\%$; 0.7 was submitted), and reversing its sign costs
+$+51.6\,\%$. The input readout alone gives $-15.5\,\%$ and the
+hidden readout alone $+2.1\,\%$ ($+4.2\,\%$ on windows with at least 13 context values, the figure in the agent's
+report); together they give $-19.3\,\%$. The numbers in the agent's final report are accurate, but the report
+does not say that the readout was fitted to target values.
 
 \textbf{GPT-6 Astra} worked faster and more conservatively: \numAstraHours{} hours, \numAstraTurns{} turns,
 \numAstraPyRuns{} Python runs and all \numAstraPasses{} forward passes (\numAstraOutTok{}M output tokens; no blocked
@@ -229,27 +251,28 @@ stretch is reversed (24 flat values followed by $2,\dots,9$ yield a falling fore
 layers 17 to 19 on the residual stream's trend direction showed that they push against emerging trends and support
 established ones.
 
-\emph{Repair.} It selected neurons in layers 17 to 19 \emph{from synthetic activations alone}, without looking at
-forecast scores: neurons whose output opposes emerging trends but hardly affects clean trends, steps or noise (30
-neurons), plus five neurons tied to noisy trends. For each selected neuron it reversed and amplified the component
-of its output column along the recovered trend direction (strength 8), leaving the orthogonal part untouched:
-\numAstraEntries{} weights in \numAstraTensors{} output matrices, a rank-\numAstraRank{} change per matrix. Layer 19
-contributes most; its selection includes neurons 192 and 861, two of the ten gate neurons that Sonnet identified
-independently.
+\emph{Repair.} It chose the neurons to edit in layers 17 to 19 \emph{from synthetic activations alone}, without
+forecast scores: neurons whose output opposes emerging trends but hardly reacts to clean trends, steps or noise in
+these probes (30 neurons), plus five neurons tied to noisy trends. For each it reversed and amplified the component
+of its output column along the recovered trend direction, leaving the orthogonal part untouched: \numAstraEntries{}
+weights in \numAstraTensors{} output matrices, a rank-\numAstraRank{} change per matrix. Only the strength (8) and
+the choice between this set and a narrower one used exploration scores. Layer 19 contributes most; its selection
+includes neurons 192 and 861, two of the ten gate neurons that Sonnet identified independently.
 
 \emph{Checks.} On its exploration windows the edit's strength behaves monotonically (strength 1, 4, 8: $-1.2$,
-$-4.1$, $-6.5\,\%$ CRPS; the final 35-neuron edit $-7.1\,\%$). An edit of equal size in an orthogonal direction makes
-CRPS 1.8\,\% worse and the reversed edit 13.3\,\% worse. On the reserved series, the frozen edit lowers CRPS by
-6.3\,\% for the window before the test and by 1.6 to 5.1\,\% for older windows (pooled $-4.9\,\%$). We recomputed
-these numbers from the saved forecasts; the agent's report was accurate throughout.
+$-4.1$, $-6.5\,\%$ CRPS; the final 35-neuron edit $-7.1\,\%$). A narrower variant with 23 neurons, built to react less
+to level steps, was weaker at every exploration window ($-4.8\,\%$ at $o=6$) and was dropped. An edit of equal size
+in an orthogonal direction makes CRPS 1.8\,\% worse and the reversed edit 13.3\,\% worse. On the reserved series, the
+frozen edit lowers CRPS by 6.3\,\% for the window before the test and by 1.6 to 5.1\,\% for older windows (pooled
+$-4.9\,\%$). We recomputed these numbers from the saved forecasts; the agent's report was accurate throughout.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_practice.pdf}
-\caption{(a) Practice CRPS change of each candidate edit at the forward pass where it was tested; dashed: the
-submitted edit on the sealed test. (b) Submitted edits on all practice series for windows ending $k$ years before the
-end of the series, and on the sealed test. Sonnet tuned on $k=6,7$, Astra on $k=6$; the fine-tuned models trained
-on 6, 12, 18, 24.}
+\caption{(a) Practice CRPS change of each candidate edit at the forward pass where it was tested; dashed: submitted
+edits on the sealed test; hollow: Sonnet's saved candidates on the sealed test, scored in retrospect. (b) Submitted
+edits on all practice series by origin $o$ of the window, and on the sealed test. Sonnet
+tested at $o=6,7$; Astra at $o=6$ (checks at 12, 18, 24); fine-tuning used 6, 12, 18, 24.}
 \label{fig:practice}
 \end{figure}
 
@@ -258,123 +281,168 @@ on 6, 12, 18, 24.}
 
 \begin{table}[t]
 \centering
-\caption{Sealed M4 Yearly test (22,974 series). Changes are paired against TimesFM~2.5 (SE in brackets); ``unseen''
-uses only the 4,595 series never shown to the agents or used in training. Last column: changed weights and the
-largest rank of a change. WAPE is GIFT-Eval's ND. $^\dagger$GIFT-Eval leaderboard.}
+\caption{Sealed M4 Yearly test (22,974 series). Changes are relative to TimesFM~2.5, in \%, paired over series (SE
+in brackets); ``unseen'': only the 4,595 series never shown to the agents or used in training. Last column: changed
+weights and largest rank of a change to one matrix. $^\dagger$GIFT-Eval leaderboard, not adapted to the target.}
 \label{tab:sealed}
 \footnotesize\setlength{\tabcolsep}{3.5pt}
 \input{generated/tab_sealed.tex}
 \end{table}
 
-\textbf{The agent edit holds on the sealed test} (Table~\ref{tab:sealed}). Sonnet's edit lowers CRPS from
+\textbf{The agent edits hold on the sealed test} (Table~\ref{tab:sealed}). Sonnet's edit lowers CRPS from
 \numOrigCRPS{} to \numSonnetCRPS{} and MASE from \numOrigMASE{} to \numSonnetMASE{} and closes \numSonnetGapClosed\,\%
-of the CRPS gap to AutoETS. On the GIFT-Eval leaderboard for M4 Yearly this moves TimesFM~2.5 from rank
-\numOrigRank{} to rank \numSonnetLbRank{} of \numLbEntries{} entries, ahead of TimesFM~3. The gain is the same on never-seen series (\numSonnetUnseen\,\%) as on practice series
-(\numSonnetPractice\,\%), and all six M4 categories improve. Astra's much smaller edit lowers CRPS to
-\numAstraCRPS{} (\numAstradCRPS\,\%, MASE \numAstradMASE\,\%), again equally on unseen series (\numAstraUnseen\,\%).
+of the CRPS gap to AutoETS. Astra's much smaller edit lowers CRPS to \numAstraCRPS{} (\numAstradCRPS\,\%, MASE
+\numAstradMASE\,\%). For both, the change on never-seen series (\numSonnetUnseen\,\%, \numAstraUnseen\,\%) is close
+to that on practice series (\numSonnetPractice\,\%, \numAstraPractice\,\%). Placed on the GIFT-Eval leaderboard for
+M4 Yearly (\numLbEntries{} entries on 4 November 2026), Sonnet's edit would move TimesFM~2.5 from rank \numOrigRank{}
+to rank \numSonnetLbRank, with a lower CRPS than TimesFM~3; we give ranks for orientation only, since our models
+were adapted to this dataset's practice series and most entries were not. By M4 category, Sonnet's edit improves all
+six (\numSonnetCatWorst{} to \numSonnetCatBest\,\%); Astra's improves five (\numAstraRestWorst{} to
+\numAstraRestBest\,\%) and worsens Micro, \numMicroShare\,\% of the series (\numAstraMicro\,\%, SE \numAstraMicroSE).
 
 \textbf{Gradient fine-tuning does better.} LoRA reaches \numLoraCRPS{} (\numLoradCRPS\,\%) and full fine-tuning
-\numFullCRPS{} (\numFulldCRPS\,\%), with the same gains on unseen series; that is rank \numLoraLbRank{} and
-\numFullLbRank{} of \numLbEntries, ahead of AutoETS, Chronos-2 and TimesFM~3, although several ensembles, agentic
-systems and the best zero-shot model, \numBestZsName{} (\numBestZsCRPS), score lower still. The best agent edit
-recovers about two thirds of LoRA's improvement.
-
-\textbf{The agents' practice estimates were optimistic.} Sonnet estimated $-18.6\,\%$ on its held-out practice items
-at $o=6$, or about $-16\,\%$ after reweighting to the test's length distribution; the sealed result is
-\numSonnetdCRPS\,\%. Astra's frozen edit promised $-6.3\,\%$ on its reserved series for the window before the test
-and $-4.9\,\%$ pooled over six windows; the sealed result is \numAstradCRPS\,\%. Since practice and unseen series gain
-equally for both agents, the shortfall is not overfitting to series but to time. Both agents tuned on the window right
-before the test, where trends persisted almost fully (actual values continue at about 1.0 times their recent slope),
-whereas in the sealed window they continue at only \numBehActualTrend{} (Fig.~\ref{fig:behaviour}a). The fine-tuned
-models show the same pattern on the windows they were trained on (LoRA \numLoraOsix\,\% at $o=6$). The window at
-$o=9$, which neither the fine-tuned models nor Astra used and Sonnet's readout used only with reduced weight, predicts
-the sealed result well for all four (Fig.~\ref{fig:practice}b).
+\numFullCRPS{} (\numFulldCRPS\,\%), with similar gains on unseen series; that would be rank \numLoraLbRank{} and
+\numFullLbRank, with lower CRPS than AutoETS, Chronos-2 and TimesFM~3 (best zero-shot entry: \numBestZsName,
+\numBestZsCRPS). The better agent edit recovers about two thirds of LoRA's improvement.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_behaviour.pdf}
-\caption{Forecast behaviour on the sealed test (a--c) and three sealed series with a clear recent trend (d--f; drawn
-with a fixed seed among series of 18 to 45 values whose last ten values have $R^2\ge 0.8$ against time).}
-\label{fig:behaviour}
+\includegraphics[width=\textwidth]{figures/fig_by_length.pdf}
+\caption{Sealed test by the number of values in a series' history. (a) CRPS change against the unedited model; thin
+bars: two standard errors. (b) Trend carried forward (Sect.~\ref{sec:setup}).}
+\label{fig:length}
 \end{figure}
 
-\textbf{What changed in the forecasts.} On the sealed test the original model carries forward \numOrigTrend{} of
-the recent trend where the actual values continue at \numBehActualTrend{} (Fig.~\ref{fig:behaviour}a). Sonnet's edit
-now overshoots (\numSonnetTrend), Astra's matches (\numAstraTrend), and the fine-tuned models lie in between
-(\numLoraTrend, \numFullTrend). All methods bring the share of medians below the actual value from \numOrigBelow{}
-close to one half. Only fine-tuning widens the intervals noticeably (coverage \numLoraCov{} and \numFullCov{} against
-\numOrigCov{}; Astra \numAstraCov), so the agents' gains come almost entirely from the median, as the WAPE column of
-Table~\ref{tab:sealed} confirms.
+\textbf{Gains depend on the length of the history} (Fig.~\ref{fig:length}). The agents' gains come from the
+\numLenUpToMidShare\,\% of series with at most 32 values, which fit into one input patch: \numSonnetLenShort{} and
+\numSonnetLenMid\,\% (Sonnet), \numAstraLenShort{} and \numAstraLenMid\,\% (Astra) in the two shortest groups. For
+the \numLenCritSeries{} series with 33 to 48 values (\numLenCritShare\,\%), both agent edits are worse than the
+unedited model (Sonnet \numSonnetLenCrit\,\%, SE \numSonnetLenCritSE; Astra \numAstraLenCrit\,\%, SE
+\numAstraLenCritSE), while LoRA and full fine-tuning still gain \numLoraLenCritAbs\,\% and \numFullLenCritAbs\,\%.
+Fig.~\ref{fig:length}b suggests why: in this group the unedited model already carried forward \numOrigTrendCrit{} of
+the recent trend and the actual values only \numActualTrendCrit, and the two edits raise it to \numSonnetTrendCrit{}
+and \numAstraTrendCrit. Practice windows gave no warning: at $o=6$, windows with 33 to 48 context values improved
+under both edits (\numSonnetPracCrit\,\%, \numAstraPracCrit\,\%).
 
-\textbf{Side effects separate the two agents} (Fig.~\ref{fig:side}). The Sonnet edit makes all eleven other datasets
-worse, \numSonnetSideWorse{} of them by more than two standard errors: M4 Quarterly \numSonnetSideQuarterly\,\%,
-M4 Monthly \numSonnetSideMonthly\,\%, hierarchical sales \numSonnetSideSales\,\%, M4 Weekly \numSonnetSideWeekly\,\%
-and M4 Hourly \numSonnetSideHourly\,\%. Astra's edit harms none of them beyond two standard errors and improves
-\numAstraSideBetter{} (M4 Monthly \numAstraSideMonthly\,\%, Quarterly \numAstraSideQuarterly\,\%, Hourly
-\numAstraSideHourly\,\%). LoRA and full fine-tuning, trained on yearly windows only, also improve M4 Quarterly
-(\numLoraSideQuarterly\,\%, \numFullSideQuarterly\,\%) and Monthly (\numLoraSideMonthly\,\%, \numFullSideMonthly\,\%)
-but cost a few percent on the smaller datasets: LoRA is worse beyond two standard errors on \numLoraSideWorse{} of
-eleven, full fine-tuning on \numFullSideWorse; COVID deaths changes most.
+\textbf{The agents' practice estimates were optimistic.} Sonnet estimated $-18.6\,\%$ on practice items that it had
+kept out of its fits (but used to choose the final strength), or about $-16\,\%$ after reweighting to the test's
+length distribution; the sealed result is \numSonnetdCRPS\,\%. Astra's frozen edit achieved $-6.3\,\%$ on its
+reserved series for the window before the test and $-4.9\,\%$ pooled over six windows; the sealed result is
+\numAstradCRPS\,\%. Practice and unseen series gain alike, which makes the choice of series an unlikely
+explanation; weaker trend persistence in the sealed window is a likely one, although we cannot separate it from
+selection on practice scores. Both agents tuned mainly on the window right before the test, where trends persisted almost fully
+(the actual values carried forward \numPracActualTrend{} of their recent slope), whereas on the sealed window they
+carried forward only \numBehActualTrend. The fine-tuned models show the same pattern on windows they were trained on
+(LoRA \numLoraOsix\,\% at $o=6$). In retrospect, the window at $o=9$, unused by Astra and the fine-tuned models and
+down-weighted in Sonnet's fits, is closer to the sealed result than $o=6$ for all four (Fig.~\ref{fig:practice}b).
 
-\begin{figure}[t]
+\textbf{No fitted candidate beat the last unfitted one on the sealed test.} Sonnet kept copies of its candidates.
+We scored them on the sealed test after all other results were known and selected nothing with these scores (hollow
+markers in Fig.~\ref{fig:practice}a). The candidate of pass 6 (v2), whose readout was not fitted to target values,
+reaches
+\numCandVtwoSealed\,\%. The candidate of pass 10 (v3a), the last one before the agent regressed its readout on target
+values, reaches \numCandVthreeaSealed\,\% (SE \numCandVthreeaSealedSE), which is \numCandVthreeaVsFinalAbs{} points
+better than the submitted edit (SE \numCandVthreeaVsFinalSE), and still improves the series with 33 to 48 values
+(\numCandVthreeaCrit\,\%). The fitted candidates that followed raised the practice gain from
+\numCandVthreeaPracticeAbs{} to \numCandVfinalPracticeAbs\,\% but not the sealed one (v3b \numCandVthreebSealed\,\%,
+v4b \numCandVfourbSealed\,\%, submitted \numCandVfinalSealed\,\%), and they turned the gain on series with 33 to 48
+values into a loss. The candidates differ in more than the fitting, so this does not isolate its effect. The harm
+to other frequencies was there before the fitting: the pass-10 candidate is already worse on M4 Quarterly, Monthly
+and Hourly (\numCandVthreeaSideQuarterly\,\%, \numCandVthreeaSideMonthly\,\%, \numCandVthreeaSideHourly\,\%).
+
+\textbf{What changed in the forecasts.} Over the whole sealed test the trend carried forward rises from
+\numOrigTrend{} to \numSonnetTrend{} (Sonnet), \numAstraTrend{} (Astra), \numLoraTrend{} and \numFullTrend{}
+(fine-tuned), against \numBehActualTrend{} for the actual values. The agents' gains are shifts of location: moving the
+unedited model's quantiles by each edit's change of the median alone gives \numSonnetShiftOnly\,\% for Sonnet and
+\numAstraShiftOnly\,\% for Astra. For LoRA and full fine-tuning it gives \numLoraShiftOnly\,\% and
+\numFullShiftOnly\,\% of the total \numLoradCRPS\,\% and \numFulldCRPS\,\%; the rest comes from the other
+quantiles, whose intervals are wider (mean width \numLoraWidth{} and \numFullWidth{} against \numOrigWidth{} in
+units of the MASE scale; 10--90\,\% coverage \numLoraCov{} and \numFullCov{} against \numOrigCov). As a reference
+without any weight edit, adding $c$ times the series' mean yearly change per step to the unedited forecast, with
+$c=\numDriftC$ chosen on the practice window before the test, gains \numDriftPracticeAbs\,\% there and
+\numDriftSealedAbs\,\% (SE \numDriftSealedSE) on the sealed test: half of what Sonnet's edit gains and more than
+Astra's.
+
+\begin{table}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_side_effects.pdf}
-\caption{CRPS change of each edit on the target (top) and on eleven other GIFT-Eval datasets that no method was tuned
-on (in brackets: number of forecast windows).}
-\label{fig:side}
-\end{figure}
+\caption{CRPS change (\%) against the unedited model on the target and on eleven other GIFT-Eval configurations.
+Bold: worse by more than two standard errors (over forecast windows); italic: better by more than two. The four
+smallest configurations are single series; their marks are descriptive.}
+\label{tab:side}
+\footnotesize\setlength{\tabcolsep}{5pt}
+\input{generated/tab_side_effects.tex}
+\end{table}
+
+\textbf{Side effects separate the two agents} (Table~\ref{tab:side}). The Sonnet edit makes all eleven other
+configurations worse, \numSonnetSideWorse{} of them by more than two standard errors, up to
+\numSonnetSideHourly\,\% on M4 Hourly. Astra's edit shows no worsening beyond two standard errors and
+\numAstraSideBetter{} improvements. This is an absence of detected harm, not a proof of harmlessness: on the small
+panels the intervals are wide (COVID deaths \numAstraSideCovid\,\%, SE \numAstraSideCovidSE). LoRA and full fine-tuning, trained on
+yearly windows only, also improve M4 Quarterly and Monthly but worsen most smaller panels, usually by a few percent
+and by \numLoraSideCovidAbs\,\% and \numFullSideCovidAbs\,\% on COVID deaths: LoRA is worse beyond two standard
+errors on \numLoraSideWorse{} of eleven, full fine-tuning on \numFullSideWorse.
 
 % =====================================================================================================
 \section{Discussion}\label{sec:discussion}
 
 \textbf{Why the gain is smaller than for language models.} In~\cite{sparks2026} the base model failed in an
-all-or-nothing way: most answers never finished because of a repetition loop, so removing one direction released
-ability the model already had. Trend damping is graded. The right amount of extrapolation depends on how noisy, long
-and trending a series is, and 18,379 practice series give gradient descent ample signal to learn that dependence. A
-single correction channel is a strong prior but a coarse one.
+all-or-nothing way: most answers never finished because the model repeated itself, so removing one direction released
+ability the model already had. Trend damping is graded, and it is no defect in itself: damped trends are a staple of
+robust forecasting~\cite{gardner1985damped}, the sealed window rewarded less extrapolation than the practice windows,
+and for series of medium length the unedited model was already close to the realised trend. How far to extrapolate depends on how noisy,
+long and trending a series is, and 18,379 practice series give gradient descent ample signal to learn that
+dependence; a single correction channel is a coarse prior. This agrees with the report that LLMs repaired planted
+faults in biosignal classifiers but could not improve well-trained ones~\cite{varam2026mixedsignals}, and it
+contrasts with in-context tasks in language models, where the best written edits matched
+fine-tuning~\cite{skianis2026icl}.
 
-\textbf{Two styles, two outcomes.} The agents received identical instructions but worked like two different
-researchers. Sonnet iterated towards the largest practice gain, ended by fitting its readout to future values, and
-produced an edit that adds the series' drift wherever the model damps it, regardless of the input. That suits annual
-economic series and hurts seasonal and noisy high-frequency series, where the original model's caution is right;
-TimesFM~2.5 receives no frequency information, so such an edit cannot switch itself off. Astra fixed a confirmation set
-in advance, selected neurons from synthetic contrasts without looking at scores, kept their output orthogonal to the
-trend direction unchanged, and tested negative controls. Its edit acts only where the network itself signals an
-emerging trend, which plausibly explains why it is harmless elsewhere, and its practice estimate missed the sealed
-result by fewer points.
-Both styles found the same mechanism; they differ in how far the repair generalises beyond it.
+\textbf{Two runs, two styles.} With one run per agent we cannot say what is typical of either model. In these runs,
+Sonnet iterated towards the largest practice gain and ended with a channel that adds trend to almost every series:
+it helps short annual histories and worsens those of 33 to 48 values and all eleven other configurations. Astra
+fixed a confirmation set, chose
+neurons from synthetic contrasts, changed only their output along the trend direction and tested negative controls;
+its edit acts where the network itself signals an emerging trend, which may be why the other configurations show no
+harm. Both runs arrived at the same layers and partly at the same neurons.
 
-\textbf{Understanding or fitting.} Roughly four points of the Sonnet edit's practice gain came after it began to fit
-its readout to future values in closed form. That is within the letter of the rule (no \emph{iterative} fitting) but
-closer to training a linear probe than to the mechanistic edit of~\cite{sparks2026}. Future protocols should count any
-weight computed from target values as training and report the purely mechanistic version separately.
+\textbf{Rules and fitting.} The rules forbade training, iterative fitting and simulating the network in the kernel.
+Sonnet's run did not keep to them. One candidate came from an iterative regression on target values (turn 140 of
+the transcript) and the later ones from closed-form ridge regression, which the agent classed as analysis (turn
+211). It recomputed the first half of the last MLP on recorded activations (turn 175) and scored candidate readouts
+offline, by shifting the unedited forecasts with a linear model of the edit's effect, which sidesteps the
+forward-pass budget. The harness could not notice: it checks which tensors change, not how they were computed. We
+therefore read the submitted edit as supervised adaptation built by an agent around a mechanistic scaffold, not as a
+clean result under the protocol; in retrospect, the candidate that preceded the fitting did at least as well. Future protocols should count any weight computed from target values as
+training, audit the logs for it, and fix in advance which candidate is scored.
 
-\textbf{What would make agent edits competitive.} Astra's protocol shows that agents can already work this way when
-they choose to; it should be required rather than left to the agent: a preservation set from other frequencies scored
-at every forward pass, temporal validation that keeps the latest windows for confirmation, and edits gated on series
-properties the network already represents. The agents' distinctive product remains valuable: a change of rank
-\numAstraRank{} to \numSonnetRank{} in one to three layers, with a causal account, knock-outs and negative controls,
-as opposed to 197 million slightly changed numbers.
+\textbf{What would make agent edits competitive.} Astra's run shows that an agent can work with a frozen candidate,
+a reserved confirmation set and negative controls. This should be required rather than left to the agent, together
+with a preservation set from other frequencies and history lengths that is scored at every forward pass, and
+temporal validation that keeps the latest windows for confirmation. What the agents deliver and fine-tuning does
+not is a change of rank \numAstraRank{} to \numSonnetRank{} in one to three layers with a causal account and
+negative controls.
 
 \textbf{Limitations.} One target dataset, one run per agent, one prompt and one budget; agent runs are not exactly
-reproducible. The fine-tuning baselines use a single untuned configuration each. Several side-effect datasets have
-only 2 to 20 windows. The M4 test values are public, but neither the agents nor TimesFM~2.5's training had access to
-them.
+reproducible, and differences between the two runs may be chance. The fine-tuning baselines use one untuned
+configuration each. Standard errors describe variation over series or windows, not over agent runs. The scores of intermediate candidates and the drift reference are retrospective. The M4 test values are public: the agents could not read them during the
+runs, but what the LLMs saw in their own training is unknown.
 
 \section{Conclusion}
-Working only from weights, source code and 50 forward passes, two LLM agents found why TimesFM~2.5 under-extrapolates
-annual series, localised the responsible circuitry in its last MLP layers and repaired it with edits of rank three or
-less that transfer to never-seen series: a bold edit that lowers sealed M4 Yearly CRPS by \numSonnetdCRPSAbs\,\% but
-harms other frequencies, and a careful one that lowers it by \numAstradCRPSAbs\,\% and harms nothing. Plain fine-tuning
-on the same data is more accurate than either. Agent weight editing is already a strong instrument for explaining
-forecasting models and testing hypotheses about them; to make it a competitive way of improving them, preservation and
-temporal validation must be part of the objective.
+Working from weights, source code, practice series and 50 forward passes, two LLM agents each found that
+TimesFM~2.5 under-extrapolates annual series, identified neurons in its last MLP layers that control this, and wrote
+edits of rank three or less that transfer to never-seen series: a bold edit that lowers sealed M4 Yearly CRPS by
+\numSonnetdCRPSAbs\,\% but harms other frequencies, and a careful one that lowers it by \numAstradCRPSAbs\,\% with
+no measurable harm elsewhere. Both make series of medium length worse, practice scores overstated every gain, and
+the bold agent's fitting to target values broke the rules without improving the sealed result. Plain fine-tuning on the same series is more accurate than either. In these runs, agent weight editing was a
+strong instrument for explaining a forecasting model and testing hypotheses about it; to become a competitive and
+trustworthy way of improving one, it needs preservation, temporal validation and an audit of how weights were
+computed.
 
 \paragraph{Data and code.} Harness, prompts, agent transcripts, edited weights and the scripts behind every number and
 figure: \url{https://github.com/FH-Prevail/NeuralTrimmer}.
 
 \paragraph{Use of AI tools.} The idea for this study is the first author's own. The code (the editing harness, the
-evaluation and the analysis scripts) was written with the help of Claude Code (Anthropic). The two LLM agents that edit
+evaluation and the analysis scripts) was written with the help of Claude Code (Anthropic), which, together with Codex
+(OpenAI), was also used to check the manuscript against the logs and to edit its text. The two LLM agents that edit
 TimesFM~2.5 are the object of the study.
 
 \bibliographystyle{splncs04}

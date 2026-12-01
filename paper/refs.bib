@@ -1,12 +1,14 @@
-% Checked on 2026-11-04 against arXiv, proceedings, model cards and the Sparks blog post.
+% Checked on 2026-11-04 against arXiv, proceedings, model cards and the Sparks blog post; re-checked and extended on
+% 2026-12-01 (arXiv abstract pages, Hugging Face model cards and API, the Sparks post incl. its 12 Nov addendum).
+% Lists of more than ten authors are cut to the first three and "others".
 
 @misc{sparks2026,
   title        = {Sparks of Weight-Space Programming: {LLMs} Can Natively Read \& Write Neural Network Weights},
   author       = {Takehi, Rikiya and Teoh, Jayden and Zhang, Alex and Khattab, Omar},
   year         = {2026},
   month        = nov,
-  howpublished = {Blog post, \url{https://rikiyat.github.io/blog/weight-space-programming/}; run logs:
-                  \url{https://github.com/RikiyaT/lm_understand-logs}}
+  howpublished = {Blog post with run logs, \url{https://rikiyat.github.io/blog/weight-space-programming/}, accessed
+                  1 December 2026}
 }
 
 @inproceedings{das2024timesfm,
@@ -17,14 +19,14 @@
 }
 
 @misc{timesfm25,
-  title        = {{TimesFM} 2.5 (200M, PyTorch)},
+  title        = {{TimesFM 2.5 (200M, PyTorch)}},
   author       = {{Google Research}},
   year         = {2025},
   howpublished = {\url{https://huggingface.co/google/timesfm-2.5-200m-pytorch}, released 15 September 2025}
 }
 
 @misc{timesfm3,
-  title        = {{TimesFM} 3.0 (PyTorch)},
+  title        = {{TimesFM 3.0 (PyTorch)}},
   author       = {{Google Research}},
   year         = {2026},
   howpublished = {\url{https://huggingface.co/google/timesfm-3.0-pytorch}, released August 2026, accessed 4 November 2026}
@@ -49,7 +51,7 @@
 
 @article{ansari2024chronos,
   title   = {Chronos: Learning the Language of Time Series},
-  author  = {Ansari, Abdul Fatir and Stella, Lorenzo and Turkmen, Caner and Zhang, Xiyuan and Mercado, Pedro and Shen, Huibin and Shchur, Oleksandr and Rangapuram, Syama Sundar and Pineda Arango, Sebastian and Kapoor, Shubham and Zschiegner, Jasper and Maddix, Danielle C. and Mahoney, Michael W. and Torkkola, Kari and Wilson, Andrew Gordon and Bohlke-Schneider, Michael and Wang, Yuyang},
+  author  = {Ansari, Abdul Fatir and Stella, Lorenzo and Turkmen, Caner and others},
   journal = {Transactions on Machine Learning Research},
   year    = {2024}
 }
@@ -84,7 +86,7 @@
 
 @article{toto2025,
   title   = {This Time is Different: An Observability Perspective on Time Series Foundation Models},
-  author  = {Cohen, Ben and Khwaja, Emaad and Doubli, Youssef and Lemaachi, Salahidine and Lettieri, Chris and Masson, Charles and Miccinilli, Hugo and Ram{\'e}, Elise and Ren, Qiqi and Rostamizadeh, Afshin and Ogier du Terrail, Jean and Toon, Anna-Monica and Wang, Kan and Xie, Stephan and Xu, Zongzhe and Zhukova, Viktoriya and Asker, David and Talwalkar, Ameet and Abou-Amal, Othmane},
+  author  = {Cohen, Ben and Khwaja, Emaad and Doubli, Youssef and others},
   journal = {arXiv preprint arXiv:2505.14766},
   year    = {2025}
 }
@@ -156,7 +158,7 @@
 
 @article{zou2023repe,
   title   = {Representation Engineering: A Top-Down Approach to {AI} Transparency},
-  author  = {Zou, Andy and Phan, Long and Chen, Sarah and Campbell, James and Guo, Phillip and Ren, Richard and Pan, Alexander and Yin, Xuwang and Mazeika, Mantas and Dombrowski, Ann-Kathrin and others},
+  author  = {Zou, Andy and Phan, Long and Chen, Sarah and others},
   journal = {arXiv preprint arXiv:2310.01405},
   year    = {2023}
 }
@@ -168,9 +170,95 @@
   year    = {2023}
 }
 
-@article{schurholt2024sane,
-  title   = {Towards Scalable and Versatile Weight Space Learning},
-  author  = {Sch{\"u}rholt, Konstantin and Mahoney, Michael W. and Borth, Damian},
-  journal = {arXiv preprint arXiv:2406.09997},
+@inproceedings{schurholt2024sane,
+  title     = {Towards Scalable and Versatile Weight Space Learning},
+  author    = {Sch{\"u}rholt, Konstantin and Mahoney, Michael W. and Borth, Damian},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+
+% ---- added 2026-12-01: interpretability and adaptation of time series foundation models ----
+
+@inproceedings{wilinski2025interventions,
+  title     = {Exploring Representations and Interventions in Time Series Foundation Models},
+  author    = {Wili{\'n}ski, Micha{\l} and Goswami, Mononito and Potosnak, Willa and {\.Z}ukowska, Nina and Dubrawski, Artur},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  year      = {2025}
+}
+
+@article{bao2026redundancies,
+  title   = {Universal Redundancies in Time Series Foundation Models},
+  author  = {Bao, Anthony and Vattikuti, Venkata Hasith and Lai, Jeffrey and Gilpin, William},
+  journal = {arXiv preprint arXiv:2602.01605},
+  year    = {2026}
+}
+
+@article{mishra2026chronos,
+  title   = {Dissecting {Chronos}: Sparse Autoencoders Reveal Causal Feature Hierarchies in Time Series Foundation Models},
+  author  = {Mishra, Anurag},
+  journal = {arXiv preprint arXiv:2603.10071},
+  year    = {2026}
+}
+
+@article{gupta2024lora,
+  title   = {Low-Rank Adaptation of Time Series Foundational Models for Out-of-Domain Modality Forecasting},
+  author  = {Gupta, Divij and Bhatti, Anubhav and Parmar, Suraj and Dan, Chen and Liu, Yuwei and Shen, Bingjie and Lee, San},
+  journal = {arXiv preprint arXiv:2405.10216},
   year    = {2024}
+}
+
+% ---- added 2026-12-01: follow-ups to the Sparks post (all November 2026) ----
+
+@article{marasini2026weightbench,
+  title   = {{WeightBench}: Evaluating Language Models as Weight-Space Programmers},
+  author  = {Marasini, Aayush and Khadka, Barsat and Rahimi, Nick},
+  journal = {arXiv preprint arXiv:2611.18553},
+  year    = {2026}
+}
+
+@article{csefalvay2026iwibench,
+  title   = {{IWIBench}: Evaluating Gradient-Free Model Driven Intra-weight Injection},
+  author  = {von Csefalvay, Chris and Doma, Pranav and Krishnan, Achyuthan Unni and F{\"o}ldi, Tam{\'a}s},
+  journal = {arXiv preprint arXiv:2611.08647},
+  year    = {2026}
+}
+
+@article{hoo2026weightscaches,
+  title   = {Weights \& Caches: {LLMs} Can Program Tabular Foundation Models},
+  author  = {Hoo, Shi Bin and Buehler, Magnus and Swelam, Omar and Hutter, Frank and Purucker, Lennart},
+  journal = {arXiv preprint arXiv:2611.20174},
+  year    = {2026}
+}
+
+@article{varam2026mixedsignals,
+  title   = {Mixed Signals: Weight-Space Programming for {EEG} and {ECG}},
+  author  = {Varam, Dara and Aminosharieh Najafi, Taraneh and Atienza, David},
+  journal = {arXiv preprint arXiv:2611.13758},
+  year    = {2026}
+}
+
+@article{skianis2026icl,
+  title   = {Weight-Space Programming Writes In-Context Learning and Matches Fine-Tuning in Language Models},
+  author  = {Skianis, Konstantinos and Likas, Aristidis},
+  journal = {arXiv preprint arXiv:2611.26841},
+  year    = {2026}
+}
+
+% ---- added 2026-12-01: automated interpretability agent; damped trends in classical forecasting ----
+
+@inproceedings{shaham2024maia,
+  title     = {A Multimodal Automated Interpretability Agent},
+  author    = {Shaham, Tamar Rott and Schwettmann, Sarah and Wang, Franklin and Rajaram, Achyuta and Hernandez, Evan and Andreas, Jacob and Torralba, Antonio},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning (ICML)},
+  year      = {2024}
+}
+
+@article{gardner1985damped,
+  title   = {Forecasting Trends in Time Series},
+  author  = {Gardner, Jr., Everette S. and McKenzie, Ed},
+  journal = {Management Science},
+  volume  = {31},
+  number  = {10},
+  pages   = {1237--1246},
+  year    = {1985}
 }

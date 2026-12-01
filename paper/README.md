@@ -106,7 +106,7 @@ structural points are one run per agent and one target dataset, which only new a
 
 - [x] Page limit and template: 10-12 pages LNCS including references (ida2027.eu, checked 2026-12-01); the paper has 12.
 - [x] Names and order of the authors confirmed by Sina (2026-11-05).
-- [ ] Affiliation of A. Aghdaie (assumed from his e-mail); ORCIDs (optional).
+- [x] Affiliation of A. Aghdaie: confirmed by Sina on 2026-12-01. ORCIDs are optional and not added.
 - [ ] Authors to confirm the paragraph "Use of AI tools" (it now also mentions that Claude Code and Codex were used
       to check and edit the manuscript).
 - [x] Replace the abstract in CMT (Paper ID 4) with the revised one and upload `main.pdf` (done 2026-12-01; the file

@@ -107,8 +107,9 @@ structural points are one run per agent and one target dataset, which only new a
 - [x] Page limit and template: 10-12 pages LNCS including references (ida2027.eu, checked 2026-12-01); the paper has 12.
 - [x] Names and order of the authors confirmed by Sina (2026-11-05).
 - [x] Affiliation of A. Aghdaie: confirmed by Sina on 2026-12-01. ORCIDs are optional and not added.
-- [ ] Authors to confirm the paragraph "Use of AI tools" (it now also mentions that Claude Code and Codex were used
-      to check and edit the manuscript).
+- [x] Paragraph "Use of AI tools" (it also mentions that Claude Code and Codex were used to check and edit the
+      manuscript): wording and place confirmed by Sina on 2026-12-01. IDA requires the disclosure ("Use of LLMs for
+      editing, polishing, and coding is permitted, but must be disclosed in the methods section").
 - [x] Replace the abstract in CMT (Paper ID 4) with the revised one and upload `main.pdf` (done 2026-12-01; the file
       stored in CMT was downloaded again and is identical to `main.pdf`).
 - [x] Make https://github.com/FH-Prevail/NeuralTrimmer public (done 2026-12-01; cited in the paper; transcripts were

@@ -158,7 +158,7 @@ Claude Code and Codex subscriptions, never on a paid API; report time and tokens
 
 IDA 2027 abstract REGISTERED 2026-11-05 in Microsoft CMT (https://cmt3.research.microsoft.com/IDA2027), **Paper ID 4**,
 six authors, all values in `paper/submission/ida2027_cmt_form.md` (local only, not in the public repo). FULL PAPER UPLOADED 2026-12-01 (see the status below); Sina entered his conflict domains and the repo was made public the same day (website: full paper 5 Dec AOE; the
-"29 Nov 13:00 CET" shown in CMT was the abstract deadline, editing was still open on 1 Dec). The AI-use paragraph stays where it is (Sina's decision, 2026-11-05).
+"29 Nov 13:00 CET" shown in CMT was the abstract deadline, editing was still open on 1 Dec). The AI-use paragraph stays where it is (Sina's decision, 2026-11-05; wording after the revision confirmed by him on 2026-12-01; IDA's FAQ makes the disclosure mandatory). Nothing is open for the submission.
 
 ## Status (2026-12-01): paper revised before the full-paper upload
 
